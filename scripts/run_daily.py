@@ -348,7 +348,9 @@ def render_report_html(data: dict[str, Any]) -> str:
     num = data["report_number"]
     headline = data.get("headline") or f"第{num}期｜{date_str} 产业情报简报"
 
-    # 统计领域分布用于 ECharts
+    viz_path = BASE_DIR / "templates" / "viz_components.js"
+    viz_js = viz_path.read_text(encoding="utf-8") if viz_path.exists() else ""
+
     domain_counts: dict[str, int] = {}
     for item in data["news_items"]:
         d = item["domain"]
@@ -357,7 +359,7 @@ def render_report_html(data: dict[str, Any]) -> str:
     chart_values = json.dumps(list(domain_counts.values()), ensure_ascii=False)
 
     news_cards_html = []
-    for item in data["news_items"]:
+    for idx, item in enumerate(data["news_items"], 1):
         metrics_html = "".join(
             f'<span class="metric-chip">{esc(m)}</span>' for m in item["key_metrics"]
         )
@@ -365,12 +367,13 @@ def render_report_html(data: dict[str, Any]) -> str:
             f"""
             <article class="card news-card">
               <div class="card-meta">
-                <span class="badge">{esc(item['domain'])}</span>
+                <span class="sec-badge">N{idx:02d}</span>
+                <span class="sec-badge">{esc(item['domain'])}</span>
                 <span class="tag">{esc(item['info_tag'])}</span>
                 <span class="muted">{esc(item['published_date'])} · {esc(item['source_name'])}</span>
               </div>
               <h3>{esc(item['title'])}</h3>
-              <p class="summary">{esc(item['summary'])}</p>
+              <p>{esc(item['summary'])}</p>
               <div class="metrics">{metrics_html}</div>
               <div class="card-foot">
                 <a href="{esc(item['source_url'])}" target="_blank" rel="noopener noreferrer">查看原文信源 ↗</a>
@@ -379,15 +382,17 @@ def render_report_html(data: dict[str, Any]) -> str:
             """
         )
 
+    opp_counts = {"ALL": len(data["opportunities"]), "A类": 0, "B类": 0, "C类": 0}
     opp_rows_html = []
     for opp in data["opportunities"]:
         tier_short = "A类" if "A类" in opp["tier"] else ("B类" if "B类" in opp["tier"] else "C类")
+        opp_counts[tier_short] += 1
         opp_rows_html.append(
             f"""
             <tr data-tier="{esc(tier_short)}">
               <td><strong>{esc(opp['project'])}</strong><div class="muted small">{esc(opp['owner'])}</div></td>
               <td>{esc(opp['region'])}</td>
-              <td><span class="badge">{esc(opp['tier'])}</span></td>
+              <td><span class="sec-badge">{esc(opp['tier'])}</span></td>
               <td>{esc(opp['stage'])}</td>
               <td>{esc(opp['budget'])}</td>
               <td>{esc(opp['fit'])}</td>
@@ -401,7 +406,7 @@ def render_report_html(data: dict[str, Any]) -> str:
         fu_rows_html.append(
             f"""
             <tr>
-              <td><span class="badge">{esc(fu['priority'])}</span></td>
+              <td><span class="sec-badge">{esc(fu['priority'])}</span></td>
               <td><strong>{esc(fu['target'])}</strong></td>
               <td>{esc(fu['stage'])}</td>
               <td>{esc(fu['next_milestone'])}</td>
@@ -416,155 +421,274 @@ def render_report_html(data: dict[str, Any]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>每日投资·科技·能源简报 V4.1 第{num}期 | {esc(date_str)}</title>
   <script src="./assets/echarts.min.js"></script>
+  <script>{viz_js}</script>
   <style>
     :root {{
-      --primary: #0D9488; --secondary: #16858D; --bg: #F8FAFC; --card: #FFFFFF;
-      --text: #0F172A; --muted: #64748B; --border: #E2E8F0;
+      --primary: #0D9488;
+      --secondary: #16858D;
+      --grid-tech: #397B8D;
+      --ai-tech: #6366A8;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --sidebar-w: 236px;
     }}
     html.dark {{
-      --bg: #0B1120; --card: #111827; --text: #F1F5F9; --muted: #94A3B8; --border: #1E293B;
+      --bg: #0B1120;
+      --card: #111827;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border: #1E293B;
     }}
     * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
     body {{
-      margin: 0; font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px;
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+      overflow-x: hidden;
     }}
     a {{ color: var(--primary); text-decoration: none; }}
     a:hover {{ text-decoration: underline; }}
+
     .topbar {{
       position: sticky; top: 0; z-index: 50; background: var(--card);
-      border-bottom: 1px solid var(--border); padding: 12px 24px;
+      border-bottom: 1px solid var(--border); padding: 10px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }}
-    .topbar-title {{ font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; }}
-    .dot {{ width: 10px; height: 10px; border-radius: 50%; background: var(--primary); display: inline-block; }}
-    .actions {{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }}
+    .topbar-left {{ display: flex; align-items: center; gap: 10px; min-width: 0; }}
+    .brand-dot {{ width: 10px; height: 10px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }}
+    .topbar-title {{ font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+    .topbar-actions {{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }}
+    .mode-group {{ display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }}
+    .mode-btn {{
+      border: none; background: var(--card); color: var(--text-muted); padding: 5px 10px;
+      font-size: 12px; cursor: pointer; font-weight: 600; border-right: 1px solid var(--border);
+    }}
+    .mode-btn:last-child {{ border-right: none; }}
+    .mode-btn.active {{ background: var(--primary); color: #fff; }}
     .btn {{
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer;
+      padding: 6px 11px; border-radius: 8px; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
     }}
     .btn:hover, .btn.active {{ border-color: var(--primary); color: var(--primary); }}
-    .wrap {{ max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }}
-    .hero {{
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 22px 24px; margin-bottom: 22px;
+    .menu-toggle {{ display: none; }}
+
+    .layout {{ display: flex; max-width: 1440px; margin: 0 auto; }}
+    .sidebar {{
+      width: var(--sidebar-w); flex-shrink: 0; position: sticky; top: 53px;
+      height: calc(100vh - 53px); overflow-y: auto; padding: 20px 14px;
+      border-right: 1px solid var(--border); background: var(--bg);
     }}
-    .hero h1 {{ margin: 0 0 8px; font-size: 22px; }}
-    .muted {{ color: var(--muted); }}
-    .small {{ font-size: 12.5px; }}
-    .sec-title {{ font-size: 19px; font-weight: 700; margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }}
+    .nav-label {{ font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 0 10px 10px; font-weight: 600; }}
+    .nav-link {{
+      display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px;
+      color: var(--text-muted); font-size: 13px; margin-bottom: 2px;
+    }}
+    .nav-link:hover, .nav-link.active {{ background: rgba(13, 148, 136, 0.1); color: var(--primary); text-decoration: none; font-weight: 600; }}
+    .nav-num {{ font-size: 11px; opacity: 0.75; font-variant-numeric: tabular-nums; }}
+    .main {{ flex: 1; min-width: 0; padding: 24px 32px 64px; max-width: 1120px; }}
+
+    section {{ margin-bottom: 28px; scroll-margin-top: 72px; }}
+    .sec-head {{
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+      cursor: pointer; user-select: none;
+    }}
+    .sec-head:hover .sec-title {{ color: var(--primary); }}
+    .sec-title {{ font-size: 21px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 10px; transition: color 0.15s; }}
+    .sec-badge {{ font-size: 12px; font-weight: 600; color: var(--primary); background: rgba(13,148,136,0.1); padding: 2px 8px; border-radius: 999px; display: inline-block; }}
+    .sec-sub {{ font-size: 12.5px; color: var(--text-muted); }}
+    .sec-caret {{ font-size: 13px; color: var(--text-muted); margin-left: 4px; }}
+    section.is-collapsed .sec-body {{ display: none; }}
+    section.is-collapsed {{ margin-bottom: 14px; }}
+
     .card {{
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
       padding: 18px 20px; margin-bottom: 14px;
     }}
+    .hero {{
+      background: linear-gradient(135deg, rgba(13,148,136,0.08), rgba(99,102,168,0.06));
+      border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px;
+    }}
+    .hero h1 {{ margin: 8px 0 10px; font-size: 23px; line-height: 1.35; }}
+    .muted {{ color: var(--text-muted); }}
+    .small {{ font-size: 12.5px; }}
     .card-meta {{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; font-size: 12.5px; }}
-    .badge {{
-      display: inline-block; padding: 2px 8px; border-radius: 6px;
-      background: rgba(13,148,136,0.12); color: var(--primary); font-weight: 600; font-size: 12px;
-    }}
-    .tag {{
-      display: inline-block; padding: 2px 8px; border-radius: 6px;
-      background: rgba(100,116,139,0.12); color: var(--muted); font-size: 12px;
-    }}
+    .tag {{ display: inline-block; padding: 2px 8px; border-radius: 6px; background: rgba(100,116,139,0.12); color: var(--text-muted); font-size: 12px; }}
     .news-card h3 {{ margin: 0 0 8px; font-size: 17px; }}
     .metrics {{ display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }}
-    .metric-chip {{
-      font-size: 12.5px; padding: 3px 9px; border-radius: 6px;
-      border: 1px solid var(--border); background: var(--bg);
-    }}
+    .metric-chip {{ font-size: 12.5px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); }}
     .card-foot {{ margin-top: 8px; font-size: 13px; font-weight: 600; }}
+    .filter-bar {{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }}
     table {{ width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }}
     th, td {{ padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13.5px; vertical-align: top; }}
     th {{ background: var(--bg); font-weight: 600; }}
-    .filter-bar {{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }}
-    #domain-chart {{ width: 100%; height: 260px; }}
-    @media (max-width: 720px) {{
-      .wrap {{ padding: 16px 12px 48px; }}
-      table, thead, tbody, th, td, tr {{ display: block; }}
-      th {{ display: none; }}
-      td {{ border-bottom: none; padding: 6px 12px; }}
-      tr {{ border-bottom: 1px solid var(--border); padding: 8px 0; }}
+    #domain-chart {{ width: 100%; height: 280px; }}
+
+    @media (max-width: 900px) {{
+      .menu-toggle {{ display: inline-flex; }}
+      .sidebar {{ position: fixed; left: -260px; top: 53px; z-index: 60; transition: left 0.2s; box-shadow: 4px 0 16px rgba(0,0,0,0.08); }}
+      .sidebar.open {{ left: 0; }}
+      .main {{ padding: 18px 14px 48px; }}
+    }}
+    @media print {{
+      .topbar, .sidebar {{ display: none !important; }}
+      .main {{ padding: 0; max-width: 100%; }}
     }}
   </style>
 </head>
-<body>
+<body class="mode-15m">
   <header class="topbar">
-    <div class="topbar-title">
-      <span class="dot"></span>
-      <span>每日投资·科技·能源简报 V4.1 · 第{num}期（{esc(date_str)}）</span>
+    <div class="topbar-left">
+      <button class="btn menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="切换导航">☰ 目录</button>
+      <span class="brand-dot"></span>
+      <span class="topbar-title">产业情报研究平台 V4.1 · 第{num}期 ({esc(date_str)})</span>
     </div>
-    <div class="actions">
-      <a class="btn" href="../index.html">📚 历史归档库</a>
-      <button class="btn" onclick="document.documentElement.classList.toggle('dark')">🌓 深浅切换</button>
+    <div class="topbar-actions">
+      <div class="mode-group" title="切换三级阅读体系">
+        <button class="mode-btn" id="mode-30s" onclick="setReadMode('mode-30s', this)">30秒速览</button>
+        <button class="mode-btn" id="mode-3m" onclick="setReadMode('mode-3m', this)">3分钟精华</button>
+        <button class="mode-btn active" id="mode-15m" onclick="setReadMode('mode-15m', this)">15分钟深度</button>
+      </div>
+      <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
+      <button class="btn" onclick="window.print()">🖨️ PDF</button>
+      <a class="btn" href="../index.html">📚 历史归档</a>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="muted small">{esc(date_str)} {esc(data['weekday'])} · 生成时间 {esc(data['cutoff_time'])} · {esc(data['verification_status'])}</div>
-      <h1>{esc(headline)}</h1>
-      <p>{esc(data['executive_summary'])}</p>
-    </section>
+  <div class="layout">
+    <nav class="sidebar" id="sidebar">
+      <div class="nav-label">研究导航目录</div>
+      <a class="nav-link" href="#sec-01"><span class="nav-num">01</span>封面与核心摘要</a>
+      <a class="nav-link" href="#sec-02"><span class="nav-num">02</span>领域分布看板</a>
+      <a class="nav-link" href="#sec-03"><span class="nav-num">03</span>核心产业新闻</a>
+      <a class="nav-link" href="#sec-04"><span class="nav-num">04</span>商业机会雷达</a>
+      <a class="nav-link" href="#sec-05"><span class="nav-num">05</span>后续跟踪清单</a>
+    </nav>
 
-    <section class="card">
-      <div class="sec-title" style="margin-top:0;">📊 本期情报领域分布</div>
-      <div id="domain-chart"></div>
-    </section>
+    <main class="main">
+      <section id="sec-01">
+        <div class="sec-head" onclick="toggleSection('sec-01')">
+          <h2 class="sec-title"><span class="sec-badge">01</span>封面与核心摘要 <span class="sec-caret">▾</span></h2>
+          <span class="sec-sub">{esc(date_str)} {esc(data['weekday'])} · {esc(data['cutoff_time'])}</span>
+        </div>
+        <div class="sec-body hero">
+          <div class="muted small">{esc(data['verification_status'])}</div>
+          <h1>{esc(headline)}</h1>
+          <p>{esc(data['executive_summary'])}</p>
+        </div>
+      </section>
 
-    <section>
-      <div class="sec-title">📰 核心产业情报（{len(data['news_items'])} 条）</div>
-      {''.join(news_cards_html)}
-    </section>
+      <section id="sec-02">
+        <div class="sec-head" onclick="toggleSection('sec-02')">
+          <h2 class="sec-title"><span class="sec-badge">02</span>领域分布看板 <span class="sec-caret">▾</span></h2>
+          <span class="sec-sub">四大核心赛道覆盖情况</span>
+        </div>
+        <div class="sec-body card">
+          <div id="domain-chart"></div>
+        </div>
+      </section>
 
-    <section>
-      <div class="sec-title">💼 商业与项目机会（{len(data['opportunities'])} 项）</div>
-      <div class="filter-bar">
-        <button class="btn active" onclick="filterOpp('ALL', this)">全部</button>
-        <button class="btn" onclick="filterOpp('A类', this)">A类：已确认采购</button>
-        <button class="btn" onclick="filterOpp('B类', this)">B类：建设跟踪</button>
-        <button class="btn" onclick="filterOpp('C类', this)">C类：潜在机会</button>
-      </div>
-      <table>
-        <thead>
-          <tr><th>项目 / 业主</th><th>地区</th><th>等级</th><th>阶段</th><th>预算</th><th>切入点</th><th>信源</th></tr>
-        </thead>
-        <tbody id="opp-tbody">
-          {''.join(opp_rows_html) if opp_rows_html else '<tr><td colspan="7" class="muted">本期暂无新增机会条目。</td></tr>'}
-        </tbody>
-      </table>
-    </section>
+      <section id="sec-03">
+        <div class="sec-head" onclick="toggleSection('sec-03')">
+          <h2 class="sec-title"><span class="sec-badge">03</span>核心产业新闻 <span class="sec-caret">▾</span></h2>
+          <span class="sec-sub">共 {len(data['news_items'])} 条精选情报</span>
+        </div>
+        <div class="sec-body">
+          {''.join(news_cards_html)}
+        </div>
+      </section>
 
-    <section>
-      <div class="sec-title">📌 持续跟踪事项（{len(data['follow_up_items'])} 项）</div>
-      <table>
-        <thead>
-          <tr><th>优先级</th><th>跟踪标的</th><th>当前阶段</th><th>下一关键节点</th></tr>
-        </thead>
-        <tbody>
-          {''.join(fu_rows_html) if fu_rows_html else '<tr><td colspan="4" class="muted">本期暂无跟踪事项。</td></tr>'}
-        </tbody>
-      </table>
-    </section>
-  </main>
+      <section id="sec-04">
+        <div class="sec-head" onclick="toggleSection('sec-04')">
+          <h2 class="sec-title"><span class="sec-badge">04</span>商业机会雷达 <span class="sec-caret">▾</span></h2>
+          <span class="sec-sub">A/B/C 三级机会过滤</span>
+        </div>
+        <div class="sec-body">
+          <div class="filter-bar" id="opp-filter-bar">
+            <button class="btn active" data-tier="ALL" onclick="filterOpp('ALL', this)">全部 ({opp_counts['ALL']})</button>
+            <button class="btn" data-tier="A类" onclick="filterOpp('A类', this)">A类：已确认采购 ({opp_counts['A类']})</button>
+            <button class="btn" data-tier="B类" onclick="filterOpp('B类', this)">B类：建设跟踪 ({opp_counts['B类']})</button>
+            <button class="btn" data-tier="C类" onclick="filterOpp('C类', this)">C类：潜在机会 ({opp_counts['C类']})</button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>项目 / 业主</th><th>地区</th><th>等级</th><th>阶段</th><th>预算</th><th>切入点</th><th>信源</th></tr>
+            </thead>
+            <tbody id="opp-tbody">
+              {''.join(opp_rows_html) if opp_rows_html else '<tr><td colspan="7" class="muted">本期暂无新增机会条目。</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-05">
+        <div class="sec-head" onclick="toggleSection('sec-05')">
+          <h2 class="sec-title"><span class="sec-badge">05</span>后续跟踪清单 <span class="sec-caret">▾</span></h2>
+          <span class="sec-sub">重点标的与观察节点</span>
+        </div>
+        <div class="sec-body">
+          <table>
+            <thead>
+              <tr><th>优先级</th><th>跟踪标的</th><th>当前阶段</th><th>下一关键节点</th></tr>
+            </thead>
+            <tbody>
+              {''.join(fu_rows_html) if fu_rows_html else '<tr><td colspan="4" class="muted">本期暂无跟踪事项。</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script>
+    function toggleTheme() {{
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+      if (window.VizLib) window.VizLib.resizeAll();
+    }}
+    function toggleSection(id) {{
+      const sec = document.getElementById(id);
+      if (sec) sec.classList.toggle('is-collapsed');
+    }}
+    function setReadMode(mode, btn) {{
+      document.body.className = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const map = {{
+        'mode-30s': ['sec-01'],
+        'mode-3m': ['sec-01', 'sec-02', 'sec-03'],
+        'mode-15m': ['sec-01', 'sec-02', 'sec-03', 'sec-04', 'sec-05']
+      }};
+      const openIds = map[mode] || map['mode-15m'];
+      ['sec-01', 'sec-02', 'sec-03', 'sec-04', 'sec-05'].forEach(id => {{
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('is-collapsed', !openIds.includes(id));
+      }});
+      if (window.VizLib) setTimeout(() => window.VizLib.resizeAll(), 80);
+    }}
     function filterOpp(tier, btn) {{
-      document.querySelectorAll('.filter-bar .btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#opp-filter-bar .btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('#opp-tbody tr[data-tier]').forEach(tr => {{
         tr.style.display = (tier === 'ALL' || tr.dataset.tier === tier) ? '' : 'none';
       }});
     }}
-    if (window.echarts) {{
-      const chart = echarts.init(document.getElementById('domain-chart'));
-      chart.setOption({{
+    if (window.VizLib) {{
+      window.VizLib.registerChart('domain-chart', () => ({{
         tooltip: {{ trigger: 'axis' }},
         grid: {{ left: 16, right: 20, top: 20, bottom: 30, containLabel: true }},
         xAxis: {{ type: 'category', data: {chart_labels}, axisLabel: {{ interval: 0, width: 120, overflow: 'truncate' }} }},
         yAxis: {{ type: 'value', minInterval: 1 }},
         series: [{{ type: 'bar', data: {chart_values}, itemStyle: {{ color: '#0D9488', borderRadius: [6, 6, 0, 0] }} }}]
-      }});
-      window.addEventListener('resize', () => chart.resize());
+      }}));
     }}
   </script>
 </body>
