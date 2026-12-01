@@ -1,112 +1,174 @@
 {
   "report_date": "2026-12-01",
   "weekday": "星期二",
-  "generated_at": "2026-12-01T16:15:00+08:00",
-  "cutoff_time": "2026-12-01 16:00 (Asia/Shanghai)",
+  "generated_at": "2026-12-01T17:29:32+08:00",
+  "cutoff_time": "2026-12-01 17:29 (Asia/Shanghai)",
   "timezone": "Asia/Shanghai",
   "report_number": 1,
-  "verification_status": "已核验 5 条核心新闻（覆盖4大领域，全部打开原文核验）",
-  "executive_summary": "今日最具产业与商业落地价值的双重信号来自能源政策与电网AI试点：国家发改委、国家能源局正式印发《虚拟电厂参与电力市场交易工作指引》（发改办能源〔2026〕814号），推动虚拟电厂常态化规模化入市；前一日国家能源局发布93个“人工智能+”能源试点清单，南网数研院、中国电科院、南瑞等领衔电网与VPP多时空协同场景。工程端，安徽蚌埠2.56亿元光储充VPP EPCO与山东东阿750台区1.65亿元分布式储能招标，验证了“台区/园区聚合+软件平台+运营”的商业化路径，但也需警惕A股AI硬件高位回调（科创50跌3.54%）及地方电价/调用频次对VPP实际结算收益的约束。",
-  "market_data": {
-    "trade_date": "2026-12-01",
-    "status": "已收盘",
-    "indices": [
-      {"name": "上证指数", "close": 3653.22, "change_pct": -0.58},
-      {"name": "深证成指", "close": 11001.46, "change_pct": -1.37},
-      {"name": "创业板指", "close": 2469.09, "change_pct": -2.88},
-      {"name": "科创50", "close": 1371.68, "change_pct": -3.54}
-    ],
-    "turnover_cny_billion": 1899.6,
-    "turnover_diff_billion": -424.1,
-    "advancers": 1533,
-    "decliners": 3903,
-    "overseas_date": "2026-11-30",
-    "overseas": [
-      {"name": "道琼斯工业", "close": 50823.73, "change_pct": 0.10},
-      {"name": "标普500", "close": 7344.73, "change_pct": 0.65},
-      {"name": "纳斯达克", "close": 24479.21, "change_pct": 1.45}
-    ]
-  },
+  "headline": "第1期｜虚拟电厂市场化与电网AI产品化提速，稳市信号与开源模型竞争共振",
+  "verification_status": "已通过 Gemini 联网检索生成 5 条核心情报",
+  "executive_summary": "今日情报显示，虚拟电厂与新型电力系统继续从政策驱动转向市场化落地，民企加速布局负荷聚合与综合能源服务；电网数字化侧，国网信通明确电力AI产品化转型。宏观层面，国常会释放稳市信号，A股风险偏好受关注；科技侧，Hugging Face报告显示中国开源模型全球影响力提升，但与闭源模型仍存2—5个月性能差距。",
+  "keywords": [
+    "虚拟电厂",
+    "新型电力系统",
+    "电力AI",
+    "稳市信号",
+    "开源模型"
+  ],
   "news_items": [
     {
       "id": "2026-12-01-N01",
       "domain": "虚拟电厂、综合能源及新型电力系统",
-      "title": "国家发改委、国家能源局印发《虚拟电厂参与电力市场交易工作指引》（发改办能源〔2026〕814号）",
+      "title": "广州新型电力系统建设背后的新机会",
       "published_date": "2026-12-01",
-      "event_date": "2026-11-20（成文）/ 2026-12-01（公开印发）",
-      "source_name": "国家发展和改革委员会",
-      "source_url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html",
-      "info_tag": "正式政策",
-      "summary": "国家发改委办公厅与国家能源局综合司正式公开印发《虚拟电厂参与电力市场交易工作指引》（发改办能源〔2026〕814号），面向各省发改/能源部门及国网、南网、两大电力交易中心等部署实施，旨在加快全国统一电力市场建设，推动虚拟电厂常态化、规模化参与电力市场交易。",
-      "key_metrics": ["文号：发改办能源〔2026〕814号", "全国已投运VPP：592个（2026年6月底，CNESA引述能源局报告）", "最大调节能力：2042.8万kW（同比增长62.7%）"]
+      "event_date": "2026-12-01",
+      "source_name": "ThePaper.cn",
+      "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XVGUxdWpzYUdSd1pmb0ZYeGVhQU93VGhaVTFqa1A5N29tSVY1cnZVVTdqd0JmSmhLTGQxMmUyM1o5b1BaSXhRUzBlcjlkdVozSDNZTDJ5R0pQX0ZROTFPaw?oc=5",
+      "info_tag": "行业动态",
+      "summary": "报道梳理广州新型电力系统建设进展，围绕分布式光伏、储能、虚拟电厂、需求响应等新业态，分析源网荷储协同带来的产业链机会与商业模式空间。",
+      "key_metrics": [
+        "新型电力系统",
+        "源网荷储一体化",
+        "虚拟电厂"
+      ]
     },
     {
       "id": "2026-12-01-N02",
-      "domain": "电网一张图、计算推演及电网数字化",
-      "title": "国家能源局公布93个“人工智能+”能源试点项目，电网与虚拟电厂多时空协同成核心场景",
-      "published_date": "2026-11-30",
-      "event_date": "2026-11-30",
-      "source_name": "中关村储能产业技术联盟(CNESA)",
-      "source_url": "https://www.cnesa.org/policy/detail/?column_id=6&id=8857",
-      "info_tag": "官方事实",
-      "summary": "国家能源局综合司发布“人工智能+”能源试点项目清单，共93个项目入选，其中19项为能源新业态试点，覆盖储能安全诊断、区域综合能源规划、大规模车网互动、绿电直连算电协同、虚拟电厂多时空尺度智能协同运营等7大场景。南网数研院、南网科研院、中国电科院、南瑞及国网四川/江苏/湖北电力等深度参与。",
-      "key_metrics": ["试点总数：93个", "能源新业态试点：19项", "VPP多时空协同试点：4项", "绿电直连算电协同：2项"]
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "民企因何青睐虚拟电厂",
+      "published_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "source_name": "中国青年网",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vaWp4dWNoZzBaUjdWMVJ2NUNCM3ExdlYyN25ZNjEwQ3RjMVIxNndlZWViaERNQm9VWkZROXNNb0FWOTUtbExrejlUNjlRSU5rbjEwWDJ2eTU2SVZqOWNLbXVOQTFRQ0N6UnJrUFN6aFdfazZIamc?oc=5",
+      "info_tag": "行业动态",
+      "summary": "报道分析民营企业布局虚拟电厂的动因，重点关注负荷聚合、辅助服务、需求响应和绿电交易等收益渠道，以及准入、盈利模型和技术门槛。",
+      "key_metrics": [
+        "负荷聚合商",
+        "辅助服务",
+        "需求响应"
+      ]
     },
     {
       "id": "2026-12-01-N03",
       "domain": "电网一张图、计算推演及电网数字化",
-      "title": "安徽蚌埠2.56亿元光储充虚拟电厂EPCO候选人公示，山东东阿750台区800套储能EPC招标",
+      "title": "国网信通：锚定电力AI 由项目驱动向产品驱动转型",
       "published_date": "2026-11-30",
-      "event_date": "2026-11-25 至 2026-11-27",
-      "source_name": "低碳网 / 中国储能网",
-      "source_url": "https://www.ditan.com/news/bidding/105731.html",
-      "info_tag": "官方事实",
-      "summary": "安徽蚌埠龙子湖区智慧能源虚拟电厂EPCO项目中标候选人公示，中铁三局电务+合肥中科类脑+正泰电气设计联合体以25590.88万元居首，含29.49MWp光伏、34MW/67.86MWh储能、830座充电桩及四大软件平台+5年运营期；同周山东聊城东阿县发布750个公用配电台区800套125kW/261kWh分布式储能EPC招标（1.65亿元，约0.79元/Wh）。",
-      "key_metrics": ["蚌埠VPP EPCO报价：2.56亿元（含5年运营）", "东阿台区储能规模：100MW/208.8MWh（750台区）", "台区储能EPC单价：约0.79元/Wh", "独立储能设备入围价：0.565-0.595元/Wh（辽宁铁岭）"]
+      "event_date": "2026-11-30",
+      "source_name": "证券之星",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBXeVlyUjk0VGxmRElKWHJJM2txWm1Hb255bVFqbVlaT2tXRzRqWWdKY0luMzNaQTBJOVRVR1pYVVd4Nng0XzBQVVR1RGx6bFRpdFdyYjJqYWtORzRxbUh0NkR3?oc=5",
+      "info_tag": "企业披露",
+      "summary": "国网信通表示将锚定电力人工智能，推动业务由项目驱动向产品驱动转型，围绕电网数字化、AI平台和标准化产品培育第二增长曲线。",
+      "key_metrics": [
+        "电力AI",
+        "产品化转型",
+        "电网数字化"
+      ]
     },
     {
       "id": "2026-12-01-N04",
       "domain": "A股市场、投资机会及宏观政策",
-      "title": "A股12月首个交易日震荡收跌，两市成交缩至1.90万亿元，AI硬件高位兑现",
-      "published_date": "2026-12-01",
-      "event_date": "2026-12-01",
-      "source_name": "澎湃新闻 / 21世纪经济报道",
-      "source_url": "https://m.thepaper.cn/newsDetail_forward_34600368",
+      "title": "国常会释放稳市新信号！大涨之后A股怎么走？数据揭秘胜率",
+      "published_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "source_name": "凤凰网财经",
+      "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9rUjAwWXhQREtNbWtaLWlhQ1dxckI3Y2lYQWJIUWNzRDh4N3lYbjVIbmFURmtqa2R5NmlQa1I3cVVFYk82RU1SZGEtQ1c2b29p?oc=5",
       "info_tag": "官方事实",
-      "summary": "12月1日A股三大指数及科创50集体收跌，上证综指跌0.58%报3653.22点，科创50跌3.54%报1371.68点。两市成交额18996亿元，较前一日减少4241亿元。此前大涨的AI硬件（通信、光模块）及传媒领跌，中际旭创、新易盛成交均超210亿元但跌幅居前；稀土永磁、房地产及煤炭板块逆势走强。",
-      "key_metrics": ["上证指数：3653.22 (-0.58%)", "科创50：1371.68 (-3.54%)", "两市成交额：18996亿元 (-4241亿)", "上涨/下跌家数：1533 / 3903"]
+      "summary": "国务院常务会议释放稳市场信号，市场关注政策组合拳对A股风险偏好与资金面的影响；报道通过历史数据复盘大涨后的市场胜率与结构特征。",
+      "key_metrics": [
+        "国常会",
+        "稳市信号",
+        "A股胜率"
+      ]
     },
     {
       "id": "2026-12-01-N05",
       "domain": "AI、科技、互联网及开源生态",
-      "title": "AWS发布AI原生办公三件套Quick Suite（Rust引擎），Anthropic推迟下一代模型预训练强化安全",
+      "title": "Hugging Face最新报告：中国模型领跑全球开源AI 性能落后闭源模型2-5个月",
       "published_date": "2026-12-01",
-      "event_date": "2026-11-30",
-      "source_name": "钛媒体 Edge AI Daily",
-      "source_url": "https://www.tmtpost.com/8223682.html",
-      "info_tag": "企业披露",
-      "summary": "AWS在re:Invent前夕推出Quick Docs、Quick Sheets、Quick Slides，定位企业级工作流操作系统，其中Sheets基于Rust引擎支持500+函数并直连数据库更新，Pro版20美元/月、Enterprise版40美元/月。同日Anthropic宣布将下一代模型预训练推迟至少6周至明年1月，抽调超100名技术骨干投入对齐与安全防护；Claude Code已在58%受访企业生产使用。",
-      "key_metrics": ["AWS Quick定价：$20-$40/人/月", "Quick Sheets函数支持：500+（Rust引擎）", "Anthropic预训练推迟：≥6周（超100人转入安全）", "Claude Code企业生产渗透率：58%（ETR调查）"]
+      "event_date": "2026-12-01",
+      "source_name": "cnBeta.COM",
+      "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE01VWZHZVNudERZeUFrd2Q2a3VUcWtQOE9jZTFQQUNnRUxVRHdLdXJmd3VNYzQxYTF2NC02czRIZ05kbk92a1dEUGllS0FJaElPRGY2ek56M2UwQzU2dHpMUA?oc=5",
+      "info_tag": "行业动态",
+      "summary": "Hugging Face报告显示，中国开源模型在全球下载、衍生开发与产业落地方面表现领先，但整体性能较闭源模型仍落后约2—5个月，开源竞争持续加剧。",
+      "key_metrics": [
+        "开源模型",
+        "性能差距2-5个月",
+        "中国模型"
+      ]
     }
   ],
-  "research_topic": {
-    "title": "从“AI+能源”试点与发改委814号文，看“电网一张图+计算推演”向虚拟电厂与台区储能的复用路径",
-    "focus_domains": ["电网一张图、计算推演及电网数字化", "虚拟电厂、综合能源及新型电力系统"]
-  },
   "opportunities": [
-    {"project": "山东聊城东阿县750个公用配电台区800套分布式储能EPC", "region": "山东聊城", "owner": "山东建安恒业新能源开发有限公司", "stage": "已公开招标", "budget": "1.65亿元（约0.79元/Wh）", "tier": "A类：已确认采购机会", "fit": "台区拓扑建模、配网承载力与充放电策略优化", "source": "https://www.ditan.com/news/bidding/105731.html"},
-    {"project": "黑龙江大庆大同区翔辰100MW/400MWh构网型独立储能项目", "region": "黑龙江大庆", "owner": "黑龙江省创轩鹏晟科技有限公司", "stage": "已公开招标", "budget": "待开标披露", "tier": "A类：已确认采购机会", "fit": "构网型PCS暂态仿真与并网稳定性评估", "source": "https://www.cpem.org.cn/list35/120618.html"},
-    {"project": "安徽蚌埠龙子湖区智慧能源虚拟电厂建设EPCO", "region": "安徽蚌埠", "owner": "蚌埠市新图能源发展有限公司", "stage": "已公布中标候选人", "budget": "最高限价3.31亿 / 第一候选人2.56亿", "tier": "B类：已确认建设（关注分包/软件生态）", "fit": "光储充微电网+虚拟电厂+售电一体化平台架构参考", "source": "https://www.ditan.com/news/bidding/105731.html"},
-    {"project": "四川赛孚迅×四川能源新型能源集团（储能/VPP/绿电直连合作）", "region": "四川成都", "owner": "四川能源新型能源集团等", "stage": "战略合作签约", "budget": "未披露（首批试点筹备中）", "tier": "C类：潜在商业机会", "fit": "西南地区绿电直连与虚拟电厂聚合运营软件切入", "source": "https://www.ne21.com/news/show-234837.html"}
+    {
+      "project": "金冠电气中标国家电网项目",
+      "region": "河南",
+      "owner": "国家电网",
+      "stage": "中标公示",
+      "budget": "2741.98万元",
+      "tier": "A类：已确认采购机会",
+      "fit": "国网输配电设备采购监测，可作为电网物资招标与供应商跟踪切口",
+      "source": "https://news.google.com/rss/articles/CBMickFVX3lxTE56V2F0LUhTdWFzZmRvSk5kNXVxYW4wMkh4QlBBWFA3T2FhTVp3ZGdnUU0zQWdiaWVqUG1HMzRuV201M1Y5S2NDaW9sTWZldDM1Ykxhb1VPcHBNWHpxbnZjYlRqb1JlQlBuYktaajlveWxqUQ?oc=5"
+    },
+    {
+      "project": "三星电气子公司预中标国家电网项目",
+      "region": "浙江",
+      "owner": "国家电网",
+      "stage": "中标公示",
+      "budget": "约1.42亿元",
+      "tier": "A类：已确认采购机会",
+      "fit": "国网设备集采与配网数字化配套机会跟踪",
+      "source": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZURqWkZ5ODIxQWdoYzJWM3BHQjhOSTRKMFNfNlQtQ3I1eUtUeEF4bkY0SHRDVkVlWVhrSlRiWDJ2OElObzllZVZlRkx0bXY0Tl9ocURHSy1heGZsVGZiRmxhVzVYeHgyWmh5UEkxc1YzYTZQMTJkcHl0N2Q0R1pTVHB3b2tOcl9ReEd0Qw?oc=5"
+    },
+    {
+      "project": "综合能源管理项目签约落户张家港",
+      "region": "江苏张家港",
+      "owner": "未披露",
+      "stage": "战略合作",
+      "budget": "未披露",
+      "tier": "C类：潜在商业机会",
+      "fit": "综合能源服务、园区能源管理与负荷侧资源聚合切入点",
+      "source": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE00YUV3c2tnSkhVN0xveDJxMG52ME1zNlE1SXNWelFrajdHSWVGY29GeUQyeWVrcGVlVWlHNnh0c0ljejJNeVhiY3dOV3dnQjVXUml3UHIzeUVSWEFoX01Gd0JYR2s?oc=5"
+    },
+    {
+      "project": "安徽桐城抽水蓄能电站500千伏送出工程送电",
+      "region": "安徽桐城",
+      "owner": "电网企业",
+      "stage": "已确认建设",
+      "budget": "未披露",
+      "tier": "B类：已确认建设",
+      "fit": "抽蓄送出工程、电网调度运行与数字化推演配套机会",
+      "source": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1neGxCcTlRZTh6LUZ4NWhsUmQ2ajJpa0lld1d5Ylg2ay0xRFpUNVZpSG5DcXZVSVdvZGtHLXFPMTNRNy1YZnY3Y1RFSEJVUlhLVUxOMmRKaS1CeDZwb0pDcA?oc=5"
+    }
   ],
   "follow_up_items": [
-    {"target": "发改办能源〔2026〕814号《虚拟电厂参与电力市场交易工作指引》附件全文", "stage": "已发文通知，待研读附件细则", "next_milestone": "提取准入容量、响应时延、结算与基线核定条款", "priority": "高"},
-    {"target": "国家能源局“人工智能+”能源93个试点清单（尤其国网四川电力/南网数研院VPP项目）", "stage": "清单已公布", "next_milestone": "追踪具体项目招标公告及技术规范书", "priority": "高"},
-    {"target": "安徽蚌埠2.56亿元VPP EPCO中标正式结果与软件平台交付拆解", "stage": "中标候选人公示期", "next_milestone": "确认正式中标通知书及5年运营考核指标", "priority": "中"},
-    {"target": "A股AI硬件板块（光模块/算力）缩量回调后的资金承接情况", "stage": "高位兑现首日", "next_milestone": "观察两市成交额是否守住1.8万亿及业绩兑现期估值", "priority": "中"}
-  ],
-  "limitations": [
-    "发改委814号文正文页面仅含通知正文及PDF/OFD附件下载链接，本次未解析附件PDF内部具体量化条款，已列入高优先级待核实跟踪事项。",
-    "当前云端对话环境在会话休眠期间会暂停后台进程，定时调度需结合 GitHub Actions（推荐用于 GitHub Pages 自动更新）或用户自有 SSH 主机实现每日北京时间 09:00 自动触发。"
+    {
+      "target": "虚拟电厂参与电力市场交易政策落地",
+      "stage": "国家层面指引已发布",
+      "next_milestone": "各省实施细则、首批市场化交易案例与结算规则",
+      "priority": "高"
+    },
+    {
+      "target": "国网信通电力AI产品化转型",
+      "stage": "企业战略披露",
+      "next_milestone": "标准化产品发布、订单落地与电网AI平台推广",
+      "priority": "高"
+    },
+    {
+      "target": "中国开源模型与闭源模型性能差距",
+      "stage": "Hugging Face报告发布",
+      "next_milestone": "下一代开源模型发布及第三方评测结果",
+      "priority": "中"
+    },
+    {
+      "target": "A股稳市政策与市场风险偏好",
+      "stage": "国常会释放稳市信号",
+      "next_milestone": "具体政策工具落地、成交额与资金流向变化",
+      "priority": "中"
+    },
+    {
+      "target": "国家电网设备招标与中标履约",
+      "stage": "中标公示",
+      "next_milestone": "合同签订、交付排产与后续批次招标",
+      "priority": "中"
+    }
   ]
 }
