@@ -1,0 +1,29 @@
+{
+  "system_name": "每日投资·科技·能源产业情报研究系统",
+  "version": "4.0",
+  "timezone": "Asia/Shanghai",
+  "daily_schedule_time": "09:00",
+  "target_news_count": 5,
+  "lookback_hours_primary": 24,
+  "lookback_hours_fallback": 72,
+  "domains": [
+    {"id": "market", "name": "A股市场、投资机会及宏观政策", "weight": 0.25},
+    {"id": "ai_tech", "name": "AI、科技、互联网及开源生态", "weight": 0.25},
+    {"id": "grid_digital", "name": "电网一张图、计算推演及电网数字化", "weight": 0.25},
+    {"id": "vpp_energy", "name": "虚拟电厂、综合能源及新型电力系统", "weight": 0.25}
+  ],
+  "theme": {
+    "primary": "#0D9488",
+    "secondary": "#16858D",
+    "tech_module": "#397B8D",
+    "mid_layer": "#526F85",
+    "base_module": "#64748B",
+    "bg_light": "#F8FAFC",
+    "card_bg": "#FFFFFF",
+    "text_primary": "#0F172A",
+    "text_secondary": "#64748B",
+    "border": "#E2E8F0",
+    "cn_market_up": "#DC2626",
+    "cn_market_down": "#16A34A"
+  }
+}

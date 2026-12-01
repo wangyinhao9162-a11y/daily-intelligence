@@ -1,0 +1,23 @@
+{
+  "priority_1_official": [
+    {"name": "中国政府网", "url": "https://www.gov.cn"},
+    {"name": "国家发展改革委", "url": "https://www.ndrc.gov.cn"},
+    {"name": "国家能源局", "url": "https://www.nea.gov.cn"},
+    {"name": "国家电网电子商务平台", "url": "https://ecp.sgcc.com.cn"},
+    {"name": "南方电网供应链统一服务平台", "url": "https://www.bidding.csg.cn"},
+    {"name": "上海证券交易所", "url": "https://www.sse.com.cn"}
+  ],
+  "priority_2_media": [
+    {"name": "澎湃新闻", "url": "https://www.thepaper.cn"},
+    {"name": "21世纪经济报道", "url": "https://www.21jingji.com"},
+    {"name": "中国证券报", "url": "https://www.cs.com.cn"},
+    {"name": "财联社", "url": "https://www.cls.cn"}
+  ],
+  "priority_3_industry": [
+    {"name": "中关村储能产业技术联盟(CNESA)", "url": "https://www.cnesa.org"},
+    {"name": "世纪新能源网", "url": "https://www.ne21.com"},
+    {"name": "低碳网/中国储能网", "url": "https://www.ditan.com"},
+    {"name": "CPEM全国电力设备管理网", "url": "https://www.cpem.org.cn"},
+    {"name": "钛媒体", "url": "https://www.tmtpost.com"}
+  ]
+}

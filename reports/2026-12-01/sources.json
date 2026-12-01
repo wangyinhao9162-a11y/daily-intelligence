@@ -1,0 +1,71 @@
+{
+  "report_date": "2026-12-01",
+  "verified_at": "2026-12-01T16:15:00+08:00",
+  "total_sources_checked": 7,
+  "sources": [
+    {
+      "id": "S1",
+      "title": "关于印发《虚拟电厂参与电力市场交易工作指引》的通知(发改办能源〔2026〕814号)",
+      "publisher": "国家发展和改革委员会",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html",
+      "priority": "第一优先级（官方来源）",
+      "verified": true
+    },
+    {
+      "id": "S2",
+      "title": "93个项目入选国家能源局试点！聚焦七大高价值场景",
+      "publisher": "中关村储能产业技术联盟(CNESA)",
+      "url": "https://www.cnesa.org/policy/detail/?column_id=6&id=8857",
+      "priority": "第三优先级（行业专业媒体，附官方清单）",
+      "verified": true
+    },
+    {
+      "id": "S3",
+      "title": "4储能项目中标报价及700MWh招标动态汇总",
+      "publisher": "低碳网 / 中国储能网",
+      "url": "https://www.ditan.com/news/bidding/105731.html",
+      "priority": "第三优先级（行业招投标汇总）",
+      "verified": true
+    },
+    {
+      "id": "S4",
+      "title": "A股弱势震荡集体收跌，两市成交额降至18996亿元",
+      "publisher": "澎湃新闻",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34600368",
+      "priority": "第二优先级（权威媒体）",
+      "verified": true
+    },
+    {
+      "id": "S5",
+      "title": "A股收评：上证指数下跌0.58%，两市成交额不足2万亿，71股涨停",
+      "publisher": "21世纪经济报道",
+      "url": "https://m.21jingji.com/article/20261201/herald/8c316ccfd9d68c7f3cba147d3d4fb923.html",
+      "priority": "第二优先级（权威财经媒体，与S4交叉核验）",
+      "verified": true
+    },
+    {
+      "id": "S6",
+      "title": "Edge AI Daily 早报（12月1日）",
+      "publisher": "钛媒体",
+      "url": "https://www.tmtpost.com/8223682.html",
+      "priority": "第二/三优先级（科技媒体）",
+      "verified": true
+    },
+    {
+      "id": "S7",
+      "title": "两家巨头签约：涉及储能、虚拟电厂及绿电直连等合作！",
+      "publisher": "世纪新能源网",
+      "url": "https://www.ne21.com/news/show-234837.html",
+      "priority": "第三优先级（行业专业媒体）",
+      "verified": true
+    },
+    {
+      "id": "S8",
+      "title": "100MW/400MWh！大庆大同构网储能项目公开招标",
+      "publisher": "CPEM全国电力设备管理网",
+      "url": "https://www.cpem.org.cn/list35/120618.html",
+      "priority": "第三优先级（电力招投标媒体）",
+      "verified": true
+    }
+  ]
+}

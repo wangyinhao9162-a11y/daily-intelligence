@@ -1,0 +1,16 @@
+=== Checking Workspace HTML: /home/antigravity/daily-intelligence/reports/2026-12-01/index.html ===
+Desktop overflow: False, Mobile overflow: False
+Unified 18,996: True, No 19,005: True, No 1.90万亿: True
+Opp buttons: '全部 (4)' | 'A类（已进入采购 2）'
+ECharts (5): [{'w': 442, 'h': 290}, {'w': 435, 'h': 210}, {'w': 478, 'h': 230}, {'w': 268, 'h': 230}, {'w': 268, 'h': 230}], SVGs: 2
+Calc -> base payback: 14.9 年 (arb: 390.0 万元), arb off: 无法回收 (0.0 万元), calls=1: 无法回收
+Modes -> 30s(sec02=True, sec06_col=True, click_open=True), 3m(sec05=True, sec07_col=True)
+Errors (0): []
+=== Checking Self-Contained Artifact HTML: /home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/a0ec2ef2-b62e-4568-ac10-0919beb15c24/daily_intelligence_2026-12-01.html ===
+Desktop overflow: False, Mobile overflow: False
+Unified 18,996: True, No 19,005: True, No 1.90万亿: True
+Opp buttons: '全部 (4)' | 'A类（已进入采购 2）'
+ECharts (5): [{'w': 442, 'h': 290}, {'w': 435, 'h': 210}, {'w': 478, 'h': 230}, {'w': 268, 'h': 230}, {'w': 268, 'h': 230}], SVGs: 2
+Calc -> base payback: 14.9 年 (arb: 390.0 万元), arb off: 无法回收 (0.0 万元), calls=1: 无法回收
+Modes -> 30s(sec02=True, sec06_col=True, click_open=True), 3m(sec05=True, sec07_col=True)
+Errors (0): []
