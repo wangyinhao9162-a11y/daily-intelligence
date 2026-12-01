@@ -2,7 +2,7 @@
 """
 每日投资·科技·能源产业情报研究系统 V4.1 - 自动化执行入口
 功能：
-1. 调用 Gemini (Google Search Grounding) 检索当日四大领域核心产业情报
+1. 抓取四大领域实时 RSS/公开新闻候选，并调用 DeepSeek（或回退 Gemini）分析筛选
 2. 保存 report.json / report.md 并归档至 data/intelligence.db
 3. 自动生成交互式网页报告 reports/YYYY-MM-DD/index.html
 4. 自动更新历史归档页 reports/index.html 与首页跳转 index.html
@@ -14,9 +14,11 @@ import os
 import re
 import shutil
 import sqlite3
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "data" / "intelligence.db"
@@ -698,10 +700,131 @@ def rebuild_archive_and_root_index() -> str | None:
     return latest["date"]
 
 
+def fetch_rss_candidates(max_per_feed: int = 8) -> list[dict[str, str]]:
+    """抓取四大领域实时 RSS 新闻候选，供 DeepSeek 筛选总结。"""
+    import requests
+
+    feeds = [
+        (
+            "虚拟电厂、综合能源及新型电力系统",
+            f"https://news.google.com/rss/search?q={quote('虚拟电厂 OR 综合能源 OR 分布式储能 OR 新型电力系统')}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        ),
+        (
+            "电网一张图、计算推演及电网数字化",
+            f"https://news.google.com/rss/search?q={quote('国家电网 OR 南方电网 OR 配电网数字化 OR 台区储能')}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        ),
+        (
+            "A股市场、投资机会及宏观政策",
+            f"https://news.google.com/rss/search?q={quote('A股 收盘 OR 科创50 OR 国家发改委 能源政策')}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        ),
+        (
+            "AI、科技、互联网及开源生态",
+            f"https://news.google.com/rss/search?q={quote('人工智能 大模型 OR 开源 AI OR 算力')}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        ),
+        ("AI、科技、互联网及开源生态", "https://36kr.com/feed"),
+        ("AI、科技、互联网及开源生态", "https://hnrss.org/frontpage"),
+    ]
+
+    candidates: list[dict[str, str]] = []
+    seen_titles: set[str] = set()
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; DailyIntelligenceBot/4.1)"}
+
+    for domain_hint, url in feeds:
+        try:
+            resp = requests.get(url, headers=headers, timeout=12)
+            resp.raise_for_status()
+            root = ET.fromstring(resp.content)
+            items = root.findall(".//item")[:max_per_feed]
+            for it in items:
+                title = (it.findtext("title") or "").strip()
+                link = (it.findtext("link") or "").strip()
+                pub_date = (it.findtext("pubDate") or "").strip()
+                source_el = it.find("source")
+                source_name = (
+                    (source_el.text or "").strip()
+                    if source_el is not None and source_el.text
+                    else "公开RSS"
+                )
+                if not title or title in seen_titles:
+                    continue
+                seen_titles.add(title)
+                candidates.append(
+                    {
+                        "domain_hint": domain_hint,
+                        "title": title,
+                        "link": link,
+                        "pub_date": pub_date,
+                        "source_name": source_name,
+                    }
+                )
+        except Exception as exc:
+            print(f"[RSS] 抓取失败 ({url[:60]}...): {exc}")
+    return candidates
+
+
+def call_deepseek(prompt: str, api_key: str, model_name: str) -> str:
+    import requests
+
+    endpoint = "https://api.deepseek.com/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+
+    models_to_try = [model_name]
+    if model_name != "deepseek-chat":
+        models_to_try.append("deepseek-chat")
+
+    last_error = None
+    for m in models_to_try:
+        payload = {
+            "model": m,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "你是严谨的产业情报研究助手，严格只输出合法 JSON 对象，不输出任何多余解释。",
+                },
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": 0.2,
+            "response_format": {"type": "json_object"},
+        }
+        resp = requests.post(endpoint, headers=headers, json=payload, timeout=90)
+        if resp.status_code == 200:
+            data = resp.json()
+            print(f"[DeepSeek] 使用模型 {m} 调用成功。")
+            return data["choices"][0]["message"]["content"] or ""
+        last_error = f"HTTP {resp.status_code}: {resp.text[:300]}"
+        print(f"[DeepSeek] 模型 {m} 调用失败 ({last_error})")
+        if resp.status_code in (400, 404) and "model" in resp.text.lower() and m != models_to_try[-1]:
+            print(f"[DeepSeek] 自动回退至 {models_to_try[-1]}...")
+            continue
+        break
+
+    raise RuntimeError(f"DeepSeek API 调用失败: {last_error}")
+
+
+def call_gemini(prompt: str, api_key: str, model_name: str) -> str:
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(api_key=api_key)
+    resp = client.models.generate_content(
+        model=model_name,
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            tools=[types.Tool(google_search=types.GoogleSearch())],
+            temperature=0.2,
+        ),
+    )
+    return resp.text or ""
+
+
 def main() -> None:
     now_sh = datetime.now(TZ_SH)
     today_str = now_sh.strftime("%Y-%m-%d")
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
 
     report_dir = BASE_DIR / "reports" / today_str
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -712,29 +835,31 @@ def main() -> None:
     if vendor_echarts.exists() and not (assets_dir / "echarts.min.js").exists():
         shutil.copy2(vendor_echarts, assets_dir / "echarts.min.js")
 
-    if not api_key:
-        print(f"[{today_str}] GEMINI_API_KEY 未设置，跳过在线生成，保持现有归档。")
+    if not deepseek_key and not gemini_key:
+        print(f"[{today_str}] DEEPSEEK_API_KEY 与 GEMINI_API_KEY 均未设置，跳过在线生成。")
         return
 
-    try:
-        from google import genai
-        from google.genai import types
-    except ImportError:
-        print("请先安装 google-genai: pip install google-genai")
-        return
-
-    client = genai.Client(api_key=api_key)
     report_number = get_next_report_number(today_str)
     recent_titles = get_recent_titles(25)
 
+    candidates = fetch_rss_candidates() if deepseek_key else []
+    candidates_block = ""
+    if candidates:
+        candidates_json = json.dumps(candidates[:32], ensure_ascii=False)
+        candidates_block = (
+            f"\n以下是今日实时抓取到的公开新闻候选（请优先从中筛选真实新闻并保留原始 source_url 与 source_name）：\n"
+            f"{candidates_json}\n"
+        )
+
     prompt = (
-        f"今天是北京时间 {today_str}。请作为产业情报研究助手，使用联网搜索检索最近24小时内"
-        f"（必要时放宽至48小时）最具研究价值的5条真实新闻，均匀覆盖四大领域："
+        f"今天是北京时间 {today_str}。请作为产业情报研究助手，精选最具研究价值的 5 条真实新闻，"
+        f"均匀覆盖四大领域："
         f"1) 虚拟电厂、综合能源及新型电力系统；"
         f"2) 电网一张图、计算推演及电网数字化；"
         f"3) A股市场、投资机会及宏观政策；"
         f"4) AI、科技、互联网及开源生态。\n"
         f"避免与以下历史新闻重复：{recent_titles}。\n"
+        f"{candidates_block}\n"
         f"严格只返回合法 JSON（不要附加任何解释文字），结构如下：\n"
         f'{{\n'
         f'  "headline": "第{report_number}期｜一句话概括今日核心信号",\n'
@@ -776,16 +901,13 @@ def main() -> None:
         f'}}'
     )
 
-    model_name = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip() or "gemini-3.8-flash"
-    resp = client.models.generate_content(
-        model=model_name,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            tools=[types.Tool(google_search=types.GoogleSearch())],
-            temperature=0.2,
-        ),
-    )
-    raw_text = resp.text or ""
+    if deepseek_key:
+        ds_model = os.environ.get("DEEPSEEK_MODEL", "deepseek-flash").strip() or "deepseek-flash"
+        raw_text = call_deepseek(prompt, deepseek_key, ds_model)
+    else:
+        gm_model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip() or "gemini-3.8-flash"
+        raw_text = call_gemini(prompt, gemini_key, gm_model)
+
     (report_dir / "raw_response.txt").write_text(raw_text, encoding="utf-8")
 
     payload = extract_json_payload(raw_text)
