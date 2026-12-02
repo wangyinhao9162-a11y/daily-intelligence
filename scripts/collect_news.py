@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import quote, urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 RETRYABLE = {408, 429, 500, 502, 503, 504}
@@ -103,6 +103,56 @@ def read_feed(body, feed, now, max_age, official_hosts):
     return rows
 
 
+
+def policy_candidates(body, feed, now, max_age):
+    """Read links on the configured policy index with publication dates in the URL."""
+    path_pattern = re.compile(r"/(?:xxgk/zcfb|xwdt/tzgg)/.*?/t(\d{8})_\d+\.html$")
+    host = urlsplit(feed["url"]).hostname
+
+    class Links(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.current = None
+            self.rows = {}
+
+        def handle_starttag(self, tag, attrs):
+            if tag != "a":
+                return
+            attrs = dict(attrs)
+            url = urljoin(feed["url"], attrs.get("href") or "")
+            match = path_pattern.search(urlsplit(url).path) if safe_url(url) and host_matches(url, {host}) else None
+            if match:
+                self.current = (url, match[1], [attrs.get("title") or ""])
+
+        def handle_data(self, data):
+            if self.current:
+                self.current[2].append(data)
+
+        def handle_endtag(self, tag):
+            if tag != "a" or not self.current:
+                return
+            url, stamp, (title, *text) = self.current
+            self.current = None
+            title = clean(title or "".join(text), 200)
+            if not any(term in title for term in feed["terms"]):
+                return
+            try:
+                published = datetime.strptime(stamp, "%Y%m%d").replace(tzinfo=now.tzinfo)
+            except ValueError:
+                return
+            if not now - max_age <= published <= now:
+                return
+            self.rows[url] = {
+                "domain_id": feed["domain"], "title": title, "url": url, "source_name": feed["name"],
+                "published_at": published.date().isoformat(), "excerpt": "", "source_kind": "官方直链",
+                "age_hours": (now - published).total_seconds() / 3600,
+            }
+
+    parser = Links()
+    parser.feed(body.decode("utf-8", errors="replace"))
+    return list(parser.rows.values())[:6]
+
+
 def collect(settings, sources, now, earlier_titles):
     official_hosts = {urlsplit(row["url"]).hostname for row in sources["priority_1_official"]}
     max_age = timedelta(hours=settings["lookback_hours_fallback"])
@@ -114,6 +164,7 @@ def collect(settings, sources, now, earlier_titles):
             params = urlencode({"q": f"{query} when:{max_age.days + 1}d", "hl": "zh-CN", "gl": "CN", "ceid": "CN:zh-Hans"})
             feeds.append({"domain": domain, "url": f"https://news.google.com/rss/search?{params}"})
     feeds.extend(sources.get("direct_feeds", []))
+    feeds.extend(sources.get("policy_indexes", []))
 
     def fetch(feed):
         try:
@@ -122,6 +173,8 @@ def collect(settings, sources, now, earlier_titles):
                 body = response.read(1_500_001)
             if len(body) > 1_500_000:
                 raise ValueError("feed exceeds size limit")
+            if feed.get("terms"):
+                return policy_candidates(body, feed, now, max_age)
             return read_feed(body, feed, now, max_age, official_hosts)
         except (OSError, ValueError, ET.ParseError) as exc:
             print(f"[RSS] {feed['domain']} / {urlsplit(feed['url']).netloc}: {type(exc).__name__}")

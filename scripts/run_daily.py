@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 from collect_news import DEFAULT_MODELS, clean, collect, generate, model_payload, title_key
 from render_site import render_markdown, render_report, rebuild_indexes
+from research_sections import BASE_RESEARCH
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "data" / "intelligence.db"
@@ -213,10 +214,9 @@ def strings(value, count, length):
 
 
 def select_news(payload, candidates, settings, analyzed):
-    by_id = {candidate["id"]: candidate for candidate in candidates}
     selections = {clean(row.get("source_id")): row for row in objects(payload, "news_items")}
     rows = [candidate for candidate in candidates if candidate["id"] in selections]
-    if not rows:
+    if not rows and candidates:
         raise ValueError("无有效候选编号")
     domain_order = ("grid_digital", "vpp_energy", "market", "ai_tech")
     rows.sort(key=lambda row: (
@@ -243,7 +243,9 @@ def select_news(payload, candidates, settings, analyzed):
             "info_tag": row["source_kind"],
             "window": "24小时内" if row["age_hours"] <= settings["lookback_hours_primary"] else "72小时补充",
             "summary": row["excerpt"], "key_metrics": metrics,
-            "analysis": clean(choice.get("analysis"), 260) if analyzed else "",
+            "analysis": clean(choice.get("analysis"), 280) if analyzed else "",
+            "risk": clean(choice.get("risk"), 180) if analyzed else "",
+            "next_step": clean(choice.get("next_step"), 180) if analyzed else "",
         })
     return news
 
@@ -299,18 +301,35 @@ def prepare_report(payload, candidates, settings, capture, now, number, provider
                 "next_milestone": milestone, "priority": "高" if row.get("priority") == "高" else "中",
                 "source_id": source["id"], "source_url": source["url"],
             })
-    used = {row["source_id"] for row in news + opportunities + follow_ups[:8]}
+    proposal = payload.get("research")
+    research = BASE_RESEARCH
+    if analyzed and isinstance(proposal, dict):
+        fields = {key: clean(proposal.get(key), 420) for key in BASE_RESEARCH if key != "source_ids"}
+        source_ids = [key for key in strings(proposal.get("source_ids"), 4, 8)
+                      if key in sources and sources[key]["source_kind"] != "聚合线索"]
+        if source_ids and all(fields.values()):
+            research = {**fields, "source_ids": list(dict.fromkeys(source_ids))}
+    used = {row["source_id"] for row in news + opportunities + follow_ups[:8]} | set(research["source_ids"])
     label = {"gemini": "Gemini", "deepseek": "DeepSeek", "rss": "RSS"}[provider]
+    if analyzed:
+        status = "analyzed"
+        provenance = f"公开来源取样 · {label} 分析"
+    elif candidates:
+        status = "rss_only"
+        provenance = "来源速览与独立专题 · 新闻待补研判"
+    else:
+        status = "research_only"
+        provenance = "独立专题 · 本期实时来源待核验"
     return {
         "report_date": date, "weekday": WEEKDAYS[now.weekday()], "report_number": number,
         "generated_at": now.isoformat(timespec="seconds"), "cutoff_time": now.strftime("%Y-%m-%d %H:%M"),
         "timezone": "Asia/Shanghai", "headline": (clean(payload.get("headline"), 100) if analyzed else "")
-        or ("今日产业情报" if analyzed else "今日信源速览"),
-        "verification_status": f"公开 RSS 取样 · {label} 分析" if analyzed else "公开 RSS 取样 · 待补分析",
+        or research["title"],
+        "verification_status": provenance,
         "executive_summary": (clean(payload.get("executive_summary"), 430) if analyzed else "")
-        or "本期按四个领域列出近期公开线索。每条附发布时间和信源入口。",
+        or research["finding"],
         "keywords": strings(payload.get("keywords"), 8, 30) if analyzed else [],
-        "generation": {"provider": provider, "model": model, "status": "analyzed" if analyzed else "rss_only"},
+        "generation": {"provider": provider, "model": model, "status": status}, "research": research,
         "coverage": {**capture, "candidates": len(candidates), "target": settings["target_news_count"],
                      "fresh": sum(row["window"] == "24小时内" for row in news)},
         "sources": [source for source in candidates if source["id"] in used],
@@ -324,7 +343,8 @@ def build_prompt(candidates, settings, watchlist, now):
 选择最多 {settings['target_news_count']} 条，优先 24 小时，覆盖有候选的领域；第 5 条优先电网一张图或虚拟电厂。
 电网重点关心省侧一张图、气象、计算推演、配网台区、模型和调度数据；虚拟电厂重点观察规则、响应机制、交易和项目进度。
 headline 写当天主线，不加期数。executive_summary 是基于选中候选的研判，标明推断和待核验点。
-对于只有标题的聚合线索，analysis 只写业务影响或下一步验证，禁止扩写标题没有的事实、数字、政策细节和交易表现。
+逐条提供业务影响、证据边界和可执行的下一核验动作。只有标题的聚合线索只能写条件式判断，不扩写标题未披露的事实。
+research 是针对当天主题的独立研究，以直链候选作依据。写清谁有购买或使用需求、省侧一张图与气象如何合并、计算推演如何单独验收、虚拟电厂需补什么环节、怎样做试点验证，以及证伪条件。没有信源就留空，由程序呈现已标注的常设研究。
 key_metrics 只允许逐字摘录信源标题/摘要里的指标片段。没有则留空。
 机会仅限电网与综合能源。A 限官方采购/中标，B 限官方已披露建设/试点。聚合线索只给 C。
 不得猜测规模、预算、业主或地区。来源不足时，opportunities 和 follow_up_items 可留空。
@@ -332,7 +352,8 @@ key_metrics 只允许逐字摘录信源标题/摘要里的指标片段。没有�
 返回 JSON 对象：
 {{
   "headline": "", "executive_summary": "", "keywords": [],
-  "news_items": [{{"source_id":"S01","analysis":"","key_metrics":[]}}],
+  "news_items": [{{"source_id":"S01","analysis":"","risk":"","next_step":"","key_metrics":[]}}],
+  "research": {{"title":"","finding":"","buyer":"","reuse":"","gap":"","next_check":"","risk":"","source_ids":[]}},
   "opportunities": [{{"source_id":"S02","project":"","region":"","owner":"","stage":"","budget":"","tier":"C","fit":""}}],
   "follow_up_items": [{{"source_id":"S03","next_milestone":"","priority":"中"}}]
 }}
@@ -411,20 +432,25 @@ def main():
     date = now.date().isoformat()
     report_dir = BASE_DIR / "reports" / date
     previous = read_json(report_dir / "report.json") if is_complete(report_dir) else None
-    previous_analyzed = previous and previous.get("generation", {}).get("status") != "rss_only"
+    previous_status = (previous or {}).get("generation", {}).get("status", "analyzed")
+    previous_analyzed = previous and previous_status == "analyzed"
     if previous_analyzed and not args.refresh:
         print(f"[{date}] 已有完整简报，第 {previous['report_number']} 期；跳过重复生成")
         return
     candidates, capture = collect(
         settings, read_json(BASE_DIR / "config/sources.json"), now, earlier_titles(date)
     )
-    if not candidates:
-        raise SystemExit(f"[{date}] 没有可用的 72 小时内新信源，保留当前已发布简报")
     number = previous["report_number"] if previous else get_next_report_number(date)
-    data = get_report(candidates, settings, capture, read_json(BASE_DIR / "config/watchlist.json"), now, number)
-    if previous and data["generation"]["status"] == "rss_only":
-        print(f"[{date}] 已发布第 {number} 期，等待模型恢复后补充分析")
-        return
+    if candidates:
+        data = get_report(candidates, settings, capture, read_json(BASE_DIR / "config/watchlist.json"), now, number)
+    else:
+        print("::warning::今日缺少可用新信源，出版独立专题，补跑将重新尝试采集")
+        data = prepare_report({}, [], settings, capture, now, number, "rss", "")
+    quality = {"research_only": 0, "rss_only": 1, "analyzed": 2}
+    if previous and data["generation"]["status"] != "analyzed":
+        if quality[data["generation"]["status"]] <= quality[previous_status]:
+            print(f"[{date}] 第 {number} 期已发布，当前采集结果不足以更新")
+            return
     publish(data, report_dir, settings)
     print(f"[{date}] 第 {number} 期已生成 · {data['verification_status']}")
 

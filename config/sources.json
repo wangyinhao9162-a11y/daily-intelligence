@@ -92,5 +92,20 @@
       "name": "36氪",
       "url": "https://36kr.com/feed"
     }
+  ],
+  "policy_indexes": [
+    {
+      "name": "国家发展改革委",
+      "domain": "vpp_energy",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/",
+      "terms": [
+        "虚拟电厂",
+        "电力市场",
+        "新型储能",
+        "综合能源",
+        "电力需求侧",
+        "新型电力系统"
+      ]
+    }
   ]
 }

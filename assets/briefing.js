@@ -29,7 +29,7 @@ bindFilter("[data-mode]", button => {
     section.hidden = Number(section.dataset.level) > level;
   });
 });
-document.querySelectorAll(".jumps a, .grid-map a").forEach(link => link.addEventListener("click", () => {
+document.querySelectorAll(".jumps a, .hero a[href^='#']").forEach(link => link.addEventListener("click", () => {
   const target = document.getElementById(link.hash.slice(1));
   if (target?.closest("[data-level]")?.hidden) document.querySelector("[data-mode='3']").click();
 }));
