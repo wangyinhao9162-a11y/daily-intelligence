@@ -6,7 +6,7 @@
   "timezone": "Asia/Shanghai",
   "report_number": 2,
   "headline": "第2期｜新型电力系统走向指数化投资，算力调度与AI标准成为跨领域新变量",
-  "verification_status": "已通过 Gemini 联网检索生成 5 条核心情报",
+  "verification_status": "DeepSeek 分析 · 基于公开 RSS 候选",
   "executive_summary": "今日候选新闻中，虚拟电厂交易指引已被前期覆盖，新增信息集中在三个方向：一是新型电力系统相关指数工具被集中梳理，反映资本市场对电力设备、储能等板块的配置需求上升；二是南方电网深圳供电局以“三角梅”技术体系强化超大城市保供电，数字化运维成为可靠性提升主线；三是杭州算力调度平台、中国牵头AI标准的海外落地，提示算力与电力协同、标准话语权两条跨领域线索值得纳入电网数字化研究视野。",
   "keywords": [
     "新型电力系统指数",
@@ -154,5 +154,10 @@
       "next_milestone": "海外厂商采纳案例、认证与合规落地进展",
       "priority": "低"
     }
-  ]
+  ],
+  "generation": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "status": "analyzed"
+  }
 }
