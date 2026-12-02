@@ -30,7 +30,7 @@ def main():
                     latest.click()
                     assert page.url.endswith(latest_url)
                     page.goto(f"{base}/{issue}")
-                    expect(page.get_by_role("heading", name="电网一张图与计算推演")).to_be_visible()
+                    expect(page.get_by_role("heading", name="电网一张图与计算推演", exact=True)).to_be_visible()
                     expect(page.locator(".market-board")).to_contain_text("18,996 亿")
                     expect(page.locator("#calc-software output[data-result=profit]")).to_have_text("212.5 万元")
                     page.get_by_role("button", name="保守", exact=True).click()
