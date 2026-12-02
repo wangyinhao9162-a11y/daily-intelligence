@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>历史简报归档 | 每日投资·科技·能源产业情报研究系统 V4.0</title>
+  <title>历史简报归档 | 每日投资·科技·能源产业情报研究系统 V4.1</title>
   <style>
     :root { --primary: #0D9488; --bg: #F8FAFC; --card: #FFFFFF; --text: #0F172A; --muted: #64748B; --border: #E2E8F0; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 28px 20px; }
     .wrap { max-width: 1100px; margin: 0 auto; }
+    .head-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     h1 { margin: 0 0 6px; font-size: 26px; }
     .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
     .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -21,8 +22,11 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>📚 每日投资·科技·能源产业情报研究系统｜历史归档库</h1>
-    <div class="sub">支持按日期、研究领域、企业、项目与关键词检索历史简报与商业机会</div>
+    <div class="head-row">
+      <h1>📚 每日投资·科技·能源产业情报研究系统｜历史归档库</h1>
+      <a href="./2026-12-02/index.html">查看最新一期（2026-12-02 第2期）→</a>
+    </div>
+    <div class="sub">共收录 2 期简报 · 支持按日期、研究领域、企业、项目与关键词检索</div>
     <div class="toolbar">
       <input type="text" id="q" placeholder="搜索关键词、企业、项目（如：虚拟电厂、台区、南网）..." oninput="render()" style="flex:1;min-width:240px;" />
       <select id="domain" onchange="render()">
@@ -38,14 +42,32 @@
   <script>
     const reports = [
       {
-        date: "2026-12-01",
-        number: 1,
-        title: "第1期｜发改委814号文规范VPP入市，能源局93项AI+能源试点与750台区储能招标",
-        domains: ["虚拟电厂", "电网", "A股", "AI"],
-        keywords: "虚拟电厂 发改办能源〔2026〕814号 人工智能+能源 南网数研院 国网四川 蚌埠EPCO 东阿750台区 科创50 AWS Quick",
-        url: "./2026-12-01/index.html"
+            "date": "2026-12-02",
+            "number": 2,
+            "title": "第2期｜新型电力系统走向指数化投资，算力调度与AI标准成为跨领域新变量",
+            "domains": [
+                  "虚拟电厂",
+                  "电网",
+                  "A股",
+                  "AI"
+            ],
+            "keywords": "新型电力系统指数 保供电数字化 算力调度平台 AI标准国际化 国网招标",
+            "url": "./2026-12-02/index.html"
+      },
+      {
+            "date": "2026-12-01",
+            "number": 1,
+            "title": "第1期｜国家发改委、国家能源局印发《虚拟电厂参与电力市场交易工作指引》（发改办能源〔2026〕814号）",
+            "domains": [
+                  "虚拟电厂",
+                  "电网",
+                  "A股",
+                  "AI"
+            ],
+            "keywords": "国家发改委、国家能源局印发《虚拟电厂参与电力市场交易工作指引》（发改办能源〔2026〕814号） 国家能源局公布93个“人工智能+”能源试点项目，电网与虚拟电厂多时空协同成核心场景 安徽蚌埠2.56亿元光储充虚拟电厂EPCO候选人公示，山东东阿750台区800套储能EPC招标 A股12月首个交易日震荡收跌，两市成交缩至1.90万亿元，AI硬件高位兑现 AWS发布AI原生办公三件套Quick Suite（Rust引擎），Anthropic推迟下一代模型预训练强化安全",
+            "url": "./2026-12-01/index.html"
       }
-    ];
+];
     function render() {
       const q = document.getElementById('q').value.trim().toLowerCase();
       const d = document.getElementById('domain').value;
