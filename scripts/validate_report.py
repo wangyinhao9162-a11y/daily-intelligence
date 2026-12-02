@@ -43,16 +43,23 @@ def validate_links(path):
 def validate(edition):
     folder = BASE / "reports" / edition
     report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
-    if report["report_date"] != edition or not report["news_items"]:
+    research_only = report.get("generation", {}).get("status") == "research_only"
+    if report["report_date"] != edition or (not report["news_items"] and not research_only):
         raise ValueError("简报缺少有效的日期或情报")
     if not (folder / "report.md").stat().st_size:
         raise ValueError("缺少 Markdown 简报")
-    if report.get("coverage"):
+    if report.get("research"):
+        if not all(report["research"].get(key) for key in ("title", "finding", "buyer", "reuse", "gap", "next_check", "risk")):
+            raise ValueError("缺少专项研究的核心字段")
         manifest = json.loads((folder / "sources.json").read_text(encoding="utf-8"))
         ids = {source["id"] for source in manifest["sources"]}
         for key in ("news_items", "opportunities", "follow_up_items"):
-            if any(row["source_id"] not in ids for row in report[key]):
+            if any(row["source_id"] not in ids or not set(row.get("related_source_ids", [])) <= ids for row in report[key]):
                 raise ValueError(f"{key} 中存在未归档信源")
+        research_sources = set(report["research"]["source_ids"])
+        market_sources = set((report.get("market") or {}).get("source_ids", []))
+        if not (research_sources | market_sources) <= ids:
+            raise ValueError("专项研究或市场数据中存在未归档信源")
     for path in (BASE / "index.html", BASE / "reports/index.html", folder / "index.html"):
         validate_links(path)
     print(f"通过简报校验 · {edition}")

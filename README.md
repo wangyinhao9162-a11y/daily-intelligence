@@ -1,8 +1,8 @@
-# 每日投资 · 科技 · 能源产业情报 V4.2
+# 每日投资 · 科技 · 能源产业情报 V4.3
 
 [打开简报](https://wangyinhao9162-a11y.github.io/daily-intelligence/) · [历史归档](https://wangyinhao9162-a11y.github.io/daily-intelligence/reports/) · [Actions 运行记录](https://github.com/wangyinhao9162-a11y/daily-intelligence/actions)
 
-简报覆盖电网一张图与计算推演、虚拟电厂与综合能源、A 股与宏观、AI 与科技。网页版提供电网主题索引、四领域覆盖图、分级机会筛选、阅读模式和历史搜索。每个新刊同时归档 HTML、Markdown、JSON、信源记录和 SQLite 历史数据。
+简报覆盖电网一张图与计算推演、虚拟电厂与综合能源、A 股与宏观、AI 与科技。网页版提供电网一张图与计算推演专题、能力复用矩阵、能源软件与虚拟电厂双测算、收盘数据（有交叉核对来源时）、分级机会和历史搜索。每个新刊同时归档 HTML、Markdown、JSON、信源记录和 SQLite 历史数据。
 
 ## 自动发布
 
@@ -21,9 +21,9 @@
 | Variable `GEMINI_MODEL` | 默认为 `gemini-3.8-flash` |
 | Variable `DEEPSEEK_MODEL` | 默认为 `deepseek-flash` |
 
-- 首选模型出错或未通过信源校验时尝试备用模型。两者不可用时，仍可发布带出处的 RSS 信源速览。所有信源都不可用时保留上一期，并将运行标记为失败。
+- 首选模型出错或未通过信源校验时尝试备用模型。两者不可用时，仍可发布带出处的 RSS 信源速览。信源暂时不可用时发布标明时效和证据缺口的独立研究及测算，补跑仍会重试采集。
 - 候选从近 24 小时优先选择，必要时补充 72 小时窗口的资料。机会的 A/B 级需要匹配阶段的官方直链，聚合新闻保留入口及 C 级待核验状态。
-- 通过 `config/sources.json` 调整 RSS 查询，通过 `config/watchlist.json` 调整重点企业和区域。
+- 通过 `config/sources.json` 调整 RSS 查询与官方政策列表，通过 `config/watchlist.json` 调整重点企业和区域。
 
 ## 本地运行
 

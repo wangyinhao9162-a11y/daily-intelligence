@@ -49,6 +49,31 @@ class DailyTests(unittest.TestCase):
         rows = collect_news.read_feed(body, {"domain": "vpp_energy"}, NOW, timedelta(hours=72), {"nea.gov.cn"})
         self.assertEqual([(row["title"], row["source_kind"]) for row in rows], [("保留", "官方直链")])
 
+    def test_official_policy_index_keeps_the_direct_article(self):
+        feed = {"domain": "vpp_energy", "name": "发改委",
+                "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/", "terms": ["虚拟电厂"]}
+        body = ('<a href="./202612/t20261202_123.html">虚拟电厂交易通知</a>'
+                '<a href="https://example.org/xwdt/tzgg/202612/t20261202_999.html">虚拟电厂仿冒链接</a>'
+                '<a href="./202612/t20261202_456.html">农业政策</a>').encode()
+        items = collect_news.policy_candidates(body, feed, NOW, timedelta(hours=72))
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["published_at"], "2026-12-02")
+        self.assertEqual(items[0]["source_kind"], "官方直链")
+
+    def test_publish_independent_research_when_sources_are_unavailable(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            (base / "assets").symlink_to(ROOT / "assets", target_is_directory=True)
+            folder = base / "reports/2026-12-03"
+            with patch.object(run_daily, "BASE_DIR", base), patch.object(run_daily, "DB_PATH", base / "data/test.db"), \
+                    patch.object(validate_report, "BASE", base):
+                data = run_daily.prepare_report({}, [], SETTINGS, CAPTURE, NOW, 3, "rss", "")
+                self.assertEqual(data["generation"]["status"], "research_only")
+                self.assertTrue(data["research"]["finding"])
+                self.assertEqual(data["news_items"], [])
+                run_daily.publish(data, folder, SETTINGS)
+                validate_report.validate("2026-12-03")
+
     def test_news_uses_evidence_fields_and_distinct_domains(self):
         candidates = [candidate(), candidate(2), candidate(3, "market", hours=29), candidate(4, "ai_tech")]
         payload = {"news_items": [choice(1), choice(2), choice(3), choice(4), {"source_id": "S99"}]}
