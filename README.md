@@ -1,21 +1,37 @@
-# 每日投资·科技·能源产业情报研究系统 V4.0
+# 每日投资 · 科技 · 能源产业情报 V4.2
 
-基于 Antigravity Agent 构建的个人产业情报研究与可视化分析系统，聚焦四大核心领域：
-1. **A股市场、投资机会及宏观政策**
-2. **AI、科技、互联网及开源生态**
-3. **电网一张图、计算推演及电网数字化**（核心业务）
-4. **虚拟电厂、综合能源及新型电力系统**（未来拓展）
+[打开简报](https://wangyinhao9162-a11y.github.io/daily-intelligence/) · [历史归档](https://wangyinhao9162-a11y.github.io/daily-intelligence/reports/) · [Actions 运行记录](https://github.com/wangyinhao9162-a11y/daily-intelligence/actions)
 
-## 目录结构
-- `config/`：系统配置、信源清单、重点企业/机构监测名单、专项研究主题
-- `data/`：SQLite 历史情报数据库 (`intelligence.db`) 及分类 JSON 备份
-- `reports/`：每日生成的交互式 HTML 报告、Markdown、JSON、来源记录及历史归档首页 (`reports/index.html`)
-- `templates/`：本地依赖 (`vendor/echarts.min.js`) 与报告模板
-- `scripts/`：数据库初始化、归档、校验与自动化脚本
-- `logs/`：每日执行与浏览器验收日志
+简报覆盖电网一张图与计算推演、虚拟电厂与综合能源、A 股与宏观、AI 与科技。网页版提供电网主题索引、四领域覆盖图、分级机会筛选、阅读模式和历史搜索。每个新刊同时归档 HTML、Markdown、JSON、信源记录和 SQLite 历史数据。
 
-## 运行与校验
+## 自动发布
+
+- 每日北京时间 **09:17** 触发主流程，**09:47** 补跑。GitHub 排队及站点部署耗时会影响实际上线时间。
+- 日报生成、提交和线上核对串行执行。已有完整一期时直接核对 Pages。只有信源速览时，补跑会尝试补齐模型分析并沿用期号。
+- 工作流维持现有从默认分支发布的 Pages 配置。它会核对线上日期和生成时间，发现旧版时请求 Pages 重建，持续未更新时在 Actions 中标记失败。
+- Actions 的 **Daily Intelligence → Run workflow** 可立即补跑。选中 **重做今天已发布的简报** 可主动更新当天已完成的版本。
+
+## 模型及信源
+
+| 仓库配置 | 用途 |
+| --- | --- |
+| Secret `GEMINI_API_KEY` | Gemini API |
+| Secret `DEEPSEEK_API_KEY` | DeepSeek API |
+| Variable `REPORT_PROVIDER` | 首选生成后端，默认为 `gemini`，也可设为 `deepseek` |
+| Variable `GEMINI_MODEL` | 默认为 `gemini-3.8-flash` |
+| Variable `DEEPSEEK_MODEL` | 默认为 `deepseek-flash` |
+
+- 首选模型出错或未通过信源校验时尝试备用模型。两者不可用时，仍可发布带出处的 RSS 信源速览。所有信源都不可用时保留上一期，并将运行标记为失败。
+- 候选从近 24 小时优先选择，必要时补充 72 小时窗口的资料。机会的 A/B 级需要匹配阶段的官方直链，聚合新闻保留入口及 C 级待核验状态。
+- 通过 `config/sources.json` 调整 RSS 查询，通过 `config/watchlist.json` 调整重点企业和区域。
+
+## 本地运行
+
+使用 Python 3.12，无需安装生产依赖。
+
 ```bash
-python3 scripts/init_and_archive.py
-python3 scripts/validate_report.py 2026-12-01
+python scripts/run_daily.py --rebuild-index
+python scripts/validate_report.py
+python -m unittest discover -s tests -v
+python -m http.server 8000
 ```
