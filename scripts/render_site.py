@@ -37,7 +37,7 @@ def page(title, prefix, header, main, footer="", issue=False):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}｜每日产业情报</title>
-  <link rel="stylesheet" href="{prefix}assets/briefing.css?v=4.3">
+  <link rel="stylesheet" href="{prefix}assets/briefing.css?v=4.3.1">
   <script defer src="{prefix}assets/briefing.js?v=4.3"></script>
   {tools}
 </head>
@@ -55,6 +55,10 @@ def masthead(prefix, title, meta="", summary="", actions="", illustration=False)
     summary_html = f"<p>{e(summary)}</p>" if summary else ""
     visual = cover_figure() if illustration else ""
     split = " hero-split" if illustration else ""
+    first, separator, rest = title.partition("，")
+    heading = e(title)
+    if illustration and separator and 0 < len(first) <= 10 and 0 < len(rest) <= 12:
+        heading = f"<span>{e(first + separator)}</span><span>{e(rest)}</span>"
     return f"""
 <header class="masthead">
   <div class="shell">
@@ -69,7 +73,7 @@ def masthead(prefix, title, meta="", summary="", actions="", illustration=False)
     <div class="hero{split}">
       <div>
         <div class="meta">{meta}</div>
-        <h1>{e(title)}</h1>{summary_html}
+        <h1>{heading}</h1>{summary_html}
         {f'<div class="actions">{actions}</div>' if actions else ''}
       </div>
       {visual}

@@ -38,6 +38,7 @@ button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .55; }
 h1, h2, h3, p, figure { margin: 0; }
 h1 { font: 700 clamp(2.15rem, 4.4vw, 4.28rem)/1.16 var(--serif); letter-spacing: -.048em; text-wrap: balance; }
+.hero h1 span { display: inline-block; max-width: 100%; }
 h2 { font: 700 clamp(1.45rem, 2.7vw, 2rem)/1.25 var(--serif); letter-spacing: -.032em; }
 h3 { font: 700 1.07rem/1.45 var(--sans); }
 p + p { margin-top: .65rem; }
