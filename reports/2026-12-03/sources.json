@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-03",
+  "generated_at": "2026-12-03T09:52:19+08:00",
+  "generation": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "How do you build securely when AI is writing more of the code?",
+      "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+      "source_name": "GitHub Blog",
+      "published_at": "2026-12-03T02:30:34+08:00",
+      "excerpt": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of the code? appeared first on The GitHub Blog .",
+      "source_kind": "信源直链",
+      "age_hours": 7.36
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "虚拟电厂行业正迎来规模化快速放量，概念股获机构高度关注-36氪",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE50b1ZiUkx6YmxwN0NGNFpVZjhuc0YzVFZwSGFRWGhGYm14RkQzSHRxdzFBMHZfMlhJLU42dkJ5cU1EYVFJWmdXdlBlQUhELXJkT3pBZlBTU0pWbVB5dkptSA?oc=5",
+      "source_name": "36kr.com",
+      "published_at": "2026-12-03T08:04:54+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 1.79
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "顶层设计落子 虚拟电厂驶入规模化市场化快车道",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQk9kWFhrVUZvdjF4RXFvd1hOWUNSZkZLR0JTaGF0SU1qaEc4S0R2Ql96cnNlWElWbVlXcXdodUJBS3h3R0p4N2c4VjNweUw3QTZWNEg5ek5tZnEyS1JlTHZsWmVsODJ3b0p3dTZmV0R5SGV5Z1MtMURDbC1pTzE4MEg5aFVtOFNE?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-03T07:13:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 2.66
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "利好！虚拟电厂，顶层文件印发",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9qTVYxT1NOUEMxY0pSbFRxTWxRd3RCcFFtQVNhQlNYVHFFOE5sd3FxMzU5MEhJN2RUWmNNTWs1U01tb1BadU1aWDM0QkdKS0RoRHVEenR5YkUzU3V2?oc=5",
+      "source_name": "证券时报网",
+      "published_at": "2026-12-02T23:09:28+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 10.71
+    },
+    {
+      "id": "S21",
+      "domain_id": "vpp_energy",
+      "title": "率先多省落地！阳光新能源虚拟电厂打通家庭光伏聚合入市",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5aZzFpRlk3bU9ZR01lcXlFRVZ0cUYxMTgyOUg0MWZKOGhfVmtKZk1nemRVNHZ6bFFGSFpDbktnTkVqVGRXUjJWYjBEMVdjWmpIU0ItZU94T3YyYUtu?oc=5",
+      "source_name": "国际太阳能光伏网",
+      "published_at": "2026-12-02T21:22:04+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.5
+    }
+  ]
+}

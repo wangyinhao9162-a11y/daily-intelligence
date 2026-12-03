@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>虚拟电厂顶层文件与规模化信号密集，AI编码安全同步受关注｜每日产业情报</title>
+  <link rel="stylesheet" href="../../assets/briefing.css?v=4.4">
+  <script defer src="../../assets/briefing.js?v=4.3"></script>
+  <script defer src="../../assets/simulator.js"></script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <div class="topline">
+      <a class="brand" href="../../index.html">每日产业情报</a>
+      <div class="edition-meta"><time datetime="2026-12-03">2026年12月3日</time> · 星期四 · 第 3 期</div>
+      <nav aria-label="站点导航">
+        <a href="../../index.html">首页</a>
+        <a href="../../reports/index.html">历史归档</a>
+        <button type="button" class="button" data-theme-toggle aria-pressed="false">深色</button>
+      </nav>
+    </div>
+    <div class="edition-toolbar"><nav class="jumps" aria-label="本期目录"><a href="#brief">本期判断</a><a href="#market">A 股收盘</a><a href="#research">电网一张图与计算推演</a><a href="#calculator">商业测算</a><a href="#news">情报与证据</a><a href="#opportunities">商业机会</a><a href="#follow-up">待验证清单</a><a href="#sources">来源与口径</a></nav><div class="controls reading" role="group" aria-label="阅读模式"><button type="button" data-mode="1" aria-pressed="false">速览</button><button type="button" data-mode="2" aria-pressed="false">精华</button><button type="button" data-mode="3" aria-pressed="true">全文</button></div></div>
+    <div class="hero">
+      <h1>虚拟电厂顶层文件与规模化信号密集，AI编码安全同步受关注</h1><p>今日候选集中在虚拟电厂与AI技术；市场类候选多为A股盘面聚合线索，与电网/综合能源业务关联弱，未纳入。虚拟电厂侧24小时内出现顶层文件印发、顶层设计、规模化放量和家庭光伏聚合入市四条标题级信号，推断政策与项目进度同步升温；但均为聚合线索且无摘要，文件名称、印发机构、适用范围、响应/交易规则、落地省份与聚合规模均待核验。AI侧仅GitHub直链博客可读，主题为AI写代码后的安全分析，推断对电网数字化研发安全有参考价值，但无电网案例，需另找官方规范或试点。证据边界：除S08外均为标题级聚合，不能据此判断规模、预算、业主或地区。</p>
+      <div class="actions"><a class="primary" href="#research">阅读专题 ↓</a><a class="button" href="#calculator">打开测算</a></div>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="main"><div class="issue-status"><span>公开来源取样 · DeepSeek 分析 · 8/9 路来源可用 · 收录 5 条 · 5 条在 24 小时内</span><div class="edition-exports"><a href="report.md">Markdown</a><a href="sources.json">信源记录</a><button type="button" class="button" data-print>打印 / PDF</button></div></div><div class="front-page"><section id="brief" data-level="1"><div class="section-head"><h2>本期判断</h2></div><dl class="thesis-list"><div><dt>核心判断</dt><dd>先统一资源、拓扑和表计，再验证资源在网络约束下的实际可调能力。最后把一次调用的申报、执行、计量和分账做成可复核的闭环。</dd></div><div><dt>面向谁</dt><dd>面向省地电网的数字化和调控部门，以及掌握园区负荷、充换电和储能资源的虚拟电厂运营商。</dd></div><div><dt>下一步核验</dt><dd>先拿一个资源包做端到端回放。对齐申报曲线、调度指令、实测电量和逐户账单，再决定扩容和收费模式。</dd></div></dl></section><figure class="cover-figure" aria-labelledby="cover-fig-title">
+  <div class="figure-meta"><span id="cover-fig-title">从电网到能源运营</span><span>方法示意</span></div>
+  <div class="cover-map">
+    <div class="map-resources"><span>设备拓扑</span><span>量测表计</span><span>气象预测</span></div>
+    <div class="map-arrows" aria-hidden="true"></div>
+    <div class="map-core"><strong>电网一张图</strong><span>统一模型 <b>×</b> 计算推演</span></div>
+    <div class="map-arrows" aria-hidden="true"></div>
+    <div class="map-resources"><span>调节能力</span><span>调用校核</span><span>计量结算</span></div>
+  </div>
+</figure></div><section class="issue-section" id="market" data-level="2"><div class="section-head"><h2>A 股收盘</h2></div><p class="measure-note">尚未取得可交叉核对的收盘数据。待补交易日和数据来源后更新。</p></section><section class="issue-section" id="research" data-level="2"><div class="section-head"><h2>电网一张图与计算推演</h2></div>
+<div class="research-title"><h3>从电网一张图到可结算的能源运营</h3><p>先统一资源、拓扑和表计，再验证资源在网络约束下的实际可调能力。最后把一次调用的申报、执行、计量和分账做成可复核的闭环。</p></div>
+<figure class="research-figure">
+  <div class="figure-heading"><h3>电网模型如何接入能源运营</h3><span>产品架构推演</span></div>
+  <ol class="layers"><li><strong>资源底座</strong><span>GIS / CIM · 表计 · 负荷 · 气象</span></li><li><strong>计算推演</strong><span>拓扑校核 · 承载力 · 出力预测</span></li><li><strong>可调能力</strong><span>聚合 · 申报 · 调用 · 履约</span></li><li><strong>市场结算</strong><span>基线 · 计量 · 对账 · 分成</span></li></ol>
+  <figcaption>拓扑与气象进入预测和校核，调度调用及实际计量进入结算。该图描述产品能力关系。</figcaption>
+</figure>
+<div class="research-reasoning"><div><h3>能力怎么复用</h3><p>省侧一张图和气象融合负责把设备、表计、天气与负荷预测对齐；计算推演负责容量校核、风险仿真和运行方式比较。两块分别验收，复用统一的资源编码。</p></div><div><h3>要补的环节</h3><p>核对表计映射、基线版本、分区聚合和结算时段。构网型储能另外验证暂态性能与并网测试，不能用可调容量代替。</p></div><div><h3>最先验证什么</h3><p>先拿一个资源包做端到端回放。对齐申报曲线、调度指令、实测电量和逐户账单，再决定扩容和收费模式。</p></div><div><h3>什么会推翻判断</h3><p>签约容量与实际履约电量有不同口径。项目回报需要地方准入细则、真实调用和结算记录验证。</p></div></div>
+<div class="table-shell" role="region" aria-label="能力复用矩阵" tabindex="0">
+  <table class="matrix">
+    <caption>能力复用矩阵 <span>定性工程判断</span></caption>
+    <thead><tr><th scope="col">能力</th><th scope="col">电网一张图</th><th scope="col">计算推演</th><th scope="col">虚拟电厂</th><th scope="col">构网型储能</th></tr></thead>
+    <tbody><tr><th scope="row">GIS / CIM 与设备编码</th><td data-emphasis="true">核心能力</td><td data-emphasis="false">直接复用</td><td data-emphasis="false">需适配</td><td data-emphasis="false">资源建档</td></tr><tr><th scope="row">省侧一张图与气象</th><td data-emphasis="true">核心能力</td><td data-emphasis="false">预测输入</td><td data-emphasis="false">需适配</td><td data-emphasis="false">辅助监视</td></tr><tr><th scope="row">潮流校核与故障推演</th><td data-emphasis="false">结果展示</td><td data-emphasis="true">核心能力</td><td data-emphasis="false">容量校核</td><td data-emphasis="false">并网评估</td></tr><tr><th scope="row">电磁暂态与并网测试</th><td data-emphasis="false">结果展示</td><td data-emphasis="false">专项仿真</td><td data-emphasis="false">择需使用</td><td data-emphasis="true">核心能力</td></tr><tr><th scope="row">基线、履约与结算</th><td data-emphasis="false">择需接入</td><td data-emphasis="false">提供约束</td><td data-emphasis="true">新增能力</td><td data-emphasis="false">视规则接入</td></tr></tbody>
+  </table>
+</div>
+
+</section><section class="issue-section" id="calculator" data-level="2"><div class="section-head"><h2>商业测算</h2></div><div class="controls calc-tabs" role="group" aria-label="测算模型"><button type="button" data-simulator="software" aria-controls="calc-software" aria-pressed="true">能源软件商业化</button><button type="button" data-simulator="vpp" aria-controls="calc-vpp" aria-pressed="false">虚拟电厂与台区储能</button></div>
+<form class="simulator" data-model="software" id="calc-software">
+  <div class="calc-presets controls" role="group" aria-label="假设情景">
+    <button type="button" data-scenario="low" aria-pressed="false">保守</button>
+    <button type="button" data-scenario="base" aria-pressed="true">基准</button>
+    <button type="button" data-scenario="high" aria-pressed="false">乐观</button>
+    <button type="button" data-export>导出 CSV</button>
+  </div>
+  <div class="calc-layout">
+    <div><h3>测算参数</h3><div class="calc-fields"><label class="calc-field"><span>年度新增客户<small>家</small></span><input type="number" name="clients" min="1" max="40" step="1" value="5" required></label><label class="calc-field"><span>单客户建设合同<small>万元</small></span><input type="number" name="contract" min="0" max="600" step="5" value="150" required></label><label class="calc-field"><span>单客户年度服务费<small>万元</small></span><input type="number" name="service" min="0" max="120" step="1" value="20" required></label><label class="calc-field"><span>建设交付成本率<small>%</small></span><input type="number" name="cost" min="0" max="100" step="1" value="45" required></label><label class="calc-field"><span>年度固定成本<small>万元</small></span><input type="number" name="fixed" min="0" max="1000" step="5" value="300" required></label></div></div>
+    <div>
+      <h3>测算结果</h3><div class="calc-results" aria-live="polite"><div><span>建设与服务收入</span><output data-result="revenue">850 万元</output></div><div><span>简化经营收益</span><output data-result="profit">212.5 万元</output></div><div><span>年度服务收入</span><output data-result="recurring">100 万元</output></div><div><span>盈亏平衡客户数</span><output data-result="breakEven">3 家</output></div></div>
+      <figure class="sensitivity"><figcaption>新增客户数变化对年度收益的影响（万元）</figcaption>
+        <div data-sensitivity></div></figure>
+    </div>
+  </div>
+  <p class="measure-note">收入 = 客户数 ×（建设合同 + 年度服务费）。收益扣除建设交付成本与年度固定成本。假设同年完成验收并获得全年服务费，未计回款、税费及融资。</p>
+</form>
+<form class="simulator" data-model="vpp" id="calc-vpp" hidden>
+  <div class="calc-presets controls" role="group" aria-label="假设情景">
+    <button type="button" data-scenario="low" aria-pressed="false">保守</button>
+    <button type="button" data-scenario="base" aria-pressed="true">基准</button>
+    <button type="button" data-scenario="high" aria-pressed="false">乐观</button>
+    <button type="button" data-export>导出 CSV</button>
+  </div>
+  <div class="calc-layout">
+    <div><h3>测算参数</h3><div class="calc-fields"><label class="calc-field"><span>签约容量<small>MW</small></span><input type="number" name="signed" min="1" max="150" step="1" value="25" required></label><label class="calc-field"><span>可调用比例<small>%</small></span><input type="number" name="availability" min="0" max="100" step="1" value="65" required></label><label class="calc-field"><span>年度调用次数<small>次</small></span><input type="number" name="calls" min="0" max="180" step="1" value="40" required></label><label class="calc-field"><span>单次响应时长<small>小时</small></span><input type="number" name="hours" min="0.25" max="6" step="0.25" value="2" required></label><label class="calc-field"><span>履约率<small>%</small></span><input type="number" name="performance" min="0" max="100" step="1" value="85" required></label><label class="calc-field"><span>响应补偿单价<small>元/kWh</small></span><input type="number" name="price" min="0" max="4" step="0.05" value="1.5" required></label><label class="calc-field"><span>储能年净价差收入<small>万元</small></span><input type="number" name="arbitrage" min="0" max="250" step="5" value="40" required></label><label class="calc-field"><span>运营方分成<small>%</small></span><input type="number" name="share" min="0" max="100" step="1" value="55" required></label><label class="calc-field"><span>年运营成本<small>万元</small></span><input type="number" name="opex" min="0" max="500" step="5" value="50" required></label><label class="calc-field"><span>初始投入<small>万元</small></span><input type="number" name="capex" min="0" max="2000" step="5" value="200" required></label></div></div>
+    <div>
+      <h3>测算结果</h3><div class="calc-results" aria-live="polite"><div><span>可调用容量</span><output data-result="capacity">16.25 MW</output></div><div><span>响应毛收入</span><output data-result="response">165.75 万元</output></div><div><span>运营方年净收益</span><output data-result="profit">63.16 万元</output></div><div><span>静态回收期</span><output data-result="payback">3.17 年</output></div></div>
+      <figure class="sensitivity"><figcaption>年度调用次数变化对年度收益的影响（万元）</figcaption>
+        <div data-sensitivity></div></figure>
+    </div>
+  </div>
+  <p class="measure-note">响应收入以实际可调容量、响应时长及履约率折算；运营收益是响应与储能价差收入按运营方比例分成后扣减运营成本。价差收入需预先扣除充电成本和损耗，并排除与需求响应重叠时段。</p>
+</form></section><section class="issue-section" id="news" data-level="2"><div class="section-head"><h2>情报与证据</h2></div><div class="news-grid">
+<article class="news-entry" id="2026-12-03-N01">
+  <div class="meta"><span class="pill">虚拟电厂与能源</span>
+    <span>24小时内</span><time datetime="2026-12-03T08:04:54+08:00">2026-12-03 08:04</time></div>
+  <h3>虚拟电厂行业正迎来规模化快速放量，概念股获机构高度关注-36氪</h3>
+
+
+  <p><strong>业务研判</strong> 标题称虚拟电厂行业正迎规模化快速放量、概念股获机构高度关注；对产业景气与资本关注有指示，但不含运营数据。</p><p><strong>核验与风险</strong> 概念股情绪与标题级聚合，标题可能夸大，缺机构名称与报告口径。</p><p><strong>跟进</strong> 找到机构报告原文，核验规模化定义、覆盖环节与样本企业。</p>
+  <div class="evidence">36kr.com · 聚合线索 · <a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE50b1ZiUkx6YmxwN0NGNFpVZjhuc0YzVFZwSGFRWGhGYm14RkQzSHRxdzFBMHZfMlhJLU42dkJ5cU1EYVFJWmdXdlBlQUhELXJkT3pBZlBTU0pWbVB5dkptSA?oc=5" target="_blank" rel="noopener noreferrer">打开聚合线索 ↗</a></div>
+</article>
+
+<article class="news-entry" id="2026-12-03-N02">
+  <div class="meta"><span class="pill">AI 与科技</span>
+    <span>24小时内</span><time datetime="2026-12-03T02:30:34+08:00">2026-12-03 02:30</time></div>
+  <h3>How do you build securely when AI is writing more of the code?</h3>
+  <p><strong>信源摘要</strong> AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of the code? appeared first on The GitHub Blog .</p>
+
+  <p><strong>业务研判</strong> GitHub博客称AI写更多代码时安全仍需人工判断，并把静态与AI安全分析嵌入工作流；对电网企业研发侧的安全左移有参考，但非电网场景。</p><p><strong>核验与风险</strong> 厂商博客立场，无客户案例与量化指标，不能证明电网落地。</p><p><strong>跟进</strong> 检索国家电网/南方电网数字化研发安全规范、AI编码工具试点或招标公告。</p>
+  <div class="evidence">GitHub Blog · 信源直链 · <a href="https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></div>
+</article>
+
+<article class="news-entry" id="2026-12-03-N03">
+  <div class="meta"><span class="pill">虚拟电厂与能源</span>
+    <span>24小时内</span><time datetime="2026-12-03T07:13:00+08:00">2026-12-03 07:13</time></div>
+  <h3>顶层设计落子 虚拟电厂驶入规模化市场化快车道</h3>
+
+
+  <p><strong>业务研判</strong> 标题称顶层设计落子、虚拟电厂驶入规模化市场化快车道；推断规则与市场机制将加快，但文件层级和条款未知。</p><p><strong>核验与风险</strong> 标题级政策解读，可能泛化，需防与S20重复。</p><p><strong>跟进</strong> 比对S20，核验是否同一文件及原文条款。</p>
+  <div class="evidence">Sohu · 聚合线索 · <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQk9kWFhrVUZvdjF4RXFvd1hOWUNSZkZLR0JTaGF0SU1qaEc4S0R2Ql96cnNlWElWbVlXcXdodUJBS3h3R0p4N2c4VjNweUw3QTZWNEg5ek5tZnEyS1JlTHZsWmVsODJ3b0p3dTZmV0R5SGV5Z1MtMURDbC1pTzE4MEg5aFVtOFNE?oc=5" target="_blank" rel="noopener noreferrer">打开聚合线索 ↗</a></div>
+</article>
+
+<article class="news-entry" id="2026-12-03-N04">
+  <div class="meta"><span class="pill">虚拟电厂与能源</span>
+    <span>24小时内</span><time datetime="2026-12-02T23:09:28+08:00">2026-12-02 23:09</time></div>
+  <h3>利好！虚拟电厂，顶层文件印发</h3>
+
+
+  <p><strong>业务研判</strong> 标题称虚拟电厂顶层文件印发并称利好；这是当天最强政策信号，可能涉及规则、响应机制与交易，但标题未披露文件名称、印发机构、适用范围。</p><p><strong>核验与风险</strong> 证券时报网聚合标题，无摘要，可能与S17重复转载。</p><p><strong>跟进</strong> 获取文件原文，核验印发机构、生效时间、适用省份、是否强制、交易品种。</p>
+  <div class="evidence">证券时报网 · 聚合线索 · <a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE9qTVYxT1NOUEMxY0pSbFRxTWxRd3RCcFFtQVNhQlNYVHFFOE5sd3FxMzU5MEhJN2RUWmNNTWs1U01tb1BadU1aWDM0QkdKS0RoRHVEenR5YkUzU3V2?oc=5" target="_blank" rel="noopener noreferrer">打开聚合线索 ↗</a></div>
+</article>
+
+<article class="news-entry" id="2026-12-03-N05">
+  <div class="meta"><span class="pill">虚拟电厂与能源</span>
+    <span>24小时内</span><time datetime="2026-12-02T21:22:04+08:00">2026-12-02 21:22</time></div>
+  <h3>率先多省落地！阳光新能源虚拟电厂打通家庭光伏聚合入市</h3>
+
+
+  <p><strong>业务研判</strong> 标题称阳光新能源虚拟电厂率先多省落地、打通家庭光伏聚合入市；对分布式光伏聚合与VPP项目进度有参考，但未披露省份、聚合容量、交易品种。</p><p><strong>核验与风险</strong> 企业/行业媒体聚合标题，可能为企业宣传口径，缺运营细节。</p><p><strong>跟进</strong> 核验落地省份、聚合户数/容量、参与市场与结算机制。</p>
+  <div class="evidence">国际太阳能光伏网 · 聚合线索 · <a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE5aZzFpRlk3bU9ZR01lcXlFRVZ0cUYxMTgyOUg0MWZKOGhfVmtKZk1nemRVNHZ6bFFGSFpDbktnTkVqVGRXUjJWYjBEMVdjWmpIU0ItZU94T3YyYUtu?oc=5" target="_blank" rel="noopener noreferrer">打开聚合线索 ↗</a></div>
+</article>
+</div></section><section class="issue-section" id="opportunities" data-level="2"><div class="section-head"><h2>商业机会</h2></div><div class="controls" role="group" aria-label="筛选机会"><button type="button" data-opportunity="all" aria-pressed="true">全部 (4)</button><button type="button" data-opportunity="A" aria-pressed="false">A 采购 (0)</button><button type="button" data-opportunity="B" aria-pressed="false">B 建设 (0)</button><button type="button" data-opportunity="C" aria-pressed="false">C 待跟踪 (4)</button></div><div class="opps">
+<article class="card" data-tier="C">
+  <div class="meta"><span class="pill">C类 · 待跟踪线索</span></div>
+  <h3>利好！虚拟电厂，顶层文件印发</h3>
+  <dl class="data-fields"><div><dt>地区</dt><dd>待核验</dd></div><div><dt>业主</dt><dd>待核验</dd></div><div><dt>阶段</dt><dd>待原文核验</dd></div><div><dt>金额或规模</dt><dd>待核验</dd></div></dl>
+  <p><strong>切入点</strong> 规则、响应机制、交易机制</p>
+  <div class="evidence"><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE9qTVYxT1NOUEMxY0pSbFRxTWxRd3RCcFFtQVNhQlNYVHFFOE5sd3FxMzU5MEhJN2RUWmNNTWs1U01tb1BadU1aWDM0QkdKS0RoRHVEenR5YkUzU3V2?oc=5" target="_blank" rel="noopener noreferrer">打开聚合线索 ↗</a></div>
+</article>
+
+<article class="card" data-tier="C">
+  <div class="meta"><span class="pill">C类 · 待跟踪线索</span></div>
+  <h3>率先多省落地！阳光新能源虚拟电厂打通家庭光伏聚合入市</h3>
+  <dl class="data-fields"><div><dt>地区</dt><dd>待核验</dd></div><div><dt>业主</dt><dd>阳光新能源</dd></div><div><dt>阶段</dt><dd>待原文核验</dd></div><div><dt>金额或规模</dt><dd>待核验</dd></div></dl>
+  <p><strong>切入点</strong> 分布式光伏聚合、VPP项目进度</p>
+  <div class="evidence"><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE5aZzFpRlk3bU9ZR01lcXlFRVZ0cUYxMTgyOUg0MWZKOGhfVmtKZk1nemRVNHZ6bFFGSFpDbktnTkVqVGRXUjJWYjBEMVdjWmpIU0ItZU94T3YyYUtu?oc=5" target="_blank" rel="noopener noreferrer">打开聚合线索 ↗</a></div>
+</article>
+
+<article class="card" data-tier="C">
+  <div class="meta"><span class="pill">C类 · 待跟踪线索</span></div>
+  <h3>顶层设计落子 虚拟电厂驶入规模化市场化快车道</h3>
+  <dl class="data-fields"><div><dt>地区</dt><dd>待核验</dd></div><div><dt>业主</dt><dd>待核验</dd></div><div><dt>阶段</dt><dd>待原文核验</dd></div><div><dt>金额或规模</dt><dd>待核验</dd></div></dl>
+  <p><strong>切入点</strong> 市场化规则与顶层设计</p>
+  <div class="evidence"><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQk9kWFhrVUZvdjF4RXFvd1hOWUNSZkZLR0JTaGF0SU1qaEc4S0R2Ql96cnNlWElWbVlXcXdodUJBS3h3R0p4N2c4VjNweUw3QTZWNEg5ek5tZnEyS1JlTHZsWmVsODJ3b0p3dTZmV0R5SGV5Z1MtMURDbC1pTzE4MEg5aFVtOFNE?oc=5" target="_blank" rel="noopener noreferrer">打开聚合线索 ↗</a></div>
+</article>
+
+<article class="card" data-tier="C">
+  <div class="meta"><span class="pill">C类 · 待跟踪线索</span></div>
+  <h3>虚拟电厂行业正迎来规模化快速放量，概念股获机构高度关注-36氪</h3>
+  <dl class="data-fields"><div><dt>地区</dt><dd>待核验</dd></div><div><dt>业主</dt><dd>待核验</dd></div><div><dt>阶段</dt><dd>待原文核验</dd></div><div><dt>金额或规模</dt><dd>待核验</dd></div></dl>
+  <p><strong>切入点</strong> 产业景气与机构关注</p>
+  <div class="evidence"><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE50b1ZiUkx6YmxwN0NGNFpVZjhuc0YzVFZwSGFRWGhGYm14RkQzSHRxdzFBMHZfMlhJLU42dkJ5cU1EYVFJWmdXdlBlQUhELXJkT3pBZlBTU0pWbVB5dkptSA?oc=5" target="_blank" rel="noopener noreferrer">打开聚合线索 ↗</a></div>
+</article>
+</div><p class="status" id="opportunity-empty" role="status" hidden>当前等级暂无机会。</p></section><section class="issue-section" id="follow-up" data-level="3"><div class="section-head"><h2>待验证清单</h2></div><div class="signal-grid"><article class="card"><div class="meta">优先级 高</div><h3>利好！虚拟电厂，顶层文件印发</h3><p>核验文件原文、印发机构、适用范围与生效时间</p><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE9qTVYxT1NOUEMxY0pSbFRxTWxRd3RCcFFtQVNhQlNYVHFFOE5sd3FxMzU5MEhJN2RUWmNNTWs1U01tb1BadU1aWDM0QkdKS0RoRHVEenR5YkUzU3V2?oc=5" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></article><article class="card"><div class="meta">优先级 高</div><h3>顶层设计落子 虚拟电厂驶入规模化市场化快车道</h3><p>核验顶层设计与现有市场规则衔接</p><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQk9kWFhrVUZvdjF4RXFvd1hOWUNSZkZLR0JTaGF0SU1qaEc4S0R2Ql96cnNlWElWbVlXcXdodUJBS3h3R0p4N2c4VjNweUw3QTZWNEg5ek5tZnEyS1JlTHZsWmVsODJ3b0p3dTZmV0R5SGV5Z1MtMURDbC1pTzE4MEg5aFVtOFNE?oc=5" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></article><article class="card"><div class="meta">优先级 中</div><h3>率先多省落地！阳光新能源虚拟电厂打通家庭光伏聚合入市</h3><p>核验落地省份、聚合容量、交易品种与结算机制</p><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE5aZzFpRlk3bU9ZR01lcXlFRVZ0cUYxMTgyOUg0MWZKOGhfVmtKZk1nemRVNHZ6bFFGSFpDbktnTkVqVGRXUjJWYjBEMVdjWmpIU0ItZU94T3YyYUtu?oc=5" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></article><article class="card"><div class="meta">优先级 中</div><h3>虚拟电厂行业正迎来规模化快速放量，概念股获机构高度关注-36氪</h3><p>核验机构报告口径与规模化指标</p><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE50b1ZiUkx6YmxwN0NGNFpVZjhuc0YzVFZwSGFRWGhGYm14RkQzSHRxdzFBMHZfMlhJLU42dkJ5cU1EYVFJWmdXdlBlQUhELXJkT3pBZlBTU0pWbVB5dkptSA?oc=5" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></article><article class="card"><div class="meta">优先级 中</div><h3>How do you build securely when AI is writing more of the code?</h3><p>核验电网企业AI编码安全规范或试点</p><a href="https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></article></div></section><section class="issue-section" id="sources" data-level="3"><div class="section-head"><h2>来源与口径</h2></div><ul class="evidence-index"><li><span>信源直链 · GitHub Blog</span><a href="https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/" target="_blank" rel="noopener noreferrer">How do you build securely when AI is writing more of the code? ↗</a></li><li><span>聚合线索 · 36kr.com</span><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE50b1ZiUkx6YmxwN0NGNFpVZjhuc0YzVFZwSGFRWGhGYm14RkQzSHRxdzFBMHZfMlhJLU42dkJ5cU1EYVFJWmdXdlBlQUhELXJkT3pBZlBTU0pWbVB5dkptSA?oc=5" target="_blank" rel="noopener noreferrer">虚拟电厂行业正迎来规模化快速放量，概念股获机构高度关注-36氪 ↗</a></li><li><span>聚合线索 · Sohu</span><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQk9kWFhrVUZvdjF4RXFvd1hOWUNSZkZLR0JTaGF0SU1qaEc4S0R2Ql96cnNlWElWbVlXcXdodUJBS3h3R0p4N2c4VjNweUw3QTZWNEg5ek5tZnEyS1JlTHZsWmVsODJ3b0p3dTZmV0R5SGV5Z1MtMURDbC1pTzE4MEg5aFVtOFNE?oc=5" target="_blank" rel="noopener noreferrer">顶层设计落子 虚拟电厂驶入规模化市场化快车道 ↗</a></li><li><span>聚合线索 · 证券时报网</span><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE9qTVYxT1NOUEMxY0pSbFRxTWxRd3RCcFFtQVNhQlNYVHFFOE5sd3FxMzU5MEhJN2RUWmNNTWs1U01tb1BadU1aWDM0QkdKS0RoRHVEenR5YkUzU3V2?oc=5" target="_blank" rel="noopener noreferrer">利好！虚拟电厂，顶层文件印发 ↗</a></li><li><span>聚合线索 · 国际太阳能光伏网</span><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE5aZzFpRlk3bU9ZR01lcXlFRVZ0cUYxMTgyOUg0MWZKOGhfVmtKZk1nemRVNHZ6bFFGSFpDbktnTkVqVGRXUjJWYjBEMVdjWmpIU0ItZU94T3YyYUtu?oc=5" target="_blank" rel="noopener noreferrer">率先多省落地！阳光新能源虚拟电厂打通家庭光伏聚合入市 ↗</a></li></ul></section></main>
+<footer class="shell footer"><a href="report.json">简报 JSON</a> · <a href="../index.html">历史归档</a></footer>
+</body>
+</html>
