@@ -2,16 +2,20 @@ const theme = document.querySelector("[data-theme-toggle]");
 if (theme) {
   const apply = dark => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    theme.textContent = dark ? "浅色" : "深色";
     theme.setAttribute("aria-pressed", String(dark));
   };
   let saved;
   try { saved = localStorage.getItem("briefing-theme"); } catch {}
-  apply(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+  apply(saved ? saved === "dark" : systemTheme.matches);
+  systemTheme.addEventListener("change", event => {
+    if (!saved) apply(event.matches);
+  });
   theme.addEventListener("click", () => {
     const dark = theme.getAttribute("aria-pressed") !== "true";
     apply(dark);
-    try { localStorage.setItem("briefing-theme", dark ? "dark" : "light"); } catch {}
+    saved = dark ? "dark" : "light";
+    try { localStorage.setItem("briefing-theme", saved); } catch {}
   });
 }
 
@@ -23,16 +27,71 @@ function bindFilter(selector, onChange) {
   }));
 }
 
-bindFilter("[data-mode]", button => {
-  const level = Number(button.dataset.mode);
-  document.querySelectorAll("[data-level]").forEach(section => {
-    section.hidden = Number(section.dataset.level) > level;
-  });
-});
-document.querySelectorAll(".jumps a, .hero a[href^='#']").forEach(link => link.addEventListener("click", () => {
-  const target = document.getElementById(link.hash.slice(1));
-  if (target?.closest("[data-level]")?.hidden) document.querySelector("[data-mode='3']").click();
-}));
+const contents = document.querySelector(".contents");
+if (contents) {
+  const wide = matchMedia("(min-width: 691px)");
+  const modeButtons = [...document.querySelectorAll("[data-mode]")];
+  const sections = [...document.querySelectorAll("[data-level]")];
+  const tocLinks = [...contents.querySelectorAll("nav a")];
+  const actionLinks = [...document.querySelectorAll("[data-summary-label]")];
+  const defaultLabels = actionLinks.map(link => link.textContent);
+  const status = document.getElementById("reading-status");
+  const setContentsLayout = () => { contents.open = wide.matches; };
+  setContentsLayout();
+  wide.addEventListener("change", setContentsLayout);
+
+  function destination(hash) {
+    return document.getElementById(hash.slice(1));
+  }
+
+  function updateMode(level, announcement) {
+    modeButtons.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.mode) === level)));
+    sections.forEach(section => { section.hidden = Number(section.dataset.level) > level; });
+    tocLinks.forEach(link => { link.hidden = Boolean(destination(link.hash)?.hidden); });
+    actionLinks.forEach((link, index) => {
+      link.textContent = destination(link.hash)?.hidden ? link.dataset.summaryLabel : defaultLabels[index];
+    });
+    status.textContent = announcement;
+  }
+
+  function focusDestination(target) {
+    const section = target.closest("[data-level]");
+    if (!section) return;
+    if (section.hidden) updateMode(3, "已切换到全文");
+    tocLinks.forEach(link => {
+      if (link.hash === "#" + section.id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    target.querySelector("h2[tabindex], h3[tabindex]")?.focus({preventScroll: true});
+  }
+
+  modeButtons.forEach(button => button.addEventListener("click", () => {
+    const level = Number(button.dataset.mode);
+    updateMode(level, level === 1 ? "已切换到摘要" : "已切换到全文");
+  }));
+  [...tocLinks, ...actionLinks].forEach(link => link.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = destination(link.hash);
+    if (!target) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(history.state, "", link.hash);
+    if (!wide.matches && contents.contains(link)) contents.open = false;
+    focusDestination(target);
+    target.scrollIntoView();
+  }));
+  const followLocation = () => {
+    const target = destination(location.hash);
+    if (target) {
+      const wasHidden = target.closest("[data-level]")?.hidden;
+      focusDestination(target);
+      if (wasHidden) target.scrollIntoView();
+    } else {
+      tocLinks.forEach(link => link.removeAttribute("aria-current"));
+    }
+  };
+  window.addEventListener("hashchange", followLocation);
+  followLocation();
+}
 bindFilter("[data-opportunity]", button => {
   const filter = button.dataset.opportunity;
   let visible = 0;
@@ -46,19 +105,52 @@ bindFilter("[data-opportunity]", button => {
 const archive = document.getElementById("archive-search");
 if (archive) {
   const tags = document.getElementById("archive-domain");
+  const reset = document.querySelector("[data-archive-reset]");
   const cards = document.querySelectorAll("[data-search]");
-  const search = () => {
-    const terms = archive.value.trim().toLowerCase().split(/\s+/);
+  const status = document.getElementById("archive-results");
+
+  const search = (saveLocation = true) => {
+    const query = archive.value.trim();
+    const terms = query.toLowerCase().split(/\s+/);
     let visible = 0;
     cards.forEach(card => {
       card.hidden = !terms.every(term => card.dataset.search.includes(term)) ||
         Boolean(tags.value && !card.dataset.domains.split(" ").includes(tags.value));
       if (!card.hidden) visible += 1;
     });
-    document.getElementById("archive-results").textContent = visible ? `显示 ${visible} 期` : "未找到匹配简报";
+    const message = visible ? `显示 ${visible} 期` : "未找到匹配简报。试试更短的关键词，或清除筛选。";
+    if (status.textContent !== message) status.textContent = message;
+    reset.disabled = !(archive.value || tags.value);
+    if (saveLocation) {
+      const url = new URL(location.href);
+      for (const [key, value] of [["q", query], ["domain", tags.value]]) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href) history.replaceState(history.state, "", url);
+    }
   };
-  archive.addEventListener("input", search);
-  tags.addEventListener("change", search);
+  const readLocation = () => {
+    const params = new URLSearchParams(location.search);
+    archive.value = params.get("q") || "";
+    tags.value = params.get("domain") || "";
+    if (tags.selectedIndex < 0) tags.value = "";
+    search(false);
+  };
+  archive.addEventListener("input", () => search());
+  tags.addEventListener("change", () => search());
+  archive.form.addEventListener("submit", event => {
+    event.preventDefault();
+    search();
+  });
+  reset.addEventListener("click", () => {
+    archive.value = "";
+    tags.value = "";
+    archive.focus();
+    search();
+  });
+  window.addEventListener("popstate", readLocation);
+  readLocation();
 }
 
 const publication = document.querySelector("[data-edition]");

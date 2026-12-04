@@ -1,5 +1,6 @@
 """Render a public dashboard, searchable archive and source-backed daily report."""
 import json
+import re
 from collections import Counter
 from datetime import date
 from html import escape
@@ -29,54 +30,61 @@ def domain_of(item):
     return ""
 
 
-def page(title, prefix, header, main, footer="", issue=False):
-    tools = f'<script defer src="{prefix}assets/simulator.js"></script>' if issue else ""
+def bounded_summary(text, limit):
+    """Keep complete sentences when an edition needs a shorter summary."""
+    if len(text) <= limit:
+        return text
+    sentence_ends = [m.end() for m in re.finditer(r"[。！？!?]+[”’」』）】]*", text) if m.end() <= limit]
+    return text[:sentence_ends[-1]].strip() if sentence_ends else ""
+
+
+def report_summary(data):
+    summary = data.get("executive_summary") or ""
+    # Earlier editions used an exact 430-character slice.
+    return (bounded_summary(summary, 429) or summary) if len(summary) == 430 else summary
+
+
+def page(title, prefix, main, footer="", current="", issue=False):
+    tools = f'<script defer src="{prefix}assets/simulator.js?v=5"></script>' if issue else ""
+    nav = []
+    for key, path, label in (("home", "index.html", "首页"), ("archive", "reports/index.html", "历史归档")):
+        active = ' aria-current="page"' if key == current else ""
+        nav.append(f'<a href="{prefix}{path}"{active}>{label}</a>')
     markup = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}｜每日产业情报</title>
-  <link rel="stylesheet" href="{prefix}assets/briefing.css?v=4.4">
-  <script defer src="{prefix}assets/briefing.js?v=4.3"></script>
+  <link rel="stylesheet" href="{prefix}assets/briefing.css?v=5">
+  <script defer src="{prefix}assets/briefing.js?v=5"></script>
   {tools}
 </head>
 <body>
-{header}
-<main class="shell" id="main">{main}</main>
-<footer class="shell footer">{footer}</footer>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="shell topline">
+    <a class="brand" href="{prefix}index.html">每日产业情报</a>
+    <nav aria-label="站点导航">
+      {"".join(nav)}
+      <button type="button" class="button" data-theme-toggle aria-pressed="false">深色模式</button>
+    </nav>
+  </div>
+</header>
+<main class="shell" id="main" tabindex="-1">{main}</main>
+{f'<footer class="shell footer">{footer}</footer>' if footer else ''}
 </body>
 </html>
 """
     return "\n".join(line.rstrip() for line in markup.splitlines()) + "\n"
 
 
-def masthead(prefix, title, meta="", summary="", actions="", toolbar=""):
-    summary_html = f"<p>{e(summary)}</p>" if summary else ""
-    first, separator, rest = title.partition("，")
-    heading = e(title)
-    if separator and 0 < len(first) <= 10 and 0 < len(rest) <= 12:
-        heading = f"<span>{e(first + separator)}</span><span>{e(rest)}</span>"
-    return f"""
-<header class="masthead">
-  <div class="shell">
-    <div class="topline">
-      <a class="brand" href="{prefix}index.html">每日产业情报</a>
-      <div class="edition-meta">{meta}</div>
-      <nav aria-label="站点导航">
-        <a href="{prefix}index.html">首页</a>
-        <a href="{prefix}reports/index.html">历史归档</a>
-        <button type="button" class="button" data-theme-toggle aria-pressed="false">深色</button>
-      </nav>
-    </div>
-    {toolbar}
-    <div class="hero">
-      <h1>{heading}</h1>{summary_html}
-      {f'<div class="actions">{actions}</div>' if actions else ''}
-    </div>
-  </div>
-</header>
-"""
+def page_heading(title, meta, summary=""):
+    lead = f'<p class="lede">{e(summary)}</p>' if summary else ""
+    return (
+        '<div class="page-heading">'
+        f'<p class="edition-meta">{meta}</p><h1>{e(title)}</h1>{lead}</div>'
+    )
 
 
 def issue_date(day):
@@ -87,14 +95,18 @@ def issue_date(day):
 def front_page(research):
     return (
         '<div class="front-page"><section id="brief" data-level="1">'
-        '<div class="section-head"><h2>本期判断</h2></div>'
+        '<div class="section-head"><h2 tabindex="-1">本期判断</h2></div>'
         f'{compact_thesis(research)}</section>{cover_figure()}</div>'
     )
 
 
-def source_link(url, kind):
+def source_link(url, kind, title):
     text = "打开聚合线索" if kind == "聚合线索" else "打开信源"
-    return f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{text} ↗</a>'
+    return (
+        f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">'
+        f'{text}<span class="visually-hidden">：{e(title)}（新窗口）</span>'
+        '<span aria-hidden="true"> ↗</span></a>'
+    )
 
 
 def news_card(item):
@@ -108,11 +120,11 @@ def news_card(item):
 <article class="news-entry" id="{e(item['id'])}">
   <div class="meta"><span class="pill">{e(DOMAIN_LABELS[item['domain_id']])}</span>
     {window}<time datetime="{e(item['published_at'])}">{e(item['published_at'][:16].replace('T', ' '))}</time></div>
-  <h3>{e(item['title'])}</h3>
+  <h3 tabindex="-1">{e(item['title'])}</h3>
   {excerpt}
   {f'<ul class="metrics">{metrics}</ul>' if metrics else ''}
   {analysis}{risk}{action}
-  <div class="evidence">{e(item['source_name'])} · {e(item['source_kind'])} · {source_link(item['source_url'], item['source_kind'])}</div>
+  <div class="evidence">{e(item['source_name'])} · {e(item['source_kind'])} · {source_link(item['source_url'], item['source_kind'], item['title'])}</div>
 </article>
 """
 
@@ -137,7 +149,7 @@ def opportunity_panel(opportunities):
   <h3>{e(row['project'])}</h3>
   <dl class="data-fields">{fields}</dl>
   {fit}
-  <div class="evidence">{source_link(row['source'], row['source_kind'])}</div>
+  <div class="evidence">{source_link(row['source'], row['source_kind'], row['project'])}</div>
 </article>
 """)
     return (f'<div class="controls" role="group" aria-label="筛选机会">{controls}</div>'
@@ -161,7 +173,7 @@ def render_report(data, settings):
     ]
     followups = "".join(
         f'<article class="card"><div class="meta">优先级 {e(row["priority"])}</div><h3>{e(row["target"])}</h3>'
-        f'<p>{e(row["next_milestone"])}</p>{source_link(row["source_url"], "信源直链") if row.get("source_url") else ""}</article>' for row in data["follow_up_items"]
+        f'<p>{e(row["next_milestone"])}</p>{source_link(row["source_url"], "信源直链", row["target"]) if row.get("source_url") else ""}</article>' for row in data["follow_up_items"]
     )
     sections.append(("follow-up", "待验证清单", 3, f'<div class="signal-grid">{followups}</div>' if followups
                      else '<p class="measure-note">本期暂无新增跟踪事项。</p>'))
@@ -172,15 +184,13 @@ def render_report(data, settings):
     )
     if sources_html:
         sections.append(("sources", "来源与口径", 3, f'<ul class="evidence-index">{sources_html}</ul>'))
-    jumps = '<a href="#brief">本期判断</a>' + "".join(f'<a href="#{section_id}">{title}</a>' for section_id, title, _, _ in sections)
+    jumps = '<a href="#brief">本期判断</a>' + "".join(
+        f'<a href="#{section_id}">{title}</a>' for section_id, title, _, _ in sections
+    )
     blocks = "".join(
         f'<section class="issue-section" id="{section_id}" data-level="{level}">'
-        f'<div class="section-head"><h2>{title}</h2></div>{content}</section>'
+        f'<div class="section-head"><h2 tabindex="-1">{title}</h2></div>{content}</section>'
         for section_id, title, level, content in sections
-    )
-    actions = (
-        '<a class="primary" href="#research">阅读专题 ↓</a>'
-        '<a class="button" href="#calculator">打开测算</a>'
     )
     meta = f'{issue_date(data["report_date"])} · {e(data["weekday"])} · 第 {data["report_number"]} 期'
     status = e(data["verification_status"])
@@ -189,20 +199,37 @@ def render_report(data, settings):
             f' · {coverage["feeds_ok"]}/{coverage["feeds_total"]} 路来源可用 · 收录 {len(news)} 条'
             f' · {coverage["fresh"]} 条在 {settings["lookback_hours_primary"]} 小时内'
         )
+    summary = report_summary(data)
+    lead = bounded_summary(summary, 145) or research["finding"]
+    analysis = (
+        f'<details class="edition-analysis"><summary>展开完整研判</summary><p>{e(summary)}</p></details>'
+        if summary != lead else ""
+    )
     toolbar = (
-        f'<div class="edition-toolbar"><nav class="jumps" aria-label="本期目录">{jumps}</nav>'
+        '<div class="edition-toolbar">'
+        '<details class="contents" open><summary>本期目录</summary>'
+        f'<nav class="jumps" aria-label="本期目录">{jumps}</nav></details>'
         '<div class="controls reading" role="group" aria-label="阅读模式">'
-        '<button type="button" data-mode="1" aria-pressed="false">速览</button>'
-        '<button type="button" data-mode="2" aria-pressed="false">精华</button>'
+        '<button type="button" data-mode="1" aria-pressed="false">摘要</button>'
         '<button type="button" data-mode="3" aria-pressed="true">全文</button></div></div>'
+        '<p class="visually-hidden" id="reading-status" role="status"></p>'
+    )
+    actions = (
+        '<div class="edition-actions">'
+        '<a class="primary" href="#research" data-summary-label="查看全文并进入专题">阅读专题</a>'
+        '<a class="button" href="#calculator" data-summary-label="查看全文并打开测算">打开测算</a>'
+        '</div>'
     )
     exports = (
         '<div class="edition-exports"><a href="report.md">Markdown</a>'
         '<a href="sources.json">信源记录</a><button type="button" class="button" data-print>打印 / PDF</button></div>'
     )
-    content = f'<div class="issue-status"><span>{status}</span>{exports}</div>{front_page(research)}{blocks}'
-    header = masthead("../../", data["headline"], meta, data["executive_summary"], actions, toolbar)
-    return page(data["headline"], "../../", header, content,
+    content = (
+        f'{page_heading(data["headline"], meta, lead)}'
+        f'<div class="issue-status"><span>{status}</span>{exports}</div>'
+        f'{analysis}{actions}{toolbar}{front_page(research)}{blocks}'
+    )
+    return page(data["headline"], "../../", content,
                 '<a href="report.json">简报 JSON</a> · <a href="../index.html">历史归档</a>', issue=True)
 
 
@@ -239,7 +266,7 @@ def render_markdown(data):
     return "\n".join(lines).rstrip() + "\n"
 
 
-def archive_cards(entries, prefix):
+def archive_cards(entries, prefix, heading="h3"):
     cards = []
     for day, report in entries:
         news = report.get("news_items") or []
@@ -252,7 +279,7 @@ def archive_cards(entries, prefix):
         tokens.extend(row.get("project", "") for row in opportunities)
         cards.append(
             f'<article class="archive-card" data-search="{e(" ".join(tokens).lower())}" data-domains="{e(" ".join(sorted(domains)))}">'
-            f'<time datetime="{day}">{day}</time><h3><a href="{prefix}{day}/index.html">{e(title)}</a></h3>'
+            f'<time datetime="{day}">{day}</time><{heading}><a href="{prefix}{day}/index.html">{e(title)}</a></{heading}>'
             f'<p class="muted">第 {e(report.get("report_number", "—"))} 期 · '
             f'{" / ".join(DOMAIN_LABELS[key] for key in DOMAIN_LABELS if key in domains) or "综合"}</p></article>'
         )
@@ -281,40 +308,70 @@ def rebuild_indexes(base, settings):
     provider = {"gemini": "Gemini", "deepseek": "DeepSeek", "rss": "RSS 信源速览", "editorial": "编辑复核"}.get(generation.get("provider"), "")
     title = latest.get("headline") or "最新一期产业简报"
     meta = f'{issue_date(day)} · 第 {e(latest.get("report_number", "—"))} 期'
-    actions = f'<a class="primary" href="{href}">阅读完整简报 →</a><a class="button" href="reports/index.html">检索历史</a>'
     news = latest.get("news_items") or []
     signals = []
     for key, label in DOMAIN_LABELS.items():
-        item = next((row for row in news if domain_of(row) == key), {})
-        signal = (f'<h3>{e(item.get("title", ""))}</h3><p class="muted">{e(item.get("source_name", ""))} · '
-                  f'{e(item.get("published_date", ""))}</p>' if item else '<p class="muted">本期暂无入选线索</p>')
-        signals.append(f'<article class="card"><div class="meta"><span class="pill">{label}</span></div>{signal}</article>')
+        item = next((row for row in news if domain_of(row) == key), None)
+        if item:
+            item_url = f'{href}#{e(item["id"])}' if item.get("domain_id") and item.get("id") else href
+            signal = (
+                f'<h3><a href="{item_url}">{e(item["title"])}</a></h3>'
+                f'<p class="muted">{e(item.get("source_name", ""))} · {e(item.get("published_date", ""))}</p>'
+            )
+            signals.append(f'<article class="card"><div class="meta"><span class="pill">{label}</span></div>{signal}</article>')
     kind = f" · {e(provider)}" if provider else ""
     research = latest.get("research") or BASE_RESEARCH
+    lead = bounded_summary(report_summary(latest), 145) or research["finding"]
+    finding = bounded_summary(research["finding"], 105) or research["finding"]
+    next_check = bounded_summary(research["next_check"], 100) or research["next_check"]
+    cover = f"""
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="cover-lead">
+        <p class="edition-meta">{meta}</p>
+        <h1 id="cover-title">{e(title)}</h1>
+        <p class="lede">{e(lead)}</p>
+      </div>
+      <aside class="cover-judgment" aria-labelledby="cover-judgment-title">
+        <h2 id="cover-judgment-title">本期判断</h2>
+        <p>{e(finding)}</p>
+        <p class="cover-next"><strong>下一步核验</strong> {e(next_check)}</p>
+      </aside>
+      <div class="cover-actions">
+        <a class="primary" href="{href}">阅读完整简报</a>
+        <a class="secondary-action" href="reports/index.html">检索历史</a>
+      </div>
+    </section>
+    """
     signals_section = (
-        f'<section><div class="section-head"><h2>重点情报</h2><small>本期收录 {len(news)} 条</small></div>'
-        f'<div class="signal-grid">{"".join(signals)}</div></section>' if news else ""
+        f'<section><div class="section-head"><h2>重点情报</h2>'
+        f'<small>本期收录 {len(news)} 条 · 首页精选 {len(signals)} 条</small></div>'
+        f'<div class="signal-grid">{"".join(signals)}</div></section>' if signals else ""
     )
     body = (
-        f'<div class="status"><strong>简报生成</strong> {e(published)} 北京时间{kind}'
-        f'<p data-edition="{day}" data-generated-at="{e(generation_time)}" data-schedule="{e(schedule)}" data-recovery="{e(recovery)}" role="status">每日 {e(schedule)} 计划触发，{e(recovery)} 补跑。</p></div>'
-        f'{front_page(research)}'
-        f'{signals_section}'
+        f'{cover}<div class="status"><strong>简报生成</strong> {e(published)} 北京时间{kind}'
+        f'<p data-edition="{day}" data-generated-at="{e(generation_time)}" data-schedule="{e(schedule)}" '
+        f'data-recovery="{e(recovery)}" role="status">每日 {e(schedule)} 计划触发，{e(recovery)} 补跑。</p></div>'
+        f'{signals_section}<section class="research-preview"><div class="section-head"><h2>专题图解</h2>'
+        f'<a href="{href}{"#research" if latest.get("headline") else ""}">阅读全文中的专题</a></div>'
+        f'{cover_figure()}</section>'
         f'<section><div class="section-head"><h2>近期简报</h2><a href="reports/index.html">全部 {len(entries)} 期 →</a></div>'
         f'{archive_cards(entries[:5], "reports/")}</section>'
     )
     footer = ('<a href="https://github.com/wangyinhao9162-a11y/daily-intelligence/actions">Actions 运行记录</a>'
               ' · <a href="reports/index.html">历史归档</a>')
-    (base / "index.html").write_text(page("最新一期", "", masthead("", title, meta, latest.get("executive_summary", ""), actions),
-                                         body, footer), encoding="utf-8")
+    (base / "index.html").write_text(page("最新一期", "", body, footer, current="home"), encoding="utf-8")
 
     options = "".join(f'<option value="{key}">{label}</option>' for key, label in DOMAIN_LABELS.items())
     archive = (
-        '<div class="archive-toolbar"><label>关键词、企业或日期<input type="search" id="archive-search" '
-        'placeholder="例：南网 台区 或 2026-12"></label><label>研究领域<select id="archive-domain">'
-        f'<option value="">全部领域</option>{options}</select></label></div>'
-        f'<p class="muted" id="archive-results" role="status">显示 {len(entries)} 期</p>{archive_cards(entries, "")}'
+        f'{page_heading("历史简报", f"共 {len(entries)} 期")}'
+        '<form class="archive-toolbar" role="search" aria-label="检索历史简报">'
+        '<label for="archive-search">关键词、企业或日期<input type="search" id="archive-search" name="q" '
+        'placeholder="例：南网 台区 或 2026-12"></label>'
+        '<label for="archive-domain">研究领域<select id="archive-domain" name="domain">'
+        f'<option value="">全部领域</option>{options}</select></label>'
+        '<button type="button" class="button" data-archive-reset disabled>清除筛选</button></form>'
+        f'<p class="muted" id="archive-results" role="status">显示 {len(entries)} 期</p>'
+        f'{archive_cards(entries, "", heading="h2")}'
     )
-    head = masthead("../", "历史简报", f"共 {len(entries)} 期",
-                    actions=f'<a class="primary" href="./{day}/index.html">查看最新一期 →</a>')
-    (base / "reports/index.html").write_text(page("历史简报", "../", head, archive), encoding="utf-8")
+    footer = f'<a href="./{day}/index.html">查看最新一期 →</a>'
+    (base / "reports/index.html").write_text(page("历史简报", "../", archive, footer, current="archive"), encoding="utf-8")

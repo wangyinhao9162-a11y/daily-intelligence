@@ -49,13 +49,20 @@ function renderSensitivity(target, model, params, calculate) {
     const row = document.createElement("div");
     row.className = "sensitivity-row";
     const name = document.createElement("span");
+    const current = value === params[input];
     name.textContent = `${value} ${model === "software" ? "家" : "次"}`;
+    if (current) {
+      const marker = document.createElement("small");
+      marker.className = "sensitivity-current";
+      marker.textContent = "当前假设";
+      name.append(marker);
+    }
     const plot = document.createElement("span");
     plot.className = "sensitivity-plot";
     plot.setAttribute("aria-hidden", "true");
     const bar = document.createElement("i");
     bar.dataset.negative = String(profit < 0);
-    bar.dataset.current = String(value === params[input]);
+    bar.dataset.current = String(current);
     bar.style.width = `${Math.abs(profit) / max * 50}%`;
     plot.append(bar);
     const amount = document.createElement("strong");
@@ -63,6 +70,15 @@ function renderSensitivity(target, model, params, calculate) {
     row.append(name, plot, amount);
     return row;
   }));
+}
+
+function fieldError(field) {
+  const {validity, min, max, step, dataset} = field;
+  const {label, unit} = dataset;
+  if (validity.badInput || validity.valueMissing) return `请输入${label}（${unit}）。`;
+  if (validity.rangeUnderflow || validity.rangeOverflow) return `${label}请输入 ${min}–${max} ${unit}。`;
+  if (validity.stepMismatch) return `${label}请输入从 ${min} 开始、间隔为 ${step} ${unit}的数值。`;
+  return "";
 }
 
 function wireSimulator(form) {
@@ -73,19 +89,54 @@ function wireSimulator(form) {
   const outputs = [...form.querySelectorAll("[data-result]")];
   const chart = form.querySelector("[data-sensitivity]");
   const exportButton = form.querySelector("[data-export]");
+  const message = form.querySelector("[data-calc-message]");
+  const status = form.querySelector("[data-calc-status]");
+  const results = form.querySelector(".calc-results");
+  const figure = chart.closest("figure");
+  const chartNote = form.querySelector("[data-sensitivity-note]");
+  const announce = text => {
+    if (status.textContent !== text) status.textContent = text;
+  };
 
-  const update = scenario => {
-    const valid = fields.every(field => field.validity.valid && Number.isFinite(field.valueAsNumber));
+  const update = (scenario, notify = true) => {
+    const errors = [];
+    fields.forEach(field => {
+      const error = fieldError(field);
+      const detail = form.querySelector(`#${field.getAttribute("aria-describedby")}`);
+      if (error) {
+        field.setAttribute("aria-invalid", "true");
+        errors.push(error);
+      } else {
+        field.removeAttribute("aria-invalid");
+      }
+      if (detail.textContent !== error) detail.textContent = error;
+      detail.hidden = !error;
+    });
+    const valid = !errors.length;
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.scenario === scenario)));
     exportButton.disabled = !valid;
+    results.hidden = !valid;
+    figure.hidden = !valid;
+    message.hidden = valid;
     const parameters = Object.fromEntries(fields.map(field => [field.name, field.valueAsNumber]));
-    const result = valid ? calculate(parameters) : {};
+    if (!valid) {
+      message.textContent = "修正标出的参数后即可查看测算结果。";
+      if (notify) announce(errors[0]);
+      return {parameters, result: {}};
+    }
+
+    const result = calculate(parameters);
     outputs.forEach(output => {
       const key = output.dataset.result;
-      output.value = valid ? resultText(key, result[key]) : "请检查参数";
+      output.value = resultText(key, result[key]);
     });
-    if (valid) renderSensitivity(chart, model, parameters, calculate);
-    else chart.replaceChildren();
+    renderSensitivity(chart, model, parameters, calculate);
+    const assumption = model === "software" ? `新增 ${parameters.clients} 家客户` : `年度调用 ${parameters.calls} 次`;
+    const payoff = model === "software"
+      ? `盈亏平衡客户数 ${resultText("breakEven", result.breakEven)}`
+      : `静态回收期 ${resultText("payback", result.payback)}`;
+    chartNote.textContent = `当前假设 ${assumption}，年度收益 ${resultText("profit", result.profit)}，${payoff}。`;
+    if (notify) announce(chartNote.textContent);
     return {parameters, result};
   };
 
@@ -97,7 +148,7 @@ function wireSimulator(form) {
   fields.forEach(field => field.addEventListener("input", () => update("")));
   form.addEventListener("submit", event => event.preventDefault());
   exportButton.addEventListener("click", () => {
-    const {parameters, result} = update(buttons.find(button => button.getAttribute("aria-pressed") === "true")?.dataset.scenario);
+    const {parameters, result} = update(buttons.find(button => button.getAttribute("aria-pressed") === "true")?.dataset.scenario, false);
     const rows = ["category,key,value", ...Object.entries(parameters).map(([key, value]) => `input,${key},${value}`),
       ...Object.entries(result).map(([key, value]) => `result,${key},${value ?? ""}`)];
     const url = URL.createObjectURL(new Blob(["\ufeff", rows.join("\n")], {type: "text/csv;charset=utf-8"}));
@@ -105,7 +156,7 @@ function wireSimulator(form) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-  update("base");
+  update("base", false);
 }
 
 if (typeof document !== "undefined") {
