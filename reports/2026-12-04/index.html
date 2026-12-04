@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>储能平台招标，电网数据怎么走到计算推演？｜每日产业情报</title>
+  <link rel="stylesheet" href="../../assets/briefing.css?v=4.4">
+  <script defer src="../../assets/briefing.js?v=4.3"></script>
+  <script defer src="../../assets/simulator.js"></script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <div class="topline">
+      <a class="brand" href="../../index.html">每日产业情报</a>
+      <div class="edition-meta"><time datetime="2026-12-04">2026年12月4日</time> · 星期五 · 第 4 期</div>
+      <nav aria-label="站点导航">
+        <a href="../../index.html">首页</a>
+        <a href="../../reports/index.html">历史归档</a>
+        <button type="button" class="button" data-theme-toggle aria-pressed="false">深色</button>
+      </nav>
+    </div>
+    <div class="edition-toolbar"><nav class="jumps" aria-label="本期目录"><a href="#brief">本期判断</a><a href="#market">A 股收盘</a><a href="#research">电网一张图与计算推演</a><a href="#calculator">商业测算</a><a href="#news">情报与证据</a><a href="#opportunities">商业机会</a><a href="#follow-up">待验证清单</a><a href="#sources">来源与口径</a></nav><div class="controls reading" role="group" aria-label="阅读模式"><button type="button" data-mode="1" aria-pressed="false">速览</button><button type="button" data-mode="2" aria-pressed="false">精华</button><button type="button" data-mode="3" aria-pressed="true">全文</button></div></div>
+    <div class="hero">
+      <h1>储能平台招标，电网数据怎么走到计算推演？</h1><p>南网储能的时序数据库采购给出了一个明确的数据底座订单。结合供电企业信息公开办法和安徽构网型储能投运案例，本期拆解设备量测、容量披露和工程推演的交付边界，附 12 月 3 日 A 股收盘。</p>
+      <div class="actions"><a class="primary" href="#research">阅读专题 ↓</a><a class="button" href="#calculator">打开测算</a></div>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="main"><div class="issue-status"><span>编辑补刊 · 采购、政策与市场数据附公开原文</span><div class="edition-exports"><a href="report.md">Markdown</a><a href="sources.json">信源记录</a><button type="button" class="button" data-print>打印 / PDF</button></div></div><div class="front-page"><section id="brief" data-level="1"><div class="section-head"><h2>本期判断</h2></div><dl class="thesis-list"><div><dt>核心判断</dt><dd>时序库解决量测和事件的存储问题。省侧一张图还要解决同源编码、版本和设备关系，计算推演则需记录输入断面、参数和校核结果。能把推演结果追溯到原始断面的系统，才便于业务复核。</dd></div><div><dt>面向谁</dt><dd>数据底座由储能企业的信息化和运营团队使用。一张图面向省侧设备和业务管理，计算推演由配网规划、调控及运行分析团队按场景验收。</dd></div><div><dt>下一步核验</dt><dd>选择一个馈线或台区的历史高负荷断面，按同一时标回放量测，再核对模型结果、可开放容量的约束来源和更新周期。</dd></div></dl></section><figure class="cover-figure" aria-labelledby="cover-fig-title">
+  <div class="figure-meta"><span id="cover-fig-title">从电网到能源运营</span><span>方法示意</span></div>
+  <div class="cover-map">
+    <div class="map-resources"><span>设备拓扑</span><span>量测表计</span><span>气象预测</span></div>
+    <div class="map-arrows" aria-hidden="true"></div>
+    <div class="map-core"><strong>电网一张图</strong><span>统一模型 <b>×</b> 计算推演</span></div>
+    <div class="map-arrows" aria-hidden="true"></div>
+    <div class="map-resources"><span>调节能力</span><span>调用校核</span><span>计量结算</span></div>
+  </div>
+</figure></div><section class="issue-section" id="market" data-level="2"><div class="section-head"><h2>A 股收盘</h2></div>
+<div class="market-date">收盘日期 <time>2026-12-03</time></div>
+<div class="market-board"><div><span>上证指数</span><strong>3,664.02</strong><small data-trend="down">−0.10%</small></div><div><span>深证成指</span><strong>11,035.20</strong><small data-trend="down">−0.25%</small></div><div><span>创业板指</span><strong>2,464.51</strong><small data-trend="down">−0.80%</small></div><div><span>沪深成交额</span><strong>1.63 万亿</strong><small data-trend="down">较前一日少约 1,900 亿元</small></div></div>
+<p class="measure-note">上证、深成指及创业板指点位和涨跌幅经两家媒体交叉核对。成交额为新华财经沪深两市口径。 · <a href="https://www.cnfin.com/gs-lb/detail/20261203/4503917_1.html" target="_blank" rel="noopener noreferrer">新华财经 ↗</a> · <a href="https://www.stcn.com/article/detail/4365129.html" target="_blank" rel="noopener noreferrer">证券时报·数据宝 ↗</a></p>
+</section><section class="issue-section" id="research" data-level="2"><div class="section-head"><h2>电网一张图与计算推演</h2></div>
+<div class="research-title"><h3>时序数据到推演结果，中间还差什么</h3><p>时序库解决量测和事件的存储问题。省侧一张图还要解决同源编码、版本和设备关系，计算推演则需记录输入断面、参数和校核结果。能把推演结果追溯到原始断面的系统，才便于业务复核。</p></div>
+<figure class="research-figure">
+  <div class="figure-heading"><h3>电网模型如何接入能源运营</h3><span>产品架构推演</span></div>
+  <ol class="layers"><li><strong>资源底座</strong><span>GIS / CIM · 表计 · 负荷 · 气象</span></li><li><strong>计算推演</strong><span>拓扑校核 · 承载力 · 出力预测</span></li><li><strong>可调能力</strong><span>聚合 · 申报 · 调用 · 履约</span></li><li><strong>市场结算</strong><span>基线 · 计量 · 对账 · 分成</span></li></ol>
+  <figcaption>拓扑与气象进入预测和校核，调度调用及实际计量进入结算。该图描述产品能力关系。</figcaption>
+</figure>
+<div class="research-reasoning"><div><h3>能力怎么复用</h3><p>在省侧一张图中合并气象、测点和设备台账，用一套设备编码关联历史量测。推演保留独立版本和验收口径，优先接收拓扑、负荷、储能运行边界及历史天气。</p></div><div><h3>要补的环节</h3><p>时序数据本身不提供电气连接关系和设备额定参数。应补拓扑版本、状态质量标记、气象空间匹配和仿真参数。向外公开的可开放容量应明确时间与范围，并经过业务审核。</p></div><div><h3>最先验证什么</h3><p>选择一个馈线或台区的历史高负荷断面，按同一时标回放量测，再核对模型结果、可开放容量的约束来源和更新周期。</p></div><div><h3>什么会推翻判断</h3><p>本次招标是数据库和相关服务。计算推演、一张图平台及容量发布均需以独立技术规范或采购文件确认。</p></div></div>
+<div class="table-shell" role="region" aria-label="能力复用矩阵" tabindex="0">
+  <table class="matrix">
+    <caption>能力复用矩阵 <span>定性工程判断</span></caption>
+    <thead><tr><th scope="col">能力</th><th scope="col">电网一张图</th><th scope="col">计算推演</th><th scope="col">虚拟电厂</th><th scope="col">构网型储能</th></tr></thead>
+    <tbody><tr><th scope="row">GIS / CIM 与设备编码</th><td data-emphasis="true">核心能力</td><td data-emphasis="false">直接复用</td><td data-emphasis="false">需适配</td><td data-emphasis="false">资源建档</td></tr><tr><th scope="row">省侧一张图与气象</th><td data-emphasis="true">核心能力</td><td data-emphasis="false">预测输入</td><td data-emphasis="false">需适配</td><td data-emphasis="false">辅助监视</td></tr><tr><th scope="row">潮流校核与故障推演</th><td data-emphasis="false">结果展示</td><td data-emphasis="true">核心能力</td><td data-emphasis="false">容量校核</td><td data-emphasis="false">并网评估</td></tr><tr><th scope="row">电磁暂态与并网测试</th><td data-emphasis="false">结果展示</td><td data-emphasis="false">专项仿真</td><td data-emphasis="false">择需使用</td><td data-emphasis="true">核心能力</td></tr><tr><th scope="row">基线、履约与结算</th><td data-emphasis="false">择需接入</td><td data-emphasis="false">提供约束</td><td data-emphasis="true">新增能力</td><td data-emphasis="false">视规则接入</td></tr></tbody>
+  </table>
+</div>
+<ul class="source-list"><li><a href="https://www.bidding.csg.cn/zbgg/1200452798.jhtml" target="_blank" rel="noopener noreferrer">南网储能时序数据库采购二次招标 ↗</a></li><li><a href="https://www.nea.gov.cn/20261202/d4a88dfb035c42faa48eec04413d7208/c.html" target="_blank" rel="noopener noreferrer">《供电企业信息公开实施办法》政策解读 ↗</a></li><li><a href="https://www.escn.com.cn/news/show-2343355.html" target="_blank" rel="noopener noreferrer">安徽绣溪构网型储能电站并网投运 ↗</a></li><li><a href="https://www.nea.gov.cn/20261201/46b6b5e071354df5b8fce160fadb2bcf/c.html" target="_blank" rel="noopener noreferrer">修订《供电企业信息公开实施办法》的通知 ↗</a></li></ul>
+</section><section class="issue-section" id="calculator" data-level="2"><div class="section-head"><h2>商业测算</h2></div><div class="controls calc-tabs" role="group" aria-label="测算模型"><button type="button" data-simulator="software" aria-controls="calc-software" aria-pressed="true">能源软件商业化</button><button type="button" data-simulator="vpp" aria-controls="calc-vpp" aria-pressed="false">虚拟电厂与台区储能</button></div>
+<form class="simulator" data-model="software" id="calc-software">
+  <div class="calc-presets controls" role="group" aria-label="假设情景">
+    <button type="button" data-scenario="low" aria-pressed="false">保守</button>
+    <button type="button" data-scenario="base" aria-pressed="true">基准</button>
+    <button type="button" data-scenario="high" aria-pressed="false">乐观</button>
+    <button type="button" data-export>导出 CSV</button>
+  </div>
+  <div class="calc-layout">
+    <div><h3>测算参数</h3><div class="calc-fields"><label class="calc-field"><span>年度新增客户<small>家</small></span><input type="number" name="clients" min="1" max="40" step="1" value="5" required></label><label class="calc-field"><span>单客户建设合同<small>万元</small></span><input type="number" name="contract" min="0" max="600" step="5" value="150" required></label><label class="calc-field"><span>单客户年度服务费<small>万元</small></span><input type="number" name="service" min="0" max="120" step="1" value="20" required></label><label class="calc-field"><span>建设交付成本率<small>%</small></span><input type="number" name="cost" min="0" max="100" step="1" value="45" required></label><label class="calc-field"><span>年度固定成本<small>万元</small></span><input type="number" name="fixed" min="0" max="1000" step="5" value="300" required></label></div></div>
+    <div>
+      <h3>测算结果</h3><div class="calc-results" aria-live="polite"><div><span>建设与服务收入</span><output data-result="revenue">850 万元</output></div><div><span>简化经营收益</span><output data-result="profit">212.5 万元</output></div><div><span>年度服务收入</span><output data-result="recurring">100 万元</output></div><div><span>盈亏平衡客户数</span><output data-result="breakEven">3 家</output></div></div>
+      <figure class="sensitivity"><figcaption>新增客户数变化对年度收益的影响（万元）</figcaption>
+        <div data-sensitivity></div></figure>
+    </div>
+  </div>
+  <p class="measure-note">收入 = 客户数 ×（建设合同 + 年度服务费）。收益扣除建设交付成本与年度固定成本。假设同年完成验收并获得全年服务费，未计回款、税费及融资。</p>
+</form>
+<form class="simulator" data-model="vpp" id="calc-vpp" hidden>
+  <div class="calc-presets controls" role="group" aria-label="假设情景">
+    <button type="button" data-scenario="low" aria-pressed="false">保守</button>
+    <button type="button" data-scenario="base" aria-pressed="true">基准</button>
+    <button type="button" data-scenario="high" aria-pressed="false">乐观</button>
+    <button type="button" data-export>导出 CSV</button>
+  </div>
+  <div class="calc-layout">
+    <div><h3>测算参数</h3><div class="calc-fields"><label class="calc-field"><span>签约容量<small>MW</small></span><input type="number" name="signed" min="1" max="150" step="1" value="25" required></label><label class="calc-field"><span>可调用比例<small>%</small></span><input type="number" name="availability" min="0" max="100" step="1" value="65" required></label><label class="calc-field"><span>年度调用次数<small>次</small></span><input type="number" name="calls" min="0" max="180" step="1" value="40" required></label><label class="calc-field"><span>单次响应时长<small>小时</small></span><input type="number" name="hours" min="0.25" max="6" step="0.25" value="2" required></label><label class="calc-field"><span>履约率<small>%</small></span><input type="number" name="performance" min="0" max="100" step="1" value="85" required></label><label class="calc-field"><span>响应补偿单价<small>元/kWh</small></span><input type="number" name="price" min="0" max="4" step="0.05" value="1.5" required></label><label class="calc-field"><span>储能年净价差收入<small>万元</small></span><input type="number" name="arbitrage" min="0" max="250" step="5" value="40" required></label><label class="calc-field"><span>运营方分成<small>%</small></span><input type="number" name="share" min="0" max="100" step="1" value="55" required></label><label class="calc-field"><span>年运营成本<small>万元</small></span><input type="number" name="opex" min="0" max="500" step="5" value="50" required></label><label class="calc-field"><span>初始投入<small>万元</small></span><input type="number" name="capex" min="0" max="2000" step="5" value="200" required></label></div></div>
+    <div>
+      <h3>测算结果</h3><div class="calc-results" aria-live="polite"><div><span>可调用容量</span><output data-result="capacity">16.25 MW</output></div><div><span>响应毛收入</span><output data-result="response">165.75 万元</output></div><div><span>运营方年净收益</span><output data-result="profit">63.16 万元</output></div><div><span>静态回收期</span><output data-result="payback">3.17 年</output></div></div>
+      <figure class="sensitivity"><figcaption>年度调用次数变化对年度收益的影响（万元）</figcaption>
+        <div data-sensitivity></div></figure>
+    </div>
+  </div>
+  <p class="measure-note">响应收入以实际可调容量、响应时长及履约率折算；运营收益是响应与储能价差收入按运营方比例分成后扣减运营成本。价差收入需预先扣除充电成本和损耗，并排除与需求响应重叠时段。</p>
+</form></section><section class="issue-section" id="news" data-level="2"><div class="section-head"><h2>情报与证据</h2></div><div class="news-grid">
+<article class="news-entry" id="2026-12-04-N01">
+  <div class="meta"><span class="pill">电网数字化</span>
+    <span>近 24 小时</span><time datetime="2026-12-03T14:05:39+08:00">2026-12-03 14:05</time></div>
+  <h3>南网储能二次招标采购时序数据库</h3>
+  <p><strong>信源摘要</strong> 南方电网储能股份有限公司公开采购一套时序数据库管理系统，包含三个节点的部署与集成，标包最高限价 120 万元。</p>
+  <ul class="metrics"><li>3 个部署节点</li><li>标包最高限价 120 万元</li></ul>
+  <p><strong>业务研判</strong> 这是明确的储能数据底座采购。可进一步跟踪应用层是否另行采购数据接入、质量监测或运行分析。</p><p><strong>核验与风险</strong> 最高限价只适用于本标包。公告设有时序数据库供货业绩和厂商授权要求。</p><p><strong>跟进</strong> 12 月 9 日 17:30 前可获取招标文件。关注技术规范、12 月 24 日 09:00 开标及结果公告。</p>
+  <div class="evidence">南方电网供应链统一服务平台 · 招标原文 · <a href="https://www.bidding.csg.cn/zbgg/1200452798.jhtml" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></div>
+</article>
+
+<article class="news-entry" id="2026-12-04-N02">
+  <div class="meta"><span class="pill">电网数字化</span>
+    <span>政策跟踪</span><time datetime="2026-12-02">2026-12-02</time></div>
+  <h3>供电企业信息公开细化可开放容量等事项</h3>
+  <p><strong>信源摘要</strong> 国家能源局发布修订办法的政策解读，并对供电企业信息公开范围、方式和监督机制作出说明。</p>
+
+  <p><strong>业务研判</strong> 对省侧一张图来说，可把内部容量推演和对外披露连起来。验收时可要求每条容量数据保留计算断面、发布时间和审核记录。</p><p><strong>核验与风险</strong> 披露容量和单项目最终接入条件有不同的时间、数据及业务范围。</p><p><strong>跟进</strong> 查看省级供电企业发布频率、容量查询页面和申请接入时的复核要求。</p>
+  <div class="evidence">国家能源局 · 政策解读 · <a href="https://www.nea.gov.cn/20261202/d4a88dfb035c42faa48eec04413d7208/c.html" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></div>
+</article>
+
+<article class="news-entry" id="2026-12-04-N03">
+  <div class="meta"><span class="pill">虚拟电厂与能源</span>
+    <span>案例回顾</span><time datetime="2026-12-03">2026-12-03</time></div>
+  <h3>安徽绣溪 100MW 构网型储能并网投运</h3>
+  <p><strong>信源摘要</strong> 中国储能网 12 月 3 日刊载国网合肥供电公司消息。绣溪电站已于 11 月 26 日并网，额定规模 100MW/200MWh。</p>
+  <ul class="metrics"><li>100MW / 200MWh</li></ul>
+  <p><strong>业务研判</strong> 重点关注稳态校核、暂态模型和并网试验如何衔接。公开运行样本可用于讨论算例回放和仿真参数验收。</p><p><strong>核验与风险</strong> 装机功率、能量规模和电压频率支撑效果是不同指标，案例也未提供可用于推算结算收益的数据。</p><p><strong>跟进</strong> 找并网测试报告或公开技术交流资料，核对响应工况和可复用试验项。</p>
+  <div class="evidence">中国储能网（来源：国网合肥供电公司） · 行业报道 · <a href="https://www.escn.com.cn/news/show-2343355.html" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></div>
+</article>
+
+<article class="news-entry" id="2026-12-04-N04">
+  <div class="meta"><span class="pill">A股与宏观</span>
+    <span>上一交易日收盘</span><time datetime="2026-12-03">2026-12-03</time></div>
+  <h3>12 月 3 日 A 股主要指数回落，成交缩量</h3>
+  <p><strong>信源摘要</strong> 上证、深成指和创业板分别收跌 0.10%、0.25%、0.80%。新华财经统计沪深两市成交约 1.63 万亿元。</p>
+
+  <p><strong>业务研判</strong> 观察电网主题时，把市场涨跌和经营进展分开记录。后续优先核验公告订单、验收节点和现金回款。</p><p><strong>核验与风险</strong> 成交额必须标注沪深还是沪深北。单日的交易特征不足以建立趋势。</p><p><strong>跟进</strong> 继续比对同口径的成交和上市公司公告。</p>
+  <div class="evidence">新华财经 · 行情报道 · <a href="https://www.cnfin.com/gs-lb/detail/20261203/4503917_1.html" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></div>
+</article>
+
+<article class="news-entry" id="2026-12-04-N05">
+  <div class="meta"><span class="pill">AI 与科技</span>
+    <span>近 72 小时</span><time datetime="2026-12-02">2026-12-02</time></div>
+  <h3>AWS 发布在客户数据中心运行大模型推理的方案</h3>
+  <p><strong>信源摘要</strong> AWS 12 月 2 日宣布，AI Factories 可在客户设施内通过 Bedrock 提供 Anthropic 和 OpenAI 模型推理，支持情况随地区而异。</p>
+
+  <p><strong>业务研判</strong> 能源内网项目可以据此区分计算落地位置、运维权限、数据路径和持续更新成本。表格核对等业务应先跑真实验收样本。</p><p><strong>核验与风险</strong> 是否适配完全隔离环境和本地运维要求，仍需对照合同、地区支持和实际系统拓扑。</p><p><strong>跟进</strong> 验证断网运行、数据留存、运维接口和模型版本回退。</p>
+  <div class="evidence">AWS · 企业发布 · <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></div>
+</article>
+</div></section><section class="issue-section" id="opportunities" data-level="2"><div class="section-head"><h2>商业机会</h2></div><div class="controls" role="group" aria-label="筛选机会"><button type="button" data-opportunity="all" aria-pressed="true">全部 (1)</button><button type="button" data-opportunity="A" aria-pressed="false">A 采购 (1)</button><button type="button" data-opportunity="B" aria-pressed="false">B 建设 (0)</button><button type="button" data-opportunity="C" aria-pressed="false">C 待跟踪 (0)</button></div><div class="opps">
+<article class="card" data-tier="A">
+  <div class="meta"><span class="pill">A类 · 采购</span></div>
+  <h3>南网储能信通公司时序数据库（二次招标）</h3>
+  <dl class="data-fields"><div><dt>地区</dt><dd>广东广州番禺</dd></div><div><dt>业主</dt><dd>南方电网储能股份有限公司</dd></div><div><dt>阶段</dt><dd>公开招标</dd></div><div><dt>金额或规模</dt><dd>最高限价 120 万元</dd></div></dl>
+  <p><strong>切入点</strong> 关注三节点部署、历史量测迁移及接口要求。12 月 9 日 17:30 截止获取文件，12 月 24 日 09:00 截止投标。以最新公告为准。</p>
+  <div class="evidence"><a href="https://www.bidding.csg.cn/zbgg/1200452798.jhtml" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></div>
+</article>
+</div><p class="status" id="opportunity-empty" role="status" hidden>当前等级暂无机会。</p></section><section class="issue-section" id="follow-up" data-level="3"><div class="section-head"><h2>待验证清单</h2></div><div class="signal-grid"><article class="card"><div class="meta">优先级 高</div><h3>时序数据库标包</h3><p>获取技术规范并核对供货资格和接口；关注 12 月 24 日开标。</p><a href="https://www.bidding.csg.cn/zbgg/1200452798.jhtml" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></article><article class="card"><div class="meta">优先级 高</div><h3>可开放容量披露</h3><p>核对供电企业的容量查询入口、更新频率、地区与计算边界。</p><a href="https://www.nea.gov.cn/20261201/46b6b5e071354df5b8fce160fadb2bcf/c.html" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></article><article class="card"><div class="meta">优先级 中</div><h3>构网型储能推演参数</h3><p>核对并网测试条件、模型开放范围和可复用场景。</p><a href="https://www.escn.com.cn/news/show-2343355.html" target="_blank" rel="noopener noreferrer">打开信源 ↗</a></article></div></section><section class="issue-section" id="sources" data-level="3"><div class="section-head"><h2>来源与口径</h2></div><ul class="evidence-index"><li><span>招标原文 · 南方电网供应链统一服务平台</span><a href="https://www.bidding.csg.cn/zbgg/1200452798.jhtml" target="_blank" rel="noopener noreferrer">南网储能时序数据库采购二次招标 ↗</a></li><li><span>政策解读 · 国家能源局</span><a href="https://www.nea.gov.cn/20261202/d4a88dfb035c42faa48eec04413d7208/c.html" target="_blank" rel="noopener noreferrer">《供电企业信息公开实施办法》政策解读 ↗</a></li><li><span>行业报道 · 中国储能网（来源：国网合肥供电公司）</span><a href="https://www.escn.com.cn/news/show-2343355.html" target="_blank" rel="noopener noreferrer">安徽绣溪构网型储能电站并网投运 ↗</a></li><li><span>行情报道 · 新华财经</span><a href="https://www.cnfin.com/gs-lb/detail/20261203/4503917_1.html" target="_blank" rel="noopener noreferrer">12月3日A股收评 ↗</a></li><li><span>行情交叉核对 · 证券时报·数据宝</span><a href="https://www.stcn.com/article/detail/4365129.html" target="_blank" rel="noopener noreferrer">12月3日收盘指数 ↗</a></li><li><span>企业发布 · AWS</span><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/" target="_blank" rel="noopener noreferrer">AWS AI Factories 支持在客户数据中心运行 Claude 和 OpenAI 模型推理 ↗</a></li><li><span>政策原文 · 国家能源局</span><a href="https://www.nea.gov.cn/20261201/46b6b5e071354df5b8fce160fadb2bcf/c.html" target="_blank" rel="noopener noreferrer">修订《供电企业信息公开实施办法》的通知 ↗</a></li></ul></section></main>
+<footer class="shell footer"><a href="report.json">简报 JSON</a> · <a href="../index.html">历史归档</a></footer>
+</body>
+</html>

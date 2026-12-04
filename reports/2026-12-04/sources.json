@@ -1,0 +1,67 @@
+{
+  "report_date": "2026-12-04",
+  "generated_at": "2026-12-04T09:02:17+08:00",
+  "generation": {
+    "provider": "editorial",
+    "model": "",
+    "status": "analyzed"
+  },
+  "sources": [
+    {
+      "id": "D01",
+      "source_name": "南方电网供应链统一服务平台",
+      "source_kind": "招标原文",
+      "title": "南网储能时序数据库采购二次招标",
+      "published_at": "2026-12-03T14:05:39+08:00",
+      "url": "https://www.bidding.csg.cn/zbgg/1200452798.jhtml"
+    },
+    {
+      "id": "D02",
+      "source_name": "国家能源局",
+      "source_kind": "政策解读",
+      "title": "《供电企业信息公开实施办法》政策解读",
+      "published_at": "2026-12-02",
+      "url": "https://www.nea.gov.cn/20261202/d4a88dfb035c42faa48eec04413d7208/c.html"
+    },
+    {
+      "id": "D03",
+      "source_name": "中国储能网（来源：国网合肥供电公司）",
+      "source_kind": "行业报道",
+      "title": "安徽绣溪构网型储能电站并网投运",
+      "published_at": "2026-12-03",
+      "url": "https://www.escn.com.cn/news/show-2343355.html"
+    },
+    {
+      "id": "D04",
+      "source_name": "新华财经",
+      "source_kind": "行情报道",
+      "title": "12月3日A股收评",
+      "published_at": "2026-12-03",
+      "url": "https://www.cnfin.com/gs-lb/detail/20261203/4503917_1.html"
+    },
+    {
+      "id": "D05",
+      "source_name": "证券时报·数据宝",
+      "source_kind": "行情交叉核对",
+      "title": "12月3日收盘指数",
+      "published_at": "2026-12-03T16:50:00+08:00",
+      "url": "https://www.stcn.com/article/detail/4365129.html"
+    },
+    {
+      "id": "D06",
+      "source_name": "AWS",
+      "source_kind": "企业发布",
+      "title": "AWS AI Factories 支持在客户数据中心运行 Claude 和 OpenAI 模型推理",
+      "published_at": "2026-12-02",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+    },
+    {
+      "id": "D07",
+      "source_name": "国家能源局",
+      "source_kind": "政策原文",
+      "title": "修订《供电企业信息公开实施办法》的通知",
+      "published_at": "2026-12-01",
+      "url": "https://www.nea.gov.cn/20261201/46b6b5e071354df5b8fce160fadb2bcf/c.html"
+    }
+  ]
+}
