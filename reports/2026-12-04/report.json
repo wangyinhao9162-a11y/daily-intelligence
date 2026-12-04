@@ -1,287 +1,279 @@
 {
   "report_date": "2026-12-04",
-  "report_number": 4,
   "weekday": "星期五",
-  "generated_at": "2026-12-04T09:02:17+08:00",
-  "cutoff_time": "2026-12-04 09:02",
+  "report_number": 4,
+  "generated_at": "2026-12-04T09:05:56+08:00",
+  "cutoff_time": "2026-12-04 09:05",
   "timezone": "Asia/Shanghai",
-  "headline": "储能平台招标，电网数据怎么走到计算推演？",
-  "verification_status": "编辑补刊 · 采购、政策与市场数据附公开原文",
-  "executive_summary": "南网储能的时序数据库采购给出了一个明确的数据底座订单。结合供电企业信息公开办法和安徽构网型储能投运案例，本期拆解设备量测、容量披露和工程推演的交付边界，附 12 月 3 日 A 股收盘。",
+  "headline": "虚拟电厂入市政策信号升温，电网保供转向主动防御，储能调用与推演验收成落地关键",
+  "verification_status": "公开来源取样 · DeepSeek 分析",
+  "executive_summary": "今日候选窗口内最值得跟踪的是虚拟电厂方向：一条标题显示两部门发文推动虚拟电厂常态化、规模化入市交易（S17），若文件确为交易品种、准入、结算层面的实质安排，则虚拟电厂将从邀约型补贴响应转向常态化市场参与，省级交易规则、计量基线、响应闭环将成为刚需（推断，待原文核验）。电网侧同步出现保供思路向“主动防御”演进的表述（S15），与省级调度对气象、负荷预测、推演能力的需求方向一致（推断）。甘肃官方披露新型储能放电功率达650万千瓦（S19），说明储能在保供时段已进入实质调用序列，储能聚合与虚拟电厂的调度接口、计量与结算链路具备现实场景（推断）。AI侧候选集中在Agent治理与评测方法（S13），可迁移为“计算推演”类工具的验收框架，但为通用企业场景，需二次映射（推断）。市场类候选多为大盘涨跌与基金表现（S01等），与电网、综合能源业务无直接因果，仅作情绪背景。待核验点：两部门文件发文机关与条款细节、各省交易规则与试点名单、甘肃储能调用频次与结算方式、Ag",
   "keywords": [
-    "时序数据库",
-    "电网一张图",
-    "计算推演",
-    "可开放容量",
-    "构网型储能"
+    "虚拟电厂",
+    "入市交易",
+    "电力保供",
+    "主动防御",
+    "新型储能",
+    "Agent评测",
+    "算电协同"
   ],
   "generation": {
-    "provider": "editorial",
-    "model": "",
+    "provider": "deepseek",
+    "model": "deepseek-flash",
     "status": "analyzed"
   },
   "research": {
-    "title": "时序数据到推演结果，中间还差什么",
-    "finding": "时序库解决量测和事件的存储问题。省侧一张图还要解决同源编码、版本和设备关系，计算推演则需记录输入断面、参数和校核结果。能把推演结果追溯到原始断面的系统，才便于业务复核。",
-    "buyer": "数据底座由储能企业的信息化和运营团队使用。一张图面向省侧设备和业务管理，计算推演由配网规划、调控及运行分析团队按场景验收。",
-    "reuse": "在省侧一张图中合并气象、测点和设备台账，用一套设备编码关联历史量测。推演保留独立版本和验收口径，优先接收拓扑、负荷、储能运行边界及历史天气。",
-    "gap": "时序数据本身不提供电气连接关系和设备额定参数。应补拓扑版本、状态质量标记、气象空间匹配和仿真参数。向外公开的可开放容量应明确时间与范围，并经过业务审核。",
-    "next_check": "选择一个馈线或台区的历史高负荷断面，按同一时标回放量测，再核对模型结果、可开放容量的约束来源和更新周期。",
-    "risk": "本次招标是数据库和相关服务。计算推演、一张图平台及容量发布均需以独立技术规范或采购文件确认。",
-    "source_ids": [
-      "D01",
-      "D02",
-      "D03",
-      "D07"
-    ]
+    "title": "从电网一张图到可结算的能源运营",
+    "finding": "先统一资源、拓扑和表计，再验证资源在网络约束下的实际可调能力。最后把一次调用的申报、执行、计量和分账做成可复核的闭环。",
+    "buyer": "面向省地电网的数字化和调控部门，以及掌握园区负荷、充换电和储能资源的虚拟电厂运营商。",
+    "reuse": "省侧一张图和气象融合负责把设备、表计、天气与负荷预测对齐；计算推演负责容量校核、风险仿真和运行方式比较。两块分别验收，复用统一的资源编码。",
+    "gap": "核对表计映射、基线版本、分区聚合和结算时段。构网型储能另外验证暂态性能与并网测试，不能用可调容量代替。",
+    "next_check": "先拿一个资源包做端到端回放。对齐申报曲线、调度指令、实测电量和逐户账单，再决定扩容和收费模式。",
+    "risk": "签约容量与实际履约电量有不同口径。项目回报需要地方准入细则、真实调用和结算记录验证。",
+    "source_ids": []
   },
-  "market": {
-    "date": "2026-12-03",
-    "source_ids": [
-      "D04",
-      "D05"
-    ],
-    "basis": "上证、深成指及创业板指点位和涨跌幅经两家媒体交叉核对。成交额为新华财经沪深两市口径。",
-    "metrics": [
-      {
-        "name": "上证指数",
-        "value": "3,664.02",
-        "change": "−0.10%",
-        "trend": "down"
-      },
-      {
-        "name": "深证成指",
-        "value": "11,035.20",
-        "change": "−0.25%",
-        "trend": "down"
-      },
-      {
-        "name": "创业板指",
-        "value": "2,464.51",
-        "change": "−0.80%",
-        "trend": "down"
-      },
-      {
-        "name": "沪深成交额",
-        "value": "1.63 万亿",
-        "change": "较前一日少约 1,900 亿元",
-        "trend": "down"
-      }
-    ]
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 23,
+    "target": 5,
+    "fresh": 5
   },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "A股普涨带动权益基金走强，债市回落分化加剧",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE03Z1hUaU1MUmdWaWRVdEk1VldUSHN4VmlDWFgzbk9QQ1UtUk5UaVpfRlBLM1MweHhGYnhQRHplaVdmdGplXzZqaWZHRVNoVFRETVJMVjdMUldna2R6VUZMLWdhcEM?oc=5",
+      "source_name": "Dosya Haber",
+      "published_at": "2026-12-03T22:33:17+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 10.54
+    },
+    {
+      "id": "S13",
+      "domain_id": "ai_tech",
+      "title": "AI Agent评测全攻略：从任务完成率到成本效率的六维体系",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QRmN1WFVxWEROSUd2Q3Mtd0FwSmJyaUlpV0VMWDZaakpSTm5TR0o1Mk5zNXV4ellDeWtETW03enRXMnBGNTFad0Y3WnpONGNFWlV1a2VPN0hLWWlBQU9v?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-03T15:45:23+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 17.34
+    },
+    {
+      "id": "S15",
+      "domain_id": "grid_digital",
+      "title": "多地电力保供深化“主动防御”",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPcDRfOE5sa0pwU2ZoSDBrcjAyX3Axc1JYdkw2dlpSWFd2bGRqTzBULXZDQ0ZySlU5YzFnYUw0Q3Q3RHRXQWJKQ1lhRzItbHp0OUdObDRQOUJyU0JsT0o5ZHc0d2NFcHVJcnBrUDJOYndvczNfVEx1ejg0VmxQSE5Sa2x3aTNsWkNCOEhOUA?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-03T15:18:01+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 17.8
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "重磅政策出台！两部门发文推动虚拟电厂常态化规模化入市交易",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbGZ1bW5JY2sxOVZDdmQ3TlFOSElCclBlMHNnVWp6RTNEUXZ2SDNhN3JjUHZXQjJkZk1jYnFQWHlCU2E5UmRabERRUms1UHljYURBUjMxYmh1dzEyMlVqOHB5WjFWSjJSa3BHbXE4UHVpT1lHY1cwQ09xcUdtRjZWRTF5QzhKMlJm?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-04T08:29:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 0.62
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "甘肃电网新型储能放电功率达650万千瓦_部门动态",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9kVjA5RDBHRjR2RnJLSXAzRl9FQ18xX2hXX3BERzdTTnpHOFltdmUtMXVwalEtZjJ0QVVSRkxOYm1vdjk5RzNMQ2tJbWZ5UEtTa1F2VGV2MVhjWmlVeUlkdm9NWFhMa0JFbHBNUDJya1BEOC1hMGVMUlJ4bm4?oc=5",
+      "source_name": "甘肃省人民政府",
+      "published_at": "2026-12-04T07:43:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 1.38
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "北京市经济和信息化局关于征集《北京市绿色能源新技术新产品首应用目录（第二批）》的通知_政策文件_首都之窗",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTUdmTTJMYVZtTzktR0ZBSXlFRU03Z3VUZ1A3aHZuUkdxVFFOMm03ZFNXQWp3Z0phSDdkTl9RUEZrMk9GemozY2ZiM2dGTWhqVlFna0lzWVdZR0ZNdHhtTkY1VGk4RmpYNDFLZmdjNzVsbXlvSUx0Y2tnMTV0SXV0SnFmdw?oc=5",
+      "source_name": "北京市人民政府门户网站",
+      "published_at": "2026-12-03T18:34:57+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.52
+    },
+    {
+      "id": "S21",
+      "domain_id": "vpp_energy",
+      "title": "贵州数智十五五规划，推进算电协同，试点算力设施碳汇补偿",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ZdVhMRTdaQXMxX2tlLVZTcDBvejRBcGQtOUpUNnpaTDM5MlpTOEV2eWhWRzFQUFdfTmZPeXgzc0p0SW5HRkJfRVQyZlpFUGEyY1p4NA?oc=5",
+      "source_name": "世纪新能源网",
+      "published_at": "2026-12-03T16:56:45+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 16.15
+    }
+  ],
   "news_items": [
     {
-      "id": "2026-12-04-N01",
-      "source_id": "D01",
       "domain_id": "grid_digital",
       "domain": "电网一张图、计算推演及电网数字化",
-      "title": "南网储能二次招标采购时序数据库",
-      "window": "近 24 小时",
-      "published_at": "2026-12-03T14:05:39+08:00",
+      "title": "多地电力保供深化“主动防御”",
+      "published_at": "2026-12-03T15:18:01+08:00",
       "published_date": "2026-12-03",
       "event_date": "",
-      "source_name": "南方电网供应链统一服务平台",
-      "source_url": "https://www.bidding.csg.cn/zbgg/1200452798.jhtml",
-      "source_kind": "招标原文",
-      "info_tag": "招标原文",
-      "summary": "南方电网储能股份有限公司公开采购一套时序数据库管理系统，包含三个节点的部署与集成，标包最高限价 120 万元。",
-      "analysis": "这是明确的储能数据底座采购。可进一步跟踪应用层是否另行采购数据接入、质量监测或运行分析。",
-      "risk": "最高限价只适用于本标包。公告设有时序数据库供货业绩和厂商授权要求。",
-      "next_step": "12 月 9 日 17:30 前可获取招标文件。关注技术规范、12 月 24 日 09:00 开标及结果公告。",
-      "key_metrics": [
-        "3 个部署节点",
-        "标包最高限价 120 万元"
-      ],
-      "related_source_ids": []
-    },
-    {
-      "id": "2026-12-04-N02",
-      "source_id": "D02",
-      "domain_id": "grid_digital",
-      "domain": "电网一张图、计算推演及电网数字化",
-      "title": "供电企业信息公开细化可开放容量等事项",
-      "window": "政策跟踪",
-      "published_at": "2026-12-02",
-      "published_date": "2026-12-02",
-      "event_date": "",
-      "source_name": "国家能源局",
-      "source_url": "https://www.nea.gov.cn/20261202/d4a88dfb035c42faa48eec04413d7208/c.html",
-      "source_kind": "政策解读",
-      "info_tag": "政策解读",
-      "summary": "国家能源局发布修订办法的政策解读，并对供电企业信息公开范围、方式和监督机制作出说明。",
-      "analysis": "对省侧一张图来说，可把内部容量推演和对外披露连起来。验收时可要求每条容量数据保留计算断面、发布时间和审核记录。",
-      "risk": "披露容量和单项目最终接入条件有不同的时间、数据及业务范围。",
-      "next_step": "查看省级供电企业发布频率、容量查询页面和申请接入时的复核要求。",
+      "source_id": "S15",
+      "source_name": "Sohu",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPcDRfOE5sa0pwU2ZoSDBrcjAyX3Axc1JYdkw2dlpSWFd2bGRqTzBULXZDQ0ZySlU5YzFnYUw0Q3Q3RHRXQWJKQ1lhRzItbHp0OUdObDRQOUJyU0JsT0o5ZHc0d2NFcHVJcnBrUDJOYndvczNfVEx1ejg0VmxQSE5Sa2x3aTNsWkNCOEhOUA?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
       "key_metrics": [],
-      "related_source_ids": [
-        "D07"
-      ]
+      "analysis": "“多地电力保供深化主动防御”指向保供范式从事故后应急处置前移到事前预测与预防性调度，隐含对气象预报、负荷与新能源预测、故障推演与预案仿真的能力需求（推断）。与省侧一张图结合，可将气象图层、设备状态与推演结果叠加为防御预案的决策依据。",
+      "risk": "标题未披露具体地区、技术路线、参与单位与实施阶段；“主动防御”是表述性概念，不能等同于已建成系统或已立项工程。",
+      "next_step": "跟踪相关省级电力公司与地市供电公司的保供部署通报、调度运行分析报告，核对是否出现气象接入、推演仿真、配网台区侧防御预案等具体动作。",
+      "id": "2026-12-04-N01"
     },
     {
-      "id": "2026-12-04-N03",
-      "source_id": "D03",
       "domain_id": "vpp_energy",
       "domain": "虚拟电厂、综合能源及新型电力系统",
-      "title": "安徽绣溪 100MW 构网型储能并网投运",
-      "window": "案例回顾",
-      "published_at": "2026-12-03",
-      "published_date": "2026-12-03",
-      "event_date": "2026-11-26",
-      "source_name": "中国储能网（来源：国网合肥供电公司）",
-      "source_url": "https://www.escn.com.cn/news/show-2343355.html",
-      "source_kind": "行业报道",
-      "info_tag": "行业报道",
-      "summary": "中国储能网 12 月 3 日刊载国网合肥供电公司消息。绣溪电站已于 11 月 26 日并网，额定规模 100MW/200MWh。",
-      "analysis": "重点关注稳态校核、暂态模型和并网试验如何衔接。公开运行样本可用于讨论算例回放和仿真参数验收。",
-      "risk": "装机功率、能量规模和电压频率支撑效果是不同指标，案例也未提供可用于推算结算收益的数据。",
-      "next_step": "找并网测试报告或公开技术交流资料，核对响应工况和可复用试验项。",
-      "key_metrics": [
-        "100MW / 200MWh"
-      ],
-      "related_source_ids": []
+      "title": "重磅政策出台！两部门发文推动虚拟电厂常态化规模化入市交易",
+      "published_at": "2026-12-04T08:29:00+08:00",
+      "published_date": "2026-12-04",
+      "event_date": "",
+      "source_id": "S17",
+      "source_name": "Sohu",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbGZ1bW5JY2sxOVZDdmQ3TlFOSElCclBlMHNnVWp6RTNEUXZ2SDNhN3JjUHZXQjJkZk1jYnFQWHlCU2E5UmRabERRUms1UHljYURBUjMxYmh1dzEyMlVqOHB5WjFWSjJSa3BHbXE4UHVpT1lHY1cwQ09xcUdtRjZWRTF5QzhKMlJm?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "标题指向两部门发文推动虚拟电厂常态化、规模化入市交易，属于规则层信号。若文件含交易品种、准入注册、响应考核与结算条款，则省级交易中心与电网营销/调度侧需补齐计量基线核定、指令闭环与结算对账能力，负荷聚合商与储能运营商的商业模式从补贴型转向价差与容量型（推断）。对省侧“一张图”而言，虚拟电厂可调资源需作为可观测、可指令的图层接入。",
+      "risk": "仅为聚合线索标题，未披露发文机关全称、文号、生效时间、交易品种、考核与结算机制，也未涉及任何地区与规模；不得据此推断试点省份、市场空间或责任主体。",
+      "next_step": "检索两部门官方网站原文与配套解读，核对发文机关、生效时间、准入条件、交易品种（电能量/辅助服务/容量）、考核与结算条款；同步查目标省份电力交易中心是否发布实施细则或征求意见稿。",
+      "id": "2026-12-04-N02"
     },
     {
-      "id": "2026-12-04-N04",
-      "source_id": "D04",
       "domain_id": "market",
       "domain": "A股市场、投资机会及宏观政策",
-      "title": "12 月 3 日 A 股主要指数回落，成交缩量",
-      "window": "上一交易日收盘",
-      "published_at": "2026-12-03",
+      "title": "A股普涨带动权益基金走强，债市回落分化加剧",
+      "published_at": "2026-12-03T22:33:17+08:00",
       "published_date": "2026-12-03",
-      "event_date": "2026-12-03",
-      "source_name": "新华财经",
-      "source_url": "https://www.cnfin.com/gs-lb/detail/20261203/4503917_1.html",
-      "source_kind": "行情报道",
-      "info_tag": "行情报道",
-      "summary": "上证、深成指和创业板分别收跌 0.10%、0.25%、0.80%。新华财经统计沪深两市成交约 1.63 万亿元。",
-      "analysis": "观察电网主题时，把市场涨跌和经营进展分开记录。后续优先核验公告订单、验收节点和现金回款。",
-      "risk": "成交额必须标注沪深还是沪深北。单日的交易特征不足以建立趋势。",
-      "next_step": "继续比对同口径的成交和上市公司公告。",
+      "event_date": "",
+      "source_id": "S01",
+      "source_name": "Dosya Haber",
+      "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE03Z1hUaU1MUmdWaWRVdEk1VldUSHN4VmlDWFgzbk9QQ1UtUk5UaVpfRlBLM1MweHhGYnhQRHplaVdmdGplXzZqaWZHRVNoVFRETVJMVjdMUldna2R6VUZMLWdhcEM?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
       "key_metrics": [],
-      "related_source_ids": [
-        "D05"
-      ]
+      "analysis": "A股普涨带动权益基金走强、债市回落，属市场风险偏好层面的背景信息。对电网数字化、储能与综合能源板块的估值情绪可能有间接影响（推断，弱相关），不构成业务侧订单或投资信号。",
+      "risk": "仅有指数与基金层面的概括，无行业结构、资金流向与个股数据，不能推断资金是否流入电网设备或储能板块。",
+      "next_step": "待电网设备、电力信息化的行业指数与资金流向数据，以及相关上市公司公告口径，再判断是否形成板块级影响。",
+      "id": "2026-12-04-N03"
     },
     {
-      "id": "2026-12-04-N05",
-      "source_id": "D06",
       "domain_id": "ai_tech",
       "domain": "AI、科技、互联网及开源生态",
-      "title": "AWS 发布在客户数据中心运行大模型推理的方案",
-      "window": "近 72 小时",
-      "published_at": "2026-12-02",
-      "published_date": "2026-12-02",
+      "title": "AI Agent评测全攻略：从任务完成率到成本效率的六维体系",
+      "published_at": "2026-12-03T15:45:23+08:00",
+      "published_date": "2026-12-03",
       "event_date": "",
-      "source_name": "AWS",
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
-      "source_kind": "企业发布",
-      "info_tag": "企业发布",
-      "summary": "AWS 12 月 2 日宣布，AI Factories 可在客户设施内通过 Bedrock 提供 Anthropic 和 OpenAI 模型推理，支持情况随地区而异。",
-      "analysis": "能源内网项目可以据此区分计算落地位置、运维权限、数据路径和持续更新成本。表格核对等业务应先跑真实验收样本。",
-      "risk": "是否适配完全隔离环境和本地运维要求，仍需对照合同、地区支持和实际系统拓扑。",
-      "next_step": "验证断网运行、数据留存、运维接口和模型版本回退。",
+      "source_id": "S13",
+      "source_name": "CSDN",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QRmN1WFVxWEROSUd2Q3Mtd0FwSmJyaUlpV0VMWDZaakpSTm5TR0o1Mk5zNXV4ellDeWtETW03enRXMnBGNTFad0Y3WnpONGNFWlV1a2VPN0hLWWlBQU9v?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
       "key_metrics": [],
-      "related_source_ids": []
+      "analysis": "Agent评测从任务完成率到成本效率的六维体系，方法学可迁移到电网侧“计算推演”类工具的验收：把推演结果准确性、任务完成率、响应时延与单位算力成本拆成可测指标（推断）。这为推演系统“单独验收、不与一张图展示混同”提供参照框架。",
+      "risk": "面向通用企业Agent场景，非电力调度场景；六维指标的具体定义、权重与测试集未披露，迁移到电力需重新设定基准与安全约束。",
+      "next_step": "获取原文六维指标定义与评测流程，映射为推演验收指标草案（含离线回测集、影子运行期、偏差阈值与拒答/兜底策略）。",
+      "id": "2026-12-04-N04"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "甘肃电网新型储能放电功率达650万千瓦_部门动态",
+      "published_at": "2026-12-04T07:43:00+08:00",
+      "published_date": "2026-12-04",
+      "event_date": "",
+      "source_id": "S19",
+      "source_name": "甘肃省人民政府",
+      "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9kVjA5RDBHRjR2RnJLSXAzRl9FQ18xX2hXX3BERzdTTnpHOFltdmUtMXVwalEtZjJ0QVVSRkxOYm1vdjk5RzNMQ2tJbWZ5UEtTa1F2VGV2MVhjWmlVeUlkdm9NWFhMa0JFbHBNUDJya1BEOC1hMGVMUlJ4bm4?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [
+        "650万千瓦"
+      ],
+      "analysis": "省级政府网站披露甘肃电网新型储能放电功率达650万千瓦，属官方口径的运行数据披露，说明储能在保供时段已被纳入实际调用序列（推断）。这对虚拟电厂与储能聚合具有直接意义：调度指令接口、可用容量上报、计量与结算链路需要在省侧系统中形成闭环，配网台区侧需具备可观测的分布式资源聚合能力。",
+      "risk": "单一最大放电功率不等于持续放电能力、可用时长与调用频次；未披露装机规模、储能类型结构、调用次数、利用小时与结算补偿方式；亦不能据此推断其他省份情况。",
+      "next_step": "查甘肃电网调度与能源主管部门披露的储能调用次数、平均利用小时、调用时段分布与补偿结算机制，核对该功率值是瞬时峰值还是调度口径的最大可调能力。",
+      "id": "2026-12-04-N05"
     }
   ],
   "opportunities": [
     {
-      "project": "南网储能信通公司时序数据库（二次招标）",
-      "region": "广东广州番禺",
-      "owner": "南方电网储能股份有限公司",
-      "stage": "公开招标",
-      "budget": "最高限价 120 万元",
-      "tier_code": "A",
-      "tier": "A类 · 采购",
-      "fit": "关注三节点部署、历史量测迁移及接口要求。12 月 9 日 17:30 截止获取文件，12 月 24 日 09:00 截止投标。以最新公告为准。",
-      "source_id": "D01",
-      "source_kind": "招标原文",
-      "source": "https://www.bidding.csg.cn/zbgg/1200452798.jhtml"
+      "project": "北京市经济和信息化局关于征集《北京市绿色能源新技术新产品首应用目录（第二批）》的通知_政策文件_首都之窗",
+      "region": "北京",
+      "owner": "北京市经济和信息化局",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "属官方征集类信息，可作为绿色能源新技术进入首应用场景的通道线索；与电网、综合能源装备及虚拟电厂相关产品的适配性需以征集文件的支持方向与申报条件核验。",
+      "source": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTUdmTTJMYVZtTzktR0ZBSXlFRU03Z3VUZ1A3aHZuUkdxVFFOMm03ZFNXQWp3Z0phSDdkTl9RUEZrMk9GemozY2ZiM2dGTWhqVlFna0lzWVdZR0ZNdHhtTkY1VGk4RmpYNDFLZmdjNzVsbXlvSUx0Y2tnMTV0SXV0SnFmdw?oc=5",
+      "source_id": "S20",
+      "source_kind": "聚合线索"
+    },
+    {
+      "project": "贵州数智十五五规划，推进算电协同，试点算力设施碳汇补偿",
+      "region": "待核验",
+      "owner": "待核验",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "算电协同与数据中心侧柔性负荷调节，与虚拟电厂可调资源池存在潜在交集；但仅为规划层面表述，无项目主体与实施安排，需待正式规划文本与配套项目清单。",
+      "source": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ZdVhMRTdaQXMxX2tlLVZTcDBvejRBcGQtOUpUNnpaTDM5MlpTOEV2eWhWRzFQUFdfTmZPeXgzc0p0SW5HRkJfRVQyZlpFUGEyY1p4NA?oc=5",
+      "source_id": "S21",
+      "source_kind": "聚合线索"
     }
   ],
   "follow_up_items": [
     {
-      "target": "时序数据库标包",
-      "stage": "持续核验",
-      "next_milestone": "获取技术规范并核对供货资格和接口；关注 12 月 24 日开标。",
+      "target": "重磅政策出台！两部门发文推动虚拟电厂常态化规模化入市交易",
+      "stage": "建议跟踪",
+      "next_milestone": "两部门文件原文公开及省级电力交易中心配套实施细则/征求意见稿发布",
       "priority": "高",
-      "source_id": "D01",
-      "source_url": "https://www.bidding.csg.cn/zbgg/1200452798.jhtml"
+      "source_id": "S17",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbGZ1bW5JY2sxOVZDdmQ3TlFOSElCclBlMHNnVWp6RTNEUXZ2SDNhN3JjUHZXQjJkZk1jYnFQWHlCU2E5UmRabERRUms1UHljYURBUjMxYmh1dzEyMlVqOHB5WjFWSjJSa3BHbXE4UHVpT1lHY1cwQ09xcUdtRjZWRTF5QzhKMlJm?oc=5"
     },
     {
-      "target": "可开放容量披露",
-      "stage": "持续核验",
-      "next_milestone": "核对供电企业的容量查询入口、更新频率、地区与计算边界。",
-      "priority": "高",
-      "source_id": "D07",
-      "source_url": "https://www.nea.gov.cn/20261201/46b6b5e071354df5b8fce160fadb2bcf/c.html"
-    },
-    {
-      "target": "构网型储能推演参数",
-      "stage": "持续核验",
-      "next_milestone": "核对并网测试条件、模型开放范围和可复用场景。",
+      "target": "甘肃电网新型储能放电功率达650万千瓦_部门动态",
+      "stage": "建议跟踪",
+      "next_milestone": "甘肃电网披露储能调用次数、利用小时与补偿结算机制，或发布年度运行方式报告",
       "priority": "中",
-      "source_id": "D03",
-      "source_url": "https://www.escn.com.cn/news/show-2343355.html"
-    }
-  ],
-  "sources": [
-    {
-      "id": "D01",
-      "source_name": "南方电网供应链统一服务平台",
-      "source_kind": "招标原文",
-      "title": "南网储能时序数据库采购二次招标",
-      "published_at": "2026-12-03T14:05:39+08:00",
-      "url": "https://www.bidding.csg.cn/zbgg/1200452798.jhtml"
+      "source_id": "S19",
+      "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9kVjA5RDBHRjR2RnJLSXAzRl9FQ18xX2hXX3BERzdTTnpHOFltdmUtMXVwalEtZjJ0QVVSRkxOYm1vdjk5RzNMQ2tJbWZ5UEtTa1F2VGV2MVhjWmlVeUlkdm9NWFhMa0JFbHBNUDJya1BEOC1hMGVMUlJ4bm4?oc=5"
     },
     {
-      "id": "D02",
-      "source_name": "国家能源局",
-      "source_kind": "政策解读",
-      "title": "《供电企业信息公开实施办法》政策解读",
-      "published_at": "2026-12-02",
-      "url": "https://www.nea.gov.cn/20261202/d4a88dfb035c42faa48eec04413d7208/c.html"
-    },
-    {
-      "id": "D03",
-      "source_name": "中国储能网（来源：国网合肥供电公司）",
-      "source_kind": "行业报道",
-      "title": "安徽绣溪构网型储能电站并网投运",
-      "published_at": "2026-12-03",
-      "url": "https://www.escn.com.cn/news/show-2343355.html"
-    },
-    {
-      "id": "D04",
-      "source_name": "新华财经",
-      "source_kind": "行情报道",
-      "title": "12月3日A股收评",
-      "published_at": "2026-12-03",
-      "url": "https://www.cnfin.com/gs-lb/detail/20261203/4503917_1.html"
-    },
-    {
-      "id": "D05",
-      "source_name": "证券时报·数据宝",
-      "source_kind": "行情交叉核对",
-      "title": "12月3日收盘指数",
-      "published_at": "2026-12-03T16:50:00+08:00",
-      "url": "https://www.stcn.com/article/detail/4365129.html"
-    },
-    {
-      "id": "D06",
-      "source_name": "AWS",
-      "source_kind": "企业发布",
-      "title": "AWS AI Factories 支持在客户数据中心运行 Claude 和 OpenAI 模型推理",
-      "published_at": "2026-12-02",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
-    },
-    {
-      "id": "D07",
-      "source_name": "国家能源局",
-      "source_kind": "政策原文",
-      "title": "修订《供电企业信息公开实施办法》的通知",
-      "published_at": "2026-12-01",
-      "url": "https://www.nea.gov.cn/20261201/46b6b5e071354df5b8fce160fadb2bcf/c.html"
+      "target": "多地电力保供深化“主动防御”",
+      "stage": "建议跟踪",
+      "next_milestone": "相关省级电力公司发布保供部署通报或调度运行分析，出现气象接入与推演仿真的具体动作",
+      "priority": "中",
+      "source_id": "S15",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPcDRfOE5sa0pwU2ZoSDBrcjAyX3Axc1JYdkw2dlpSWFd2bGRqTzBULXZDQ0ZySlU5YzFnYUw0Q3Q3RHRXQWJKQ1lhRzItbHp0OUdObDRQOUJyU0JsT0o5ZHc0d2NFcHVJcnBrUDJOYndvczNfVEx1ejg0VmxQSE5Sa2x3aTNsWkNCOEhOUA?oc=5"
     }
   ]
 }

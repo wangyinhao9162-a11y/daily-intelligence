@@ -1,67 +1,95 @@
 {
   "report_date": "2026-12-04",
-  "generated_at": "2026-12-04T09:02:17+08:00",
+  "generated_at": "2026-12-04T09:05:56+08:00",
   "generation": {
-    "provider": "editorial",
-    "model": "",
+    "provider": "deepseek",
+    "model": "deepseek-flash",
     "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 23,
+    "target": 5,
+    "fresh": 5
   },
   "sources": [
     {
-      "id": "D01",
-      "source_name": "南方电网供应链统一服务平台",
-      "source_kind": "招标原文",
-      "title": "南网储能时序数据库采购二次招标",
-      "published_at": "2026-12-03T14:05:39+08:00",
-      "url": "https://www.bidding.csg.cn/zbgg/1200452798.jhtml"
+      "id": "S01",
+      "domain_id": "market",
+      "title": "A股普涨带动权益基金走强，债市回落分化加剧",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE03Z1hUaU1MUmdWaWRVdEk1VldUSHN4VmlDWFgzbk9QQ1UtUk5UaVpfRlBLM1MweHhGYnhQRHplaVdmdGplXzZqaWZHRVNoVFRETVJMVjdMUldna2R6VUZMLWdhcEM?oc=5",
+      "source_name": "Dosya Haber",
+      "published_at": "2026-12-03T22:33:17+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 10.54
     },
     {
-      "id": "D02",
-      "source_name": "国家能源局",
-      "source_kind": "政策解读",
-      "title": "《供电企业信息公开实施办法》政策解读",
-      "published_at": "2026-12-02",
-      "url": "https://www.nea.gov.cn/20261202/d4a88dfb035c42faa48eec04413d7208/c.html"
+      "id": "S13",
+      "domain_id": "ai_tech",
+      "title": "AI Agent评测全攻略：从任务完成率到成本效率的六维体系",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QRmN1WFVxWEROSUd2Q3Mtd0FwSmJyaUlpV0VMWDZaakpSTm5TR0o1Mk5zNXV4ellDeWtETW03enRXMnBGNTFad0Y3WnpONGNFWlV1a2VPN0hLWWlBQU9v?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-03T15:45:23+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 17.34
     },
     {
-      "id": "D03",
-      "source_name": "中国储能网（来源：国网合肥供电公司）",
-      "source_kind": "行业报道",
-      "title": "安徽绣溪构网型储能电站并网投运",
-      "published_at": "2026-12-03",
-      "url": "https://www.escn.com.cn/news/show-2343355.html"
+      "id": "S15",
+      "domain_id": "grid_digital",
+      "title": "多地电力保供深化“主动防御”",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPcDRfOE5sa0pwU2ZoSDBrcjAyX3Axc1JYdkw2dlpSWFd2bGRqTzBULXZDQ0ZySlU5YzFnYUw0Q3Q3RHRXQWJKQ1lhRzItbHp0OUdObDRQOUJyU0JsT0o5ZHc0d2NFcHVJcnBrUDJOYndvczNfVEx1ejg0VmxQSE5Sa2x3aTNsWkNCOEhOUA?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-03T15:18:01+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 17.8
     },
     {
-      "id": "D04",
-      "source_name": "新华财经",
-      "source_kind": "行情报道",
-      "title": "12月3日A股收评",
-      "published_at": "2026-12-03",
-      "url": "https://www.cnfin.com/gs-lb/detail/20261203/4503917_1.html"
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "重磅政策出台！两部门发文推动虚拟电厂常态化规模化入市交易",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbGZ1bW5JY2sxOVZDdmQ3TlFOSElCclBlMHNnVWp6RTNEUXZ2SDNhN3JjUHZXQjJkZk1jYnFQWHlCU2E5UmRabERRUms1UHljYURBUjMxYmh1dzEyMlVqOHB5WjFWSjJSa3BHbXE4UHVpT1lHY1cwQ09xcUdtRjZWRTF5QzhKMlJm?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-04T08:29:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 0.62
     },
     {
-      "id": "D05",
-      "source_name": "证券时报·数据宝",
-      "source_kind": "行情交叉核对",
-      "title": "12月3日收盘指数",
-      "published_at": "2026-12-03T16:50:00+08:00",
-      "url": "https://www.stcn.com/article/detail/4365129.html"
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "甘肃电网新型储能放电功率达650万千瓦_部门动态",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9kVjA5RDBHRjR2RnJLSXAzRl9FQ18xX2hXX3BERzdTTnpHOFltdmUtMXVwalEtZjJ0QVVSRkxOYm1vdjk5RzNMQ2tJbWZ5UEtTa1F2VGV2MVhjWmlVeUlkdm9NWFhMa0JFbHBNUDJya1BEOC1hMGVMUlJ4bm4?oc=5",
+      "source_name": "甘肃省人民政府",
+      "published_at": "2026-12-04T07:43:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 1.38
     },
     {
-      "id": "D06",
-      "source_name": "AWS",
-      "source_kind": "企业发布",
-      "title": "AWS AI Factories 支持在客户数据中心运行 Claude 和 OpenAI 模型推理",
-      "published_at": "2026-12-02",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "北京市经济和信息化局关于征集《北京市绿色能源新技术新产品首应用目录（第二批）》的通知_政策文件_首都之窗",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTUdmTTJMYVZtTzktR0ZBSXlFRU03Z3VUZ1A3aHZuUkdxVFFOMm03ZFNXQWp3Z0phSDdkTl9RUEZrMk9GemozY2ZiM2dGTWhqVlFna0lzWVdZR0ZNdHhtTkY1VGk4RmpYNDFLZmdjNzVsbXlvSUx0Y2tnMTV0SXV0SnFmdw?oc=5",
+      "source_name": "北京市人民政府门户网站",
+      "published_at": "2026-12-03T18:34:57+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.52
     },
     {
-      "id": "D07",
-      "source_name": "国家能源局",
-      "source_kind": "政策原文",
-      "title": "修订《供电企业信息公开实施办法》的通知",
-      "published_at": "2026-12-01",
-      "url": "https://www.nea.gov.cn/20261201/46b6b5e071354df5b8fce160fadb2bcf/c.html"
+      "id": "S21",
+      "domain_id": "vpp_energy",
+      "title": "贵州数智十五五规划，推进算电协同，试点算力设施碳汇补偿",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ZdVhMRTdaQXMxX2tlLVZTcDBvejRBcGQtOUpUNnpaTDM5MlpTOEV2eWhWRzFQUFdfTmZPeXgzc0p0SW5HRkJfRVQyZlpFUGEyY1p4NA?oc=5",
+      "source_name": "世纪新能源网",
+      "published_at": "2026-12-03T16:56:45+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 16.15
     }
   ]
 }
