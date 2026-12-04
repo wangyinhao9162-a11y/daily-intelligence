@@ -152,16 +152,20 @@ def simulator(active="software"):
     forms = []
     for key, model in MODELS.items():
         fields = "".join(
-            f'<label class="calc-field"><span>{label}<small>{unit}</small></span>'
-            f'<input type="number" name="{name}" min="{low}" max="{high}" step="{step}" value="{default}" required></label>'
+            f'<div class="calc-field"><label for="{key}-{name}">{label}<small>{unit}</small></label>'
+            f'<input type="number" id="{key}-{name}" name="{name}" min="{low}" max="{high}" '
+            f'step="{step}" value="{default}" data-label="{label}" data-unit="{unit}" '
+            f'aria-describedby="{key}-{name}-error" required>'
+            f'<p class="field-error" id="{key}-{name}-error" hidden></p></div>'
             for name, label, unit, low, high, step, default in model["fields"]
         )
         results = "".join(
-            f'<div><span>{label}</span><output data-result="{name}">{initial}</output></div>'
+            f'<div><span id="{key}-result-{name}">{label}</span>'
+            f'<output data-result="{name}" aria-live="off" aria-labelledby="{key}-result-{name}">{initial}</output></div>'
             for name, label, initial in model["results"]
         )
         forms.append(f"""
-<form class="simulator" data-model="{key}" id="calc-{key}"{' hidden' if key != active else ''}>
+<form class="simulator" novalidate data-model="{key}" id="calc-{key}"{' hidden' if key != active else ''}>
   <div class="calc-presets controls" role="group" aria-label="假设情景">
     <button type="button" data-scenario="low" aria-pressed="false">保守</button>
     <button type="button" data-scenario="base" aria-pressed="true">基准</button>
@@ -171,9 +175,11 @@ def simulator(active="software"):
   <div class="calc-layout">
     <div><h3>测算参数</h3><div class="calc-fields">{fields}</div></div>
     <div>
-      <h3>测算结果</h3><div class="calc-results" aria-live="polite">{results}</div>
+      <h3>测算结果</h3><p class="calc-message" data-calc-message hidden></p>
+      <p class="visually-hidden" data-calc-status role="status"></p>
+      <div class="calc-results">{results}</div>
       <figure class="sensitivity"><figcaption>{'新增客户数' if key == 'software' else '年度调用次数'}变化对年度收益的影响（万元）</figcaption>
-        <div data-sensitivity></div></figure>
+        <p class="sensitivity-note" data-sensitivity-note></p><div data-sensitivity></div></figure>
     </div>
   </div>
   <p class="measure-note">{model['note']}</p>
