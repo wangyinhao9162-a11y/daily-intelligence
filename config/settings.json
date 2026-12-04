@@ -2,7 +2,7 @@
   "system_name": "每日投资·科技·能源产业情报研究系统",
   "version": "4.3",
   "timezone": "Asia/Shanghai",
-  "daily_schedule_time": "09:17",
+  "daily_schedule_time": "07:23",
   "target_news_count": 5,
   "lookback_hours_primary": 24,
   "lookback_hours_fallback": 72,
@@ -42,5 +42,5 @@
     "cn_market_up": "#DC2626",
     "cn_market_down": "#16A34A"
   },
-  "daily_recovery_time": "09:47"
+  "daily_recovery_time": "08:17"
 }
