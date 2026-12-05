@@ -1,0 +1,232 @@
+{
+  "report_date": "2026-12-05",
+  "weekday": "星期六",
+  "report_number": 5,
+  "generated_at": "2026-12-05T10:06:41+08:00",
+  "cutoff_time": "2026-12-05 10:06",
+  "timezone": "Asia/Shanghai",
+  "headline": "虚拟电厂规范指引推进与江苏算电协同示范项目启动落地",
+  "verification_status": "公开来源取样 · Gemini 分析",
+  "executive_summary": "虚拟电厂运营指导文件披露与江苏首个算电协同固态变压器示范项目投运，表明能源算力协同正走向规范化与工程化落地，亟需核验运营规程细则与电网友好互动机制。当前线索多为媒体聚合摘要，具体调度接入指标及商业结算规则尚待官方文件证实。伴随AI智能体技术演进，算力与电力基础设施的协同安全控制成为核心待验方向。",
+  "keywords": [
+    "虚拟电厂",
+    "算电协同",
+    "固态变压器",
+    "AI Agent",
+    "运营规范"
+  ],
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "research": {
+    "title": "从电网一张图到可结算的能源运营",
+    "finding": "先统一资源、拓扑和表计，再验证资源在网络约束下的实际可调能力。最后把一次调用的申报、执行、计量和分账做成可复核的闭环。",
+    "buyer": "面向省地电网的数字化和调控部门，以及掌握园区负荷、充换电和储能资源的虚拟电厂运营商。",
+    "reuse": "省侧一张图和气象融合负责把设备、表计、天气与负荷预测对齐；计算推演负责容量校核、风险仿真和运行方式比较。两块分别验收，复用统一的资源编码。",
+    "gap": "核对表计映射、基线版本、分区聚合和结算时段。构网型储能另外验证暂态性能与并网测试，不能用可调容量代替。",
+    "next_check": "先拿一个资源包做端到端回放。对齐申报曲线、调度指令、实测电量和逐户账单，再决定扩容和收费模式。",
+    "risk": "签约容量与实际履约电量有不同口径。项目回报需要地方准入细则、真实调用和结算记录验证。",
+    "source_ids": []
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 20,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "千问办公登顶，办公Agent跑出\"第二主战场\"",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOc3NiSVNWY3c0dklNelg5MWdCTldPV1lVQU5wUnBvRkktb284ZTVZYm92UkY0M0YwQUhKQnFSNU9DSEo2Tjc5V2pNY1UzTXZzWlBqLUZFVE9fb2xMaEZRdnhaWmZrc3hreDlVQnBSV1FvbFdVMnY5RlBLZFgyZ2pSOUlFSXpDOHBs?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-04T18:01:45+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 16.08
+    },
+    {
+      "id": "S10",
+      "domain_id": "ai_tech",
+      "title": "Amazon Continuum现已能够以机器级速度为AI Agent与软件提供端到端安全保障",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA3LUhWeWxOd0tNTjJ5OENtckJhS3A2R214SzdRckdpZkt3RTlTR3U1WDFsZWRoZVU1dXFjODgtR0dBMzEyMXF1ejZHdi14RG5uWGVGSExTdTlPWjBzYXB4RGVDM3NyQQ?oc=5",
+      "source_name": "www.doit.com.cn",
+      "published_at": "2026-12-04T14:23:19+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 19.72
+    },
+    {
+      "id": "S11",
+      "domain_id": "ai_tech",
+      "title": "国产大模型跑上国产芯片，这次Agent 榜单排到了第一|MiniMax|稀宇科技|平头哥|商汤|华为|M4 模型|国产大模型_新浪新闻",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBERVFiTzF4T3VoRUxzQmtLbmVnUzBNb0NMR2lONXV2WU9FOG9YMEhjOXcwekVBYWEtdHZqbVY4ZWV4bWFOaEpTUFY2TEJBd3NPY1Q4TDNWZWFmQ0dnaEdUeDMxdw?oc=5",
+      "source_name": "新浪网",
+      "published_at": "2026-12-04T12:08:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 21.98
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "虚拟电厂走向规范化市场化运营有了“说明书”",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQaFVEUktXYTFJVmYwakJlVW9mYkVrWDJiSDc5US1BMUs0ZEJBVGdLNGxCLVBwN0swWURzT1dzRDdwall4WjZoV0U4T3YzSkxvTnJZN1p6NTlfVER6aFctMndVMmdBYW5JajRHcE1fazdUTTRZUWFudFJxUVJhTmJ1c1JvQ1ZLWmIxUWFBOA?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-05T00:09:54+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.95
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "江苏首个算电协同固态变压器示范项目投运",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9rU2lOY1dZeEZfbUM4RlZ0bkQ4MWFQVEZjclQ1RU5yci1fYmZ0MUdsSkFMT0VJZFNITTVCRkw4YTd1Njl5d3R5clJxN0dmTGVRUWEwUnhZanAxbVE?oc=5",
+      "source_name": "网通社",
+      "published_at": "2026-12-04T20:03:20+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.06
+    }
+  ],
+  "news_items": [
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "虚拟电厂走向规范化市场化运营有了“说明书”",
+      "published_at": "2026-12-05T00:09:54+08:00",
+      "published_date": "2026-12-05",
+      "event_date": "",
+      "source_id": "S16",
+      "source_name": "Sohu",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQaFVEUktXYTFJVmYwakJlVW9mYkVrWDJiSDc5US1BMUs0ZEJBVGdLNGxCLVBwN0swWURzT1dzRDdwall4WjZoV0U4T3YzSkxvTnJZN1p6NTlfVER6aFctMndVMmdBYW5JajRHcE1fazdUTTRZUWFudFJxUVJhTmJ1c1JvQ1ZLWmIxUWFBOA?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "若虚拟电厂运营“说明书”形成标准化规则，将打通分布式资源聚合进入电力现货与辅助服务市场的交易链路。",
+      "risk": "标题未明确发布主体是行业协会、电网调度还是发改能源局，规则效力与落地省份待核定。",
+      "next_step": "检索该“说明书”对应的标准文件名称、起草单位及执行范围。",
+      "id": "2026-12-05-N01"
+    },
+    {
+      "domain_id": "ai_tech",
+      "domain": "AI、科技、互联网及开源生态",
+      "title": "千问办公登顶，办公Agent跑出\"第二主战场\"",
+      "published_at": "2026-12-04T18:01:45+08:00",
+      "published_date": "2026-12-04",
+      "event_date": "",
+      "source_id": "S08",
+      "source_name": "Sohu",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOc3NiSVNWY3c0dklNelg5MWdCTldPV1lVQU5wUnBvRkktb284ZTVZYm92UkY0M0YwQUhKQnFSNU9DSEo2Tjc5V2pNY1UzTXZzWlBqLUZFVE9fb2xMaEZRdnhaWmZrc3hreDlVQnBSV1FvbFdVMnY5RlBLZFgyZ2pSOUlFSXpDOHBs?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "若办公场景AI Agent生态加速成形，将推动端侧与云端推理算力负荷波动，间接考验数据中心供电稳定性。",
+      "risk": "聚合线索未披露产品架构及企业级渗透率数据，商业落地节奏存在不确定性。",
+      "next_step": "核验相关大模型厂商官方产品文档与商业化版本更新日志。",
+      "id": "2026-12-05-N02"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "江苏首个算电协同固态变压器示范项目投运",
+      "published_at": "2026-12-04T20:03:20+08:00",
+      "published_date": "2026-12-04",
+      "event_date": "",
+      "source_id": "S17",
+      "source_name": "网通社",
+      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9rU2lOY1dZeEZfbUM4RlZ0bkQ4MWFQVEZjclQ1RU5yci1fYmZ0MUdsSkFMT0VJZFNITTVCRkw4YTd1Njl5d3R5clJxN0dmTGVRUWEwUnhZanAxbVE?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "若算电协同固态变压器投入实质运行，可为数据中心与电网双向互动提供柔性调控节点，优化配电网高负荷承载力。",
+      "risk": "线索未提供具体投运变电容量、算力节点规模及电网控制接入模式。",
+      "next_step": "检索江苏电网或当地发改委关于该算电协同示范项目的官方投运通报。",
+      "id": "2026-12-05-N03"
+    },
+    {
+      "domain_id": "ai_tech",
+      "domain": "AI、科技、互联网及开源生态",
+      "title": "Amazon Continuum现已能够以机器级速度为AI Agent与软件提供端到端安全保障",
+      "published_at": "2026-12-04T14:23:19+08:00",
+      "published_date": "2026-12-04",
+      "event_date": "",
+      "source_id": "S10",
+      "source_name": "www.doit.com.cn",
+      "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA3LUhWeWxOd0tNTjJ5OENtckJhS3A2R214SzdRckdpZkt3RTlTR3U1WDFsZWRoZVU1dXFjODgtR0dBMzEyMXF1ejZHdi14RG5uWGVGSExTdTlPWjBzYXB4RGVDM3NyQQ?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "若云服务平台实现机器级速度的安全防护，有助于降低AI智能体在工业及电力监控等高安全要求场景中的接入门槛。",
+      "risk": "线索仅涉及服务能力宣传，未展示电力等关键基础设施的合规认证与适配细节。",
+      "next_step": "查阅云厂商官方服务发布公告与对应安全白皮书。",
+      "id": "2026-12-05-N04"
+    },
+    {
+      "domain_id": "ai_tech",
+      "domain": "AI、科技、互联网及开源生态",
+      "title": "国产大模型跑上国产芯片，这次Agent 榜单排到了第一|MiniMax|稀宇科技|平头哥|商汤|华为|M4 模型|国产大模型_新浪新闻",
+      "published_at": "2026-12-04T12:08:00+08:00",
+      "published_date": "2026-12-04",
+      "event_date": "",
+      "source_id": "S11",
+      "source_name": "新浪网",
+      "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBERVFiTzF4T3VoRUxzQmtLbmVnUzBNb0NMR2lONXV2WU9FOG9YMEhjOXcwekVBYWEtdHZqbVY4ZWV4bWFOaEpTUFY2TEJBd3NPY1Q4TDNWZWFmQ0dnaEdUeDMxdw?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "若国产芯片与大模型深度适配，将降低电力大模型与智能调度控制系统的软硬件断供风险与部署成本。",
+      "risk": "聚合标题仅提及榜单排名，未公布芯片算力利用率、功耗表现及模型推理吞吐量等硬性参数。",
+      "next_step": "查验该评测榜单的测试基准（Benchmark）与软硬件测试环境说明。",
+      "id": "2026-12-05-N05"
+    }
+  ],
+  "opportunities": [
+    {
+      "project": "江苏首个算电协同固态变压器示范项目投运",
+      "region": "江苏",
+      "owner": "待核验",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "算电协同调控算法与电力电子固态变压器集成应用",
+      "source": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9rU2lOY1dZeEZfbUM4RlZ0bkQ4MWFQVEZjclQ1RU5yci1fYmZ0MUdsSkFMT0VJZFNITTVCRkw4YTd1Njl5d3R5clJxN0dmTGVRUWEwUnhZanAxbVE?oc=5",
+      "source_id": "S17",
+      "source_kind": "聚合线索"
+    }
+  ],
+  "follow_up_items": [
+    {
+      "target": "虚拟电厂走向规范化市场化运营有了“说明书”",
+      "stage": "建议跟踪",
+      "next_milestone": "核实虚拟电厂运营指引制定机构与准入执行机制",
+      "priority": "高",
+      "source_id": "S16",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQaFVEUktXYTFJVmYwakJlVW9mYkVrWDJiSDc5US1BMUs0ZEJBVGdLNGxCLVBwN0swWURzT1dzRDdwall4WjZoV0U4T3YzSkxvTnJZN1p6NTlfVER6aFctMndVMmdBYW5JajRHcE1fazdUTTRZUWFudFJxUVJhTmJ1c1JvQ1ZLWmIxUWFBOA?oc=5"
+    },
+    {
+      "target": "江苏首个算电协同固态变压器示范项目投运",
+      "stage": "建议跟踪",
+      "next_milestone": "追踪江苏示范项目具体业主、挂网容量及算网互动运行数据",
+      "priority": "中",
+      "source_id": "S17",
+      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9rU2lOY1dZeEZfbUM4RlZ0bkQ4MWFQVEZjclQ1RU5yci1fYmZ0MUdsSkFMT0VJZFNITTVCRkw4YTd1Njl5d3R5clJxN0dmTGVRUWEwUnhZanAxbVE?oc=5"
+    }
+  ]
+}

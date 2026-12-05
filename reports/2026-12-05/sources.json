@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-05",
+  "generated_at": "2026-12-05T10:06:41+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 20,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "千问办公登顶，办公Agent跑出\"第二主战场\"",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOc3NiSVNWY3c0dklNelg5MWdCTldPV1lVQU5wUnBvRkktb284ZTVZYm92UkY0M0YwQUhKQnFSNU9DSEo2Tjc5V2pNY1UzTXZzWlBqLUZFVE9fb2xMaEZRdnhaWmZrc3hreDlVQnBSV1FvbFdVMnY5RlBLZFgyZ2pSOUlFSXpDOHBs?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-04T18:01:45+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 16.08
+    },
+    {
+      "id": "S10",
+      "domain_id": "ai_tech",
+      "title": "Amazon Continuum现已能够以机器级速度为AI Agent与软件提供端到端安全保障",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA3LUhWeWxOd0tNTjJ5OENtckJhS3A2R214SzdRckdpZkt3RTlTR3U1WDFsZWRoZVU1dXFjODgtR0dBMzEyMXF1ejZHdi14RG5uWGVGSExTdTlPWjBzYXB4RGVDM3NyQQ?oc=5",
+      "source_name": "www.doit.com.cn",
+      "published_at": "2026-12-04T14:23:19+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 19.72
+    },
+    {
+      "id": "S11",
+      "domain_id": "ai_tech",
+      "title": "国产大模型跑上国产芯片，这次Agent 榜单排到了第一|MiniMax|稀宇科技|平头哥|商汤|华为|M4 模型|国产大模型_新浪新闻",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBERVFiTzF4T3VoRUxzQmtLbmVnUzBNb0NMR2lONXV2WU9FOG9YMEhjOXcwekVBYWEtdHZqbVY4ZWV4bWFOaEpTUFY2TEJBd3NPY1Q4TDNWZWFmQ0dnaEdUeDMxdw?oc=5",
+      "source_name": "新浪网",
+      "published_at": "2026-12-04T12:08:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 21.98
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "虚拟电厂走向规范化市场化运营有了“说明书”",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQaFVEUktXYTFJVmYwakJlVW9mYkVrWDJiSDc5US1BMUs0ZEJBVGdLNGxCLVBwN0swWURzT1dzRDdwall4WjZoV0U4T3YzSkxvTnJZN1p6NTlfVER6aFctMndVMmdBYW5JajRHcE1fazdUTTRZUWFudFJxUVJhTmJ1c1JvQ1ZLWmIxUWFBOA?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-05T00:09:54+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.95
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "江苏首个算电协同固态变压器示范项目投运",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9rU2lOY1dZeEZfbUM4RlZ0bkQ4MWFQVEZjclQ1RU5yci1fYmZ0MUdsSkFMT0VJZFNITTVCRkw4YTd1Njl5d3R5clJxN0dmTGVRUWEwUnhZanAxbVE?oc=5",
+      "source_name": "网通社",
+      "published_at": "2026-12-04T20:03:20+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.06
+    }
+  ]
+}
