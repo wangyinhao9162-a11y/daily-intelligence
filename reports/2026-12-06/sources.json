@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-06",
+  "generated_at": "2026-12-06T10:44:42+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 19,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S06",
+      "domain_id": "ai_tech",
+      "title": "给大模型松绑：少写几千字提示词，成本减半反超官方工具|FreeHand|微软研究院|Agent|大模型_新浪新闻",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5kR2M2RHpIRXZXSF96UGJydUlrTVRtMHBJTGRDMi1RcDdkWnUzMmpURzZlLWEtNzlRc0l3bktaRnF1TFBUQTU0OFRKSmc4V2FxeGpVWUtFNnhHRXJmNER1YlB1OA?oc=5",
+      "source_name": "新浪网",
+      "published_at": "2026-12-06T06:56:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 3.81
+    },
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "V4全系列模型上线后，DeepSeek Harness开发者预览版开放测试",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4wd0JWNXNkT3NmUy1UV09ldm1iSXY3dTllQ1o1ZFg5MFZPS1BRY3RCTUJLc05UYWJTb1R6VHhoT0NXM3hJQU5xLQ?oc=5",
+      "source_name": "财联社",
+      "published_at": "2026-12-05T17:30:06+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 17.24
+    },
+    {
+      "id": "S09",
+      "domain_id": "ai_tech",
+      "title": "连评判 AI 的 AI 都不可靠！如何将“天生不确定”的大模型装进金融级生产系统？",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFAtQTFUWHY5RHJhUGRBLU1HVjBjNUNiUXQxeFBGRUlrVUQyM1RSQTFYYThGU2txOG1GTlZ4VjlBdVVtRzVHUFBwVXQ2TVd2UVBiUHBXMHF6SHpuTXdBMmc?oc=5",
+      "source_name": "InfoQ.cn",
+      "published_at": "2026-12-05T11:01:57+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 23.71
+    },
+    {
+      "id": "S13",
+      "domain_id": "vpp_energy",
+      "title": "我省完成2027年省内电力中长期年度交易成交电量464.53亿千瓦时_部门动态",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8zekQ4aWpWTFV2Q24zYTZaS3JveXM0RXlOaVAtdWRGY3BDeFdITGwzcG1uazRBdlBhWnJpQ0I2WTZOQXlucnBOTWdNbnZ3eU5Fc0NXZXRwZTBJVkxRcmpwZ3FWX0NGX2hGMDBKM1p4ZjM2ZjYwbjk0WThUVFU?oc=5",
+      "source_name": "甘肃省人民政府",
+      "published_at": "2026-12-06T08:24:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 2.35
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "刘科：中国算电协同的课题是，第一算力要增加，第二能不能靠技术协同消化风光过剩产能_滚动新闻_财经",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5uY0k4YnJScG1nc3V5UkFPUXRLWnRUaUhUQndmdEhXdDdFcmplY1FhQkRGTWJfcnpDam50VXFGWFZyWW1HbDh6WDFRZElheGZvS3ZZanB2NEhGdXUzYmtFeg?oc=5",
+      "source_name": "证券之星",
+      "published_at": "2026-12-05T17:03:55+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 17.68
+    }
+  ]
+}
