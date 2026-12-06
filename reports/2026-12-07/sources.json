@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-07",
+  "generated_at": "2026-12-07T07:23:56+08:00",
+  "generation": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 4
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "全体股民做好准备，下周一12.7，A股要盯3个关键信号",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBpanZseldrM3ZzNUVOTUU2R3J1ZzJvZVpwVUhFemZySkhOemZKYk5Ub3BLLWdrZVpfU2lvQ2JfWG91TzV4aVY3NEY5aFdVQkZ0ZnJ4MUY3YWV6QWdrT2Vsckk1TFZnYjhtMnFEYnJvOURaUQ?oc=5",
+      "source_name": "新浪网",
+      "published_at": "2026-12-07T03:50:51+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 3.55
+    },
+    {
+      "id": "S02",
+      "domain_id": "market",
+      "title": "三大指数集体回调！白酒龙头逆市猛拉，食品饮料ETF华宝（515710）标的指数涨超1%！AI交易冲高回落",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPUUg1bnU5SVJCOWlPeVFaZXVkU2tIWHQ2VVVDdUhCZlAzdWZlZEktYXhCem56dmNQVlQwRGhsZk9fVVhVRjFyUW40ZTZ4UjJ0bVl0NDU2eC1PRnpyZGFNQmZqZTRlXzdaS3JPM21kZ1dFM082UmJ6U2lSSXMtbU9GYl9TNllaNTVMVk5QQw?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-06T19:55:22+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.48
+    },
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "AI Agent与银行合规的博弈：产品经理如何重新划定边界",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9sRnBfVlluV0Q2ZEh2bThha1ZoTTEtM19SNXc1MVBPaC1adTgtanJKTmRRZ2x2ZFRNb3lMTmMtcnFwbHFueGNEU09ZOUg5NUlCc1pnMnJvcGpTbENSa2xV?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-06T19:57:40+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.44
+    },
+    {
+      "id": "S10",
+      "domain_id": "ai_tech",
+      "title": "近屿智能开源猫渴Meta-core决策大模型 从生成式AI到决策型AI，让人类更智慧",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAxRkp3UHZoZGt2SzBRbjNCb2ZUbTVOdkRqM3J6UWs1VGJ5RmRtTktaRmpVbkxsTW82QW5TTV9iWVZSdHZBMmxHMUM1XzVUbEdPSU02TE1LYkc?oc=5",
+      "source_name": "驱动之家",
+      "published_at": "2026-12-06T17:59:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.42
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "绿量无穷 | 千户蓄电池 组“虚拟电厂” 美佛蒙特州居民不再怕停电 - 国际 - 国际拼盘",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBfVUpoNEw5cVRpdFVsYU8xT0dHV1BZaFVGMEtSZ05oUDhHMEQ2QWIxZEswYW53RWRzWUdJSDBYeHRMb3JEREZBUUFETG04bzVVYVlHQmt4VHVFTmpWU1Z0MEFpZXl0VUNvd0tlMXZRZw?oc=5",
+      "source_name": "Sin Chew Daily",
+      "published_at": "2026-12-05T16:51:20+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 38.54
+    }
+  ]
+}
