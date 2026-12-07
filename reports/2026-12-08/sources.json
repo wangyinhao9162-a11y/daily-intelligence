@@ -1,0 +1,84 @@
+{
+  "report_date": "2026-12-08",
+  "generated_at": "2026-12-08T07:23:41+08:00",
+  "generation": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 22,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S05",
+      "domain_id": "market",
+      "title": "A股三大指数收跌 成交额缩量逾4500亿 消费股逆市走强",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBzMVZlVU12bl9yMGE5Z1U1eWZmSjVISExTX05VMEJPYU9VQk0tcGlqUjZJSGpQelFUdGp5eWt3Q0hMOHRrT2FjVEpFU3k3SU1JdGdnZ3VHWjNKRmVWY1hMVm1MeHdJNm5vdG9jN1V3?oc=5",
+      "source_name": "新浪财经_金融信息服务商",
+      "published_at": "2026-12-07T15:07:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 16.28
+    },
+    {
+      "id": "S09",
+      "domain_id": "ai_tech",
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "source_name": "GitHub Blog",
+      "published_at": "2026-12-08T00:54:29+08:00",
+      "excerpt": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index. The post Copilot Fusion: #1 among coding agents, at one-third the cost appeared first on The GitHub Blog .",
+      "source_kind": "信源直链",
+      "age_hours": 6.49
+    },
+    {
+      "id": "S15",
+      "domain_id": "grid_digital",
+      "title": "华为助力塞内加尔人才培养项目入选国家能源局国际合作最佳实践",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE90Qlo2NEJqcGx5ODRVTVlacVowdkZVMlJYRkNwWTk0THQ2RGc1LWc0OHhKNVJrQ05IZVQ2a2x5UGo4ZGhxWlRjUjlETGFCem5KZTk0SW1Kaw?oc=5",
+      "source_name": "美通社",
+      "published_at": "2026-12-07T22:18:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.09
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "聚焦科研攻关 华南理工三大新能源实验室龙华基地揭牌",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOSTM3c3NFWlM0bm5TZmRzNHNqVHVIejRLUS1FbE1hRFFiTHgzMWZXa01HdDYyaHdhTkxzSXlmWUdOY1h5YTR5bmtHWEVqYmh3Sk5PdEx0V1hJc0tyTHF3QTRQSDJVLTFKaWd1MFFiVTdHZF9QN1JsdnpsWHl2RmRfSFlB?oc=5",
+      "source_name": "新华网广东",
+      "published_at": "2026-12-07T20:22:29+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.02
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "中国电信副总经理李云庄：服务云南辐射中心建设 以绿电算力赋能数字开放新高地",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBrQVJnbWtld3ZfcUs1V3BYbU9OSF82VVJjSmJBV3hlaWdFZXJPalNqS1BmX1Z4RWpsQzFERXQwWHNoUXBsSGFEaDJKeHg3OUc3MUxLWG1Yel9pb0JIQmFUZw?oc=5",
+      "source_name": "信息化观察网",
+      "published_at": "2026-12-07T16:47:20+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.61
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "12月7日晶科科技涨停：BIPV概念，算电协同，风电概念热股_个股掘金",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBuSS1qNG9XXzNuSzJSVW0yMm5pTzNNLWNoeHZRN0x0Wmp3RWF4ZUR3cnZYS3lzV0x0OHB4ekhnLUxHSjBkdkxORWR4b0VPbEZfTjNJdzl5RUR4RFJRSWZmLXJn?oc=5",
+      "source_name": "证券之星",
+      "published_at": "2026-12-07T16:37:03+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.78
+    }
+  ]
+}
