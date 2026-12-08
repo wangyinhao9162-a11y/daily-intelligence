@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-09",
+  "generated_at": "2026-12-09T07:23:50+08:00",
+  "generation": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 22,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S15",
+      "domain_id": "grid_digital",
+      "title": "台区储能“双盾亮相”：东方日升iCon护航配网调压与台区稳定供电",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4xZTZyOGVVcHVHc1FuYUdqZnoyamhtOVRaNkVDQWh3ekVOM3F0Zi1wSmpaZ19kVi02dno3UW5fYVJLeWRlOGZUcmVkQmpqb0NncW1QdnRlbE9iQWl6cWd5Sw?oc=5",
+      "source_name": "碳索储能网",
+      "published_at": "2026-12-08T09:13:55+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 22.17
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "第一批企业类国家新兴产业发展示范基地创建对象名单",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9jbUlVV3E5WmxyaWFJenhldUJhVjFEdk41QW40ZkFzQkU3X3Jfc0swQ2NyZVFnZWtVSkI3eWRfaHBRS1d4QTBNN2MyMzRBaGVaMU9jOFo1bDhhMEl1U1QxN1dRa1ROb2dWZ05hU2tJZDViRVk0Tlg5SWtSQnRWUQ?oc=5",
+      "source_name": "安徽省人民政府",
+      "published_at": "2026-12-08T21:51:14+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.54
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "平云数安参与编撰《算电协同技术白皮书》 共筑绿色算力协同新生态",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5oOHFLTi1qbVB6V1dtSzladnJTU0ZkcW9Rb3J3RFRkQWltTktHcHJEWUVsbzZOZmlzWTFVdjI0NXVoM1J0ZWhGMV9QTkxlQmRZYjA1a3V5QmU3d0wzd0YxOWNmTEU?oc=5",
+      "source_name": "A5站长网",
+      "published_at": "2026-12-08T21:48:54+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.58
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "内地虚拟电厂助力保障用电",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPLXdna2N6UktWRUt4MVk1SV82TENsR1FWaG53bmpvRXlfb0RYNGQxeHVFT2ppMUtscUY2eUdpNG5EZ1VzdkZ0TzM4aVB0ZmJCWmZ3dHd3ZW13ZW9EZy1NMFZMOTRUN2VRQmZmX1dVcy12Uzk0aUtCMmRPbWdOMlFSWjNXbEFiX2o0SndOSTZ6RjlDOUx4bmVsOWFZRlZFdUk?oc=5",
+      "source_name": "TDM",
+      "published_at": "2026-12-08T20:30:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 10.9
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "关于公布2026年度上海市新型电力系统调节能力新型储能奖励项目目录的通知_能源",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOWERfNUxpNTQ2QmIzMEVlckdjMGdmQmgwNGFBOUJyQW90M1NkWVpxVWw0M1hsLVo4R2ppaEFxZzBfZ0ZXTklMZmVobFR5MGVNX040dVdUZlpuSVU2UElzOHVqNnRHTjUxRlpCVGpJdDhjaU5oOHdXalRvMHhRdEY0Sg?oc=5",
+      "source_name": "上海市发展和改革委员会",
+      "published_at": "2026-12-08T18:47:50+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.6
+    }
+  ]
+}
