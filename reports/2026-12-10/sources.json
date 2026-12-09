@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-10",
+  "generated_at": "2026-12-10T07:23:44+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S12",
+      "domain_id": "ai_tech",
+      "title": "十张图一览2026年AI竞赛：Token消耗一年暴涨25倍，智能体贡献是人类的8.3倍，中国模型拿走开源赛道83%流量，闭源厂商赚走近四分之三收入",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9HZ0NsR2swV3JnVjNRLWNDSUdkaWRsS0VfcjJhb2VzVjZwRWRsOEhDR295RUY4dkZna3hKeXV5MkcxYjN1LVRCc0RlU0FXaU85TlFxNDBQbEtIaDJpcWwyb0J1WDdVZw?oc=5",
+      "source_name": "每日经济新闻",
+      "published_at": "2026-12-09T19:01:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.38
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "【券商聚焦】平安证券：电网投资加码算电协同驱动维持电力设备强于大市_滚动新闻",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5aX3ZTaGZkdzlfSl9ibTNYX2RwUl9LRlBLekM4YW5oVVRveWVKNkZBUUFnTVV5cktzSDR1VEV6OVprLVNGUWRSUlY5SFlpR2JUTWsxMEZNSEU3aFhxc3dockdtaUw?oc=5",
+      "source_name": "证券之星",
+      "published_at": "2026-12-09T21:12:40+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 10.18
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "三条线路齐头并进，中国石油所属企业探索虚拟电厂建设",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE84cjJSOGZDYmp2MERTSVdyZGJNSUJWOXNwZVQ1TkpjZlhOR01FeEtmWjd5VHlwdy1keVl4NUtsZmVPYy1yWXRMdlZXNWE3VXY5NU5od0tBS1NsUWhEY2g2Y3Y2cjZsSF9tZmpfTWNnVlRmUW9TelE?oc=5",
+      "source_name": "新浪财经",
+      "published_at": "2026-12-09T16:40:20+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.72
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "【光储产业看叙州】储能电站“一投一建” 为电网调峰保供添“绿色支撑”",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE84TTJSaHU5cEY4andCcVI3TXJWOHkydnVDVkpMeWw4aG5FNVgxekIybWpZUTItZV9zbnBWUXBodDRTOGNhOXp5eE9PSkZZMm9KdHRRem55cER0OWstUi1HY3kyQUdoa3Z3bmdpWVJ0T2VVV2s5dExj?oc=5",
+      "source_name": "ybxz.gov.cn",
+      "published_at": "2026-12-09T14:02:21+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 17.36
+    },
+    {
+      "id": "S21",
+      "domain_id": "vpp_energy",
+      "title": "氢晨集团“电-氢-电”方案亮相EP展，打通储能与算电协同",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBXc0tGZUh3dGNfMnBtNkdjYWlBQ1lmUUJKVmk5Y1dsZmlubFAzOWlDcTlwOGVyVElSYVljbGlaTkZtLVUyMm5iVjM1aEJXM181b2RQdw?oc=5",
+      "source_name": "国际氢能网",
+      "published_at": "2026-12-09T11:51:42+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 19.53
+    }
+  ]
+}
