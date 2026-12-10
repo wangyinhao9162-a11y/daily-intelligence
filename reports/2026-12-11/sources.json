@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-11",
+  "generated_at": "2026-12-11T07:23:41+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 22,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S09",
+      "domain_id": "ai_tech",
+      "title": "OpenRoute 年度报告发布：Token 使用量暴涨至 3130 万亿、中国大模型领跑开源",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9wbGdCSlRYbEZXVDQ0YW15SUNwWGxxZko4Q2ZRbmNKNllmaFFtQXVtZ2xkUi1zdENOYTQza0JfOFpDc3M3TmFHNGNoTQ?oc=5",
+      "source_name": "OSCHINA",
+      "published_at": "2026-12-10T16:54:32+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.49
+    },
+    {
+      "id": "S15",
+      "domain_id": "grid_digital",
+      "title": "电力行业首套全国产化超算集群在广州天河投运",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQU3l4S0N2WmI2R2xtZVpPTWdGSnBQdDJBd0FjUkM0QjdFbmk1ZjRyR0l3VXItYnVSYnZIa1lwRmJpMnlPdFZob1dJU3RoSExYNlhZU3RuVk1YN3JTQ3ZiTTUwM2xzLXJ0Mzc3cWl4TkM4TVVLYTVBaTNLNEtLS3VVVHdoWm9tSVlGZlE?oc=5",
+      "source_name": "广州日报新花城",
+      "published_at": "2026-12-10T21:28:02+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.93
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "一度电的“买卖之旅” | 探秘新能源投发虚拟电厂",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1kYmNpbFM0VlRpdXp4T1lQUXlpU0hjMUtoQWdTbzRtRGhkRnV6LVppWVY3WkhhdFBtZ3N1dEZwMElwQmZRYUNWa004ZHQ5WFF6VHk3Zmx5RFFNUGhZ?oc=5",
+      "source_name": "国际太阳能光伏网",
+      "published_at": "2026-12-10T20:11:17+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.21
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "太阳能(000591.SZ)：重点布局算力储能，绿电直联、虚拟电厂、电网侧独立储能等场景_公司新闻_财经",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSandoVkpjTFhqc0JjRG9EQ3FYM0wtS1YxQlFtaWEzQ0NvVE0yMkFoa2hFMTBpM0drTWJUZl9sZXFrSDIzTmU0VWlrcFpVTDRDbFBITXZ5bXkzMlpfczFyaw?oc=5",
+      "source_name": "证券之星",
+      "published_at": "2026-12-10T16:40:11+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.73
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "浙江能源监管办组织开展浙江电力市场实施细则修订工作",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9fc2ZoeTJadHNDajJhWmU5MHhHeWwyTzhJVXZ1dk9FOUxnaTh4OXpfcGxZUURBNVo5NHFwTFJUdEl3cWgxUmhNQWJvM0pUWWowWEFpazR1Y0M3UTNHNVpnWDJkd2M2UTJyT0M4WjB3?oc=5",
+      "source_name": "国家能源局浙江监管办公室",
+      "published_at": "2026-12-10T14:46:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 16.63
+    }
+  ]
+}
