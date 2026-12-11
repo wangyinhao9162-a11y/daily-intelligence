@@ -1,0 +1,237 @@
+{
+  "report_date": "2026-12-12",
+  "weekday": "星期六",
+  "report_number": 12,
+  "generated_at": "2026-12-12T07:23:52+08:00",
+  "cutoff_time": "2026-12-12 07:23",
+  "timezone": "Asia/Shanghai",
+  "headline": "多地备用细则扩围虚拟电厂与现货市场深化演进",
+  "verification_status": "公开来源取样 · Gemini 分析",
+  "executive_summary": "多省备用辅助服务细则落地放行储能与虚拟电厂，同时现货市场精细化带来区域特有电价趋势，需待核验具体准入门槛与跨省结算模式。当前电力系统加速转向市场化调节，分布式储能与Agent基础设施亦在同步探索落地。",
+  "keywords": [
+    "备用辅助服务",
+    "虚拟电厂",
+    "电力现货市场",
+    "分布式储能",
+    "AI Agent"
+  ],
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "research": {
+    "title": "从电网一张图到可结算的能源运营",
+    "finding": "先统一资源、拓扑和表计，再验证资源在网络约束下的实际可调能力。最后把一次调用的申报、执行、计量和分账做成可复核的闭环。",
+    "buyer": "面向省地电网的数字化和调控部门，以及掌握园区负荷、充换电和储能资源的虚拟电厂运营商。",
+    "reuse": "省侧一张图和气象融合负责把设备、表计、天气与负荷预测对齐；计算推演负责容量校核、风险仿真和运行方式比较。两块分别验收，复用统一的资源编码。",
+    "gap": "核对表计映射、基线版本、分区聚合和结算时段。构网型储能另外验证暂态性能与并网测试，不能用可调容量代替。",
+    "next_check": "先拿一个资源包做端到端回放。对齐申报曲线、调度指令、实测电量和逐户账单，再决定扩容和收费模式。",
+    "risk": "签约容量与实际履约电量有不同口径。项目回报需要地方准入细则、真实调用和结算记录验证。",
+    "source_ids": []
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S11",
+      "domain_id": "ai_tech",
+      "title": "Agent时代需要新的Infra | 对话腾讯云-36氪",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBWUFhWbE1FTnB4T0gzSXR5dmUzTnoyQ2pZQWNpNTBCcFdXaWcwN0p6bXlfc3RmV3hPbllpQmZlMlgtaFlHLXNCNWt3UWkyZHM?oc=5",
+      "source_name": "36Kr",
+      "published_at": "2026-12-11T17:36:44+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.79
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "360MWh储能系统+120台PCS！又一分布式储能项目设备采购及施工招标",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9aSi1ZZ05IbElWN3hUYjItZTlZWUhnM1BWeHVueXdBbGRYSzdIaFpDNVkzdjFkX1JwaF9nczhwRXF6SFNNZ3dOTUYyM1V6ZWQ5SzNGNg?oc=5",
+      "source_name": "世纪新能源网",
+      "published_at": "2026-12-11T23:47:50+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 7.6
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "电力现货市场精细化程度提高 各地形成特有电价趋势",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1oUzNiblRJaUxfMWcyZW5XV21UcU1HM0dBa0kxOEZKNEw5NFlLUWI4clJuQ3NnZ1hOVnRlYmd1NlBtUWp4dDlHQk5XMWRZeUJiN296aEY1eG1JOEwwR0lfdHhMWnA?oc=5",
+      "source_name": "财新",
+      "published_at": "2026-12-11T21:27:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.95
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "虚拟电厂板块12月11日涨0.08%，浙大网新领涨，主力资金净流出2.57亿元",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOaU1rb1pVWGkwRjRqdU82b1FIRWM5QlNWWkdlYVRyN0FDbTd6SlNkQ1pVTHNzV2J3ZHpDYXhYTXVhMGdJM3hLT0w4VHc0VDY1cGQ3Z0dXQkJ5ZElXNFA2QWhJQkdVU2d3WFpuOGttNXpDcHlhOUE3WWVrLWp6R0RsRUFaaVJvYjI1dDFJMQ?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-11T17:32:39+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.85
+    },
+    {
+      "id": "S21",
+      "domain_id": "vpp_energy",
+      "title": "湖北、江西、重庆备用辅助服务细则落地，储能、虚拟电厂获准参与市场",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE16TmxkWFI1Q2lhZURBSHlOUHlFWU9TNWxZU29QeFBhY1hwYmYtU0k3QktyeDBfUTVmQXRIek5GVV9lQ1NGODdwdE01cUhHNGYxTkgzazFqa0VYbUMzMV9pT2lqaEtiQzdLcE9SZEZzOVY?oc=5",
+      "source_name": "中国能源新闻网",
+      "published_at": "2026-12-11T16:04:47+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.32
+    }
+  ],
+  "news_items": [
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "360MWh储能系统+120台PCS！又一分布式储能项目设备采购及施工招标",
+      "published_at": "2026-12-11T23:47:50+08:00",
+      "published_date": "2026-12-11",
+      "event_date": "",
+      "source_id": "S15",
+      "source_name": "世纪新能源网",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9aSi1ZZ05IbElWN3hUYjItZTlZWUhnM1BWeHVueXdBbGRYSzdIaFpDNVkzdjFkX1JwaF9nczhwRXF6SFNNZ3dOTUYyM1V6ZWQ5SzNGNg?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [
+        "360MWh储能系统+120台PCS"
+      ],
+      "analysis": "分布式储能设备采购及施工招标的持续出现，反映出配网侧工商业与台区对规模化储能集成需求仍在稳步释放。",
+      "risk": "线索仅披露容量与PCS台数，项目业主的并网调度接口与调控权限归属未明确。",
+      "next_step": "核对公共资源交易平台或招投标网站对应的招标文件，核实业主身份、建设地点及并网调度技术规范。",
+      "id": "2026-12-12-N01"
+    },
+    {
+      "domain_id": "ai_tech",
+      "domain": "AI、科技、互联网及开源生态",
+      "title": "Agent时代需要新的Infra | 对话腾讯云-36氪",
+      "published_at": "2026-12-11T17:36:44+08:00",
+      "published_date": "2026-12-11",
+      "event_date": "",
+      "source_id": "S11",
+      "source_name": "36Kr",
+      "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBWUFhWbE1FTnB4T0gzSXR5dmUzTnoyQ2pZQWNpNTBCcFdXaWcwN0p6bXlfc3RmV3hPbllpQmZlMlgtaFlHLXNCNWt3UWkyZHM?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "若云服务商针对Agent架构重塑底层Infra，将为高并发、多智能体的工业与能源自动化推演任务提供更低成本的算力底座支持。",
+      "risk": "对话报道侧重通用概念探讨，未披露具体算力产品性能指标或垂直行业适配验证数据。",
+      "next_step": "关注腾讯云等主流云厂商新一代Agent开发框架与云原生工具链的商用发布与评测报告。",
+      "id": "2026-12-12-N02"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "电力现货市场精细化程度提高 各地形成特有电价趋势",
+      "published_at": "2026-12-11T21:27:00+08:00",
+      "published_date": "2026-12-11",
+      "event_date": "",
+      "source_id": "S17",
+      "source_name": "财新",
+      "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1oUzNiblRJaUxfMWcyZW5XV21UcU1HM0dBa0kxOEZKNEw5NFlLUWI4clJuQ3NnZ1hOVnRlYmd1NlBtUWp4dDlHQk5XMWRZeUJiN296aEY1eG1JOEwwR0lfdHhMWnA?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "电力现货市场精细化与区域特有电价走势加剧，意味着负荷聚合商与储能电站必须依赖高频推演算法进行充放电和交易申报优化。",
+      "risk": "标题未提供具体省份现货试运行节点电价与出清规则差异，无法直接测算单一电站套利空间。",
+      "next_step": "调取各省电力交易中心月度及日前现货出清数据，评估节点电价波动与价差特征。",
+      "id": "2026-12-12-N03"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "虚拟电厂板块12月11日涨0.08%，浙大网新领涨，主力资金净流出2.57亿元",
+      "published_at": "2026-12-11T17:32:39+08:00",
+      "published_date": "2026-12-11",
+      "event_date": "",
+      "source_id": "S19",
+      "source_name": "Sohu",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOaU1rb1pVWGkwRjRqdU82b1FIRWM5QlNWWkdlYVRyN0FDbTd6SlNkQ1pVTHNzV2J3ZHpDYXhYTXVhMGdJM3hLT0w4VHc0VDY1cGQ3Z0dXQkJ5ZElXNFA2QWhJQkdVU2d3WFpuOGttNXpDcHlhOUE3WWVrLWp6R0RsRUFaaVJvYjI1dDFJMQ?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [
+        "涨0.08%",
+        "主力资金净流出2.57亿元"
+      ],
+      "analysis": "虚拟电厂二级市场概念出现微幅波动与资金流出，反映出资本市场对虚拟电厂规模化商业化变现节奏持观望态度。",
+      "risk": "二级市场日度资金流向受宏观盘面影响较大，不能直接映射实体项目落地进展与实际并网收益。",
+      "next_step": "跟踪头部概念股定期报告中虚拟电厂相关软硬件集成与运营分润的真实收入占比。",
+      "id": "2026-12-12-N04"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "湖北、江西、重庆备用辅助服务细则落地，储能、虚拟电厂获准参与市场",
+      "published_at": "2026-12-11T16:04:47+08:00",
+      "published_date": "2026-12-11",
+      "event_date": "",
+      "source_id": "S21",
+      "source_name": "中国能源新闻网",
+      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE16TmxkWFI1Q2lhZURBSHlOUHlFWU9TNWxZU29QeFBhY1hwYmYtU0k3QktyeDBfUTVmQXRIek5GVV9lQ1NGODdwdE01cUhHNGYxTkgzazFqa0VYbUMzMV9pT2lqaEtiQzdLcE9SZEZzOVY?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "若湖北、江西、重庆三地备用辅助服务细则正式落地放行储能和虚拟电厂入市，将为负荷聚合商在西南与华中区域提供确定性的备用补偿收益来源。",
+      "risk": "细则在各省调度机构层面的调用规则、考核标准及响应时间要求尚未通过正式细则文本进一步核实。",
+      "next_step": "检索湖北、江西、重庆发改委及华中/华中区域能监办官方文件，逐条比对备用容量申报与响应考核参数。",
+      "id": "2026-12-12-N05"
+    }
+  ],
+  "opportunities": [
+    {
+      "project": "360MWh储能系统+120台PCS！又一分布式储能项目设备采购及施工招标",
+      "region": "待核验",
+      "owner": "待核验",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "包含360MWh储能系统与120台PCS设备采购，适配综合能源及储能集成业务商机",
+      "source": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9aSi1ZZ05IbElWN3hUYjItZTlZWUhnM1BWeHVueXdBbGRYSzdIaFpDNVkzdjFkX1JwaF9nczhwRXF6SFNNZ3dOTUYyM1V6ZWQ5SzNGNg?oc=5",
+      "source_id": "S15",
+      "source_kind": "聚合线索"
+    }
+  ],
+  "follow_up_items": [
+    {
+      "target": "湖北、江西、重庆备用辅助服务细则落地，储能、虚拟电厂获准参与市场",
+      "stage": "建议跟踪",
+      "next_milestone": "湖北、江西、重庆备用辅助服务细则全文发布及申报准入指南出台",
+      "priority": "高",
+      "source_id": "S21",
+      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE16TmxkWFI1Q2lhZURBSHlOUHlFWU9TNWxZU29QeFBhY1hwYmYtU0k3QktyeDBfUTVmQXRIek5GVV9lQ1NGODdwdE01cUhHNGYxTkgzazFqa0VYbUMzMV9pT2lqaEtiQzdLcE9SZEZzOVY?oc=5"
+    },
+    {
+      "target": "360MWh储能系统+120台PCS！又一分布式储能项目设备采购及施工招标",
+      "stage": "建议跟踪",
+      "next_milestone": "分布式储能设备采购及施工招标中标候选人公示",
+      "priority": "中",
+      "source_id": "S15",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9aSi1ZZ05IbElWN3hUYjItZTlZWUhnM1BWeHVueXdBbGRYSzdIaFpDNVkzdjFkX1JwaF9nczhwRXF6SFNNZ3dOTUYyM1V6ZWQ5SzNGNg?oc=5"
+    }
+  ]
+}
