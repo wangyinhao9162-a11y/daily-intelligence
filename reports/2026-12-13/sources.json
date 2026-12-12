@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-13",
+  "generated_at": "2026-12-13T07:23:52+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S09",
+      "domain_id": "ai_tech",
+      "title": "面向持续变化的长期工作：数字员工 Agent 的架构设计与落地实践｜AICon 北京",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9KODRBQndXbVhzLThGa2E5TkZETXMzVXoyTlhUVnY4bEhRMkNQd1JiQ3hjVEdFZWZ4RGloQ191SVVTbE9yamdBbHVpMjdyaEJGXzhYdHc1ODVHNVEtRHc?oc=5",
+      "source_name": "InfoQ.cn",
+      "published_at": "2026-12-12T20:31:44+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 10.87
+    },
+    {
+      "id": "S10",
+      "domain_id": "ai_tech",
+      "title": "面向企业 Agent 规模化生产的沙箱运行时：部署、状态与成本治理实践｜AICon 北京",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1FZkNnMWhqd1BUb2lXT2E0RG1WLXh1d2Y5OXdmU0s0ejZ0OGJKZElzRWMyOGxJS2d5OUdpTnFoX282Q0RhRjNZTWVvQzlSS2ctVUNySE9sekJ6S0lUVlE?oc=5",
+      "source_name": "InfoQ.cn",
+      "published_at": "2026-12-12T12:00:14+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 19.39
+    },
+    {
+      "id": "S11",
+      "domain_id": "ai_tech",
+      "title": "OpenAI发布GPT 6.3 Astra|GPT-6|Agent|大模型|Hugging Face|ChatGPT",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWW9ObkFBQmxrdzNvcGJwSzVmOHBnNTduWVJsZmN5Yko2blZZVXNlRTZDSGpZVFRYMW5PNmZQWWxEVzhwcXVZdExIaF9XYzlpTkxtNzJmUWZVY3pueTdTemdlV0lpczFtUWVtZDJYaHpsa2h1OFREdXV2aVpQN01QckhLeVcwWmc?oc=5",
+      "source_name": "新浪财经",
+      "published_at": "2026-12-12T11:30:14+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 19.89
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "虚拟电厂帮企业降本增效",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBVZGdJdlBSSDhoNG1wNU5NdjBDTmk1R2Z3bmxFUHBMNHNfcTVxcFdWMkpLalFWVkl2UFZvd21qWF8zTW4yV1hQejZXNnNwWndWX0k0WVh6bWE1cUZteHZwNEIweHA?oc=5",
+      "source_name": "四川在线",
+      "published_at": "2026-12-12T21:14:59+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 10.15
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "灵丘县：算电协同赋能县域经济高质量发展",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB3TXRQbG93RzVGZU1CSUxBalQzV3owZnk0V214THd0ekRVV0NFMGNFZ0NjSTJISnJFZzFVdnBhUF9tTHdrWk81OGpJUVU?oc=5",
+      "source_name": "凤凰网",
+      "published_at": "2026-12-12T08:46:04+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 22.63
+    }
+  ]
+}
