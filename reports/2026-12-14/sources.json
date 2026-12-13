@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-14",
+  "generated_at": "2026-12-14T07:23:42+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 4
+  },
+  "sources": [
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "苹果的物理AI（智驾、机器人）新算法思路：Coding Agent",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1qamlta2tuaFFYR3BpQm9IVzFfNXVCWjZnaDF5c0NndHNVYm54MVBreExzMmtBRHpsSUplbDMyYkloTUo0YVQwUlJwN0NnY3FvWG44?oc=5",
+      "source_name": "电子工程专辑EE Times China",
+      "published_at": "2026-12-13T19:13:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.18
+    },
+    {
+      "id": "S10",
+      "domain_id": "ai_tech",
+      "title": "AI工程化落地：从模型轻量化到Agent实践与推理优化",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1nTXRBZEZQcE9sMHo3eW9scm5IQkJLQk9Zcm9nT21HcU9OQUxKb09IMl9sWGZ4V2NGdDh4OXpsRFYxZ3NqcmRHZ3kxSnRGaDVJaHduYjE4UGdMT1NPVVZJ?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-13T16:28:36+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.92
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "绿电+冷能，江苏如东打造长三角算电协同标杆园区",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQWl85dXJ5ckVtbnBzMTY4Z1haQ2NILW1POGdQdlZ3V294dEJXZENCdldiZXpSMXFqa2dCYzg1c3o4ekFBaDljdlJ0U0pxSnF5bXlfRVdlbUgtbm1Ja3dCZ2RDd0ozMHFQejl6NjNFa0xsRDhSSTlTOVFKS2NiR215a1dCTnktdm13ejBSNQ?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-13T17:26:52+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.95
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "全面实施“一地三区”发展战略系列解读丨河北省将推动新型能源体系更加健全",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0d6bnhWNU5oRm9LeTliTkd0QUs3TzluWHg4NnpmUTRDWG41bG9PWlJnXzBUMTV5OWFvOE9PT3FnYWFxaW9MdlVKbXhmLXQ4STZhTjFBeFBzUmFXd3JRWnZIbWZYcW5YMFJzem90dTFGbW83bWt1Ml9jbFZOdFoxUA?oc=5",
+      "source_name": "中国雄安官网",
+      "published_at": "2026-12-13T10:07:02+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 21.28
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "河南莘川虚拟电厂项目（一期）",
+      "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQZUdjVUwzYks0c01qYUxYWVpjMzl3V2lLTm5idjdlR3JPeUxsVnI4dklqYVV4X2RxcVhBclpIWjNiWndtWUtscG10ZFVqYVgyZHJKa1pTWGRTRlpyUHh0NEV6azVBRTFPWXJpQkV4a3E0cWVUWlVaN1JBZXlUT1ZjSGgtREhQZ3l2UEducGU3cXdQUU5Qc0RGMlk4RUpfSUxucHRCcFBqc3d6bDN4M25pbXE3bUJYOWIwYjRnRU9WZFlPLTY3VVFqN0t2anFmUXcyNzN0ZmNlSDhOXzNFeVR6RnRzVTZNQWVzUXdZOU8wOS1nYUxEU1ZrTmFTVWZwZ3dINC1MN1BITk0weG90MnotN0JNTlJJMTVDZmZFd19LcE5DZw?oc=5",
+      "source_name": "三门峡市人民政府",
+      "published_at": "2026-12-13T04:06:20+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 27.29
+    }
+  ]
+}
