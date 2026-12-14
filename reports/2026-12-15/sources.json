@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-15",
+  "generated_at": "2026-12-15T07:23:46+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S04",
+      "domain_id": "market",
+      "title": "A股午评：冲高回落！创业板涨0.32%、科创50跌1.16%，电力板块走强，机器人概念股活跃，量子科技板块震荡调整",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1uYll3NTJkUHNNMzF4cjhmMkZaQm5iUHBaaVhKT29TQjY1M08xdlN0dW4zeHgwV3R4clJPcEhzMU1aUVZxXy1HbDNnUmJLdXZpVm9J?oc=5",
+      "source_name": "FX168财经",
+      "published_at": "2026-12-14T11:47:03+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 19.61
+    },
+    {
+      "id": "S12",
+      "domain_id": "ai_tech",
+      "title": "从LLM到Agent：让大模型真正“长出手脚”的执行时代",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9DMk1ITm1tWEhPVDNBODJBdmFHcUdWOVdIY1Z3MnFJb2g2YlhydFhxckxBSWszR1NNb21BOHluTXZXbFRpY0FwYkw4N2g4YnZXYjdiVkszMkhhZnYyU3JF?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-14T19:26:05+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.96
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "雄韬股份何天龙：算电协同这道题，先落在备电上",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZ3FZcmI3M2pIbm9MOUl2VXI5R3ByV284ZGV4R2JIbzdxMkgtb3FSTElEcUVSYmM1WklNTW94bVJsZGpDRnZzcEIwWDdQOUxURmVlTTJQM1NmX09Sb245MGVQb3VtYi1jdDdnSzh1QkVrYk1SUUcxeWFjX1pxN1ltZG5lbzB2QU1J?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-14T18:40:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.73
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "华电辽能：股票交易异常波动，不涉及算电协同项目",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1vWVhHRXZENDB1TEdLb2Fkc3JwMTlUdW1NX28wQmFuT2Q0R0NEcldOam5OcmktTEdESmI4emJ0Q1pnTkZhbG1RRi1Sdw?oc=5",
+      "source_name": "手机新浪网",
+      "published_at": "2026-12-14T17:39:24+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.74
+    },
+    {
+      "id": "S21",
+      "domain_id": "vpp_energy",
+      "title": "算电协同应对人工智能时代能源挑战，业界共议算力与电力融合发展路径_行业动态",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5TTVRjRl9VSVZQUmx6cVV1ejBoZm1QWVN5NER5dnJ3V0otalRXd1d3SkFWY05TdkpKdlN1a0NGMW9IbTNaN3drOGxMSmVVQTlhTkVQc3Z2Qng?oc=5",
+      "source_name": "投资界",
+      "published_at": "2026-12-14T15:44:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.66
+    }
+  ]
+}

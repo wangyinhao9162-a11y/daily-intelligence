@@ -1,0 +1,227 @@
+{
+  "report_date": "2026-12-15",
+  "weekday": "星期二",
+  "report_number": 15,
+  "generated_at": "2026-12-15T07:23:46+08:00",
+  "cutoff_time": "2026-12-15 07:23",
+  "timezone": "Asia/Shanghai",
+  "headline": "算电协同探讨升温与AI智能体开发路线演进",
+  "verification_status": "公开来源取样 · Gemini 分析",
+  "executive_summary": "当前算电协同与AI智能体架构成为产业关注焦点，但核心电网工程招投标与落地细节仍待官方核验。二级市场与产业界热议算力与电力融合路径，华电辽能则发布澄清公告否认涉及相关项目。整体来看，候选信息多为聚合线索与技术探讨，电网一张图及虚拟电厂缺乏官方落地项目证据。",
+  "keywords": [
+    "算电协同",
+    "AI Agent",
+    "华电辽能",
+    "虚拟电厂",
+    "备电"
+  ],
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "research": {
+    "title": "从电网一张图到可结算的能源运营",
+    "finding": "先统一资源、拓扑和表计，再验证资源在网络约束下的实际可调能力。最后把一次调用的申报、执行、计量和分账做成可复核的闭环。",
+    "buyer": "面向省地电网的数字化和调控部门，以及掌握园区负荷、充换电和储能资源的虚拟电厂运营商。",
+    "reuse": "省侧一张图和气象融合负责把设备、表计、天气与负荷预测对齐；计算推演负责容量校核、风险仿真和运行方式比较。两块分别验收，复用统一的资源编码。",
+    "gap": "核对表计映射、基线版本、分区聚合和结算时段。构网型储能另外验证暂态性能与并网测试，不能用可调容量代替。",
+    "next_check": "先拿一个资源包做端到端回放。对齐申报曲线、调度指令、实测电量和逐户账单，再决定扩容和收费模式。",
+    "risk": "签约容量与实际履约电量有不同口径。项目回报需要地方准入细则、真实调用和结算记录验证。",
+    "source_ids": []
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S04",
+      "domain_id": "market",
+      "title": "A股午评：冲高回落！创业板涨0.32%、科创50跌1.16%，电力板块走强，机器人概念股活跃，量子科技板块震荡调整",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1uYll3NTJkUHNNMzF4cjhmMkZaQm5iUHBaaVhKT29TQjY1M08xdlN0dW4zeHgwV3R4clJPcEhzMU1aUVZxXy1HbDNnUmJLdXZpVm9J?oc=5",
+      "source_name": "FX168财经",
+      "published_at": "2026-12-14T11:47:03+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 19.61
+    },
+    {
+      "id": "S12",
+      "domain_id": "ai_tech",
+      "title": "从LLM到Agent：让大模型真正“长出手脚”的执行时代",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9DMk1ITm1tWEhPVDNBODJBdmFHcUdWOVdIY1Z3MnFJb2g2YlhydFhxckxBSWszR1NNb21BOHluTXZXbFRpY0FwYkw4N2g4YnZXYjdiVkszMkhhZnYyU3JF?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-14T19:26:05+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.96
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "雄韬股份何天龙：算电协同这道题，先落在备电上",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZ3FZcmI3M2pIbm9MOUl2VXI5R3ByV284ZGV4R2JIbzdxMkgtb3FSTElEcUVSYmM1WklNTW94bVJsZGpDRnZzcEIwWDdQOUxURmVlTTJQM1NmX09Sb245MGVQb3VtYi1jdDdnSzh1QkVrYk1SUUcxeWFjX1pxN1ltZG5lbzB2QU1J?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-14T18:40:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.73
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "华电辽能：股票交易异常波动，不涉及算电协同项目",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1vWVhHRXZENDB1TEdLb2Fkc3JwMTlUdW1NX28wQmFuT2Q0R0NEcldOam5OcmktTEdESmI4emJ0Q1pnTkZhbG1RRi1Sdw?oc=5",
+      "source_name": "手机新浪网",
+      "published_at": "2026-12-14T17:39:24+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.74
+    },
+    {
+      "id": "S21",
+      "domain_id": "vpp_energy",
+      "title": "算电协同应对人工智能时代能源挑战，业界共议算力与电力融合发展路径_行业动态",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5TTVRjRl9VSVZQUmx6cVV1ejBoZm1QWVN5NER5dnJ3V0otalRXd1d3SkFWY05TdkpKdlN1a0NGMW9IbTNaN3drOGxMSmVVQTlhTkVQc3Z2Qng?oc=5",
+      "source_name": "投资界",
+      "published_at": "2026-12-14T15:44:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.66
+    }
+  ],
+  "news_items": [
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "雄韬股份何天龙：算电协同这道题，先落在备电上",
+      "published_at": "2026-12-14T18:40:00+08:00",
+      "published_date": "2026-12-14",
+      "event_date": "",
+      "source_id": "S15",
+      "source_name": "Sohu",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZ3FZcmI3M2pIbm9MOUl2VXI5R3ByV284ZGV4R2JIbzdxMkgtb3FSTElEcUVSYmM1WklNTW94bVJsZGpDRnZzcEIwWDdQOUxURmVlTTJQM1NmX09Sb245MGVQb3VtYi1jdDdnSzh1QkVrYk1SUUcxeWFjX1pxN1ltZG5lbzB2QU1J?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "若算电协同先落地于数据中心备电环节，储能系统与备用电源设备供应商将获得直接业务切入点。",
+      "risk": "仅为企业高管个人或单家企业观点，尚未形成行业统一建设标准。",
+      "next_step": "跟踪雄韬股份及算力中心备电储能采购招标公告。",
+      "id": "2026-12-15-N01"
+    },
+    {
+      "domain_id": "market",
+      "domain": "A股市场、投资机会及宏观政策",
+      "title": "A股午评：冲高回落！创业板涨0.32%、科创50跌1.16%，电力板块走强，机器人概念股活跃，量子科技板块震荡调整",
+      "published_at": "2026-12-14T11:47:03+08:00",
+      "published_date": "2026-12-14",
+      "event_date": "",
+      "source_id": "S04",
+      "source_name": "FX168财经",
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1uYll3NTJkUHNNMzF4cjhmMkZaQm5iUHBaaVhKT29TQjY1M08xdlN0dW4zeHgwV3R4clJPcEhzMU1aUVZxXy1HbDNnUmJLdXZpVm9J?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [
+        "创业板涨0.32%",
+        "科创50跌1.16%"
+      ],
+      "analysis": "电力板块盘中走强反映市场对电力及公用事业关注度维持，但二级市场波动不代表基本面即刻变化。",
+      "risk": "市场午评线索易受短线情绪扰动，缺乏电网建设投资的直接印证。",
+      "next_step": "观察电力上市公司年报及电网设备招投标规模释放情况。",
+      "id": "2026-12-15-N02"
+    },
+    {
+      "domain_id": "ai_tech",
+      "domain": "AI、科技、互联网及开源生态",
+      "title": "从LLM到Agent：让大模型真正“长出手脚”的执行时代",
+      "published_at": "2026-12-14T19:26:05+08:00",
+      "published_date": "2026-12-14",
+      "event_date": "",
+      "source_id": "S12",
+      "source_name": "CSDN",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9DMk1ITm1tWEhPVDNBODJBdmFHcUdWOVdIY1Z3MnFJb2g2YlhydFhxckxBSWszR1NNb21BOHluTXZXbFRpY0FwYkw4N2g4YnZXYjdiVkszMkhhZnYyU3JF?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "若大模型全面向具备工具调用与环境交互能力的Agent演进，电力与能源系统的自动推演与控制应用有望提速。",
+      "risk": "线索仅为技术探讨文章，大模型在工业与电网核心控制场景的鲁棒性尚无法验证。",
+      "next_step": "跟进电网科研机构在调度AI Agent与大模型工具链上的实测成果。",
+      "id": "2026-12-15-N03"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "华电辽能：股票交易异常波动，不涉及算电协同项目",
+      "published_at": "2026-12-14T17:39:24+08:00",
+      "published_date": "2026-12-14",
+      "event_date": "",
+      "source_id": "S18",
+      "source_name": "手机新浪网",
+      "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1vWVhHRXZENDB1TEdLb2Fkc3JwMTlUdW1NX28wQmFuT2Q0R0NEcldOam5OcmktTEdESmI4emJ0Q1pnTkZhbG1RRi1Sdw?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "华电辽能明确澄清不涉及算电协同，排除了二级市场概念炒作下的业务实质关联。",
+      "risk": "传统火电及供热上市企业转型算力能源业务存在不确定性及市场误读风险。",
+      "next_step": "核查华电辽能官方公告原文及后续业务披露。",
+      "id": "2026-12-15-N04"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "算电协同应对人工智能时代能源挑战，业界共议算力与电力融合发展路径_行业动态",
+      "published_at": "2026-12-14T15:44:00+08:00",
+      "published_date": "2026-12-14",
+      "event_date": "",
+      "source_id": "S21",
+      "source_name": "投资界",
+      "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5TTVRjRl9VSVZQUmx6cVV1ejBoZm1QWVN5NER5dnJ3V0otalRXd1d3SkFWY05TdkpKdlN1a0NGMW9IbTNaN3drOGxMSmVVQTlhTkVQc3Z2Qng?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "若业界持续推动算力与电力融合，可能促使数据中心与新能源及电网调度形成跨界协同机制。",
+      "risk": "当前仅为行业研讨聚合线索，缺乏具体政策支持与技术标准规范落地。",
+      "next_step": "核验国家能源局、国家电网或地方发改委是否出台算电协同具体试点文件。",
+      "id": "2026-12-15-N05"
+    }
+  ],
+  "opportunities": [
+    {
+      "project": "雄韬股份何天龙：算电协同这道题，先落在备电上",
+      "region": "待核验",
+      "owner": "雄韬股份",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "算力中心备用电源与储能设备集成，潜在参与需求侧响应与虚拟电厂聚合",
+      "source": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZ3FZcmI3M2pIbm9MOUl2VXI5R3ByV284ZGV4R2JIbzdxMkgtb3FSTElEcUVSYmM1WklNTW94bVJsZGpDRnZzcEIwWDdQOUxURmVlTTJQM1NmX09Sb245MGVQb3VtYi1jdDdnSzh1QkVrYk1SUUcxeWFjX1pxN1ltZG5lbzB2QU1J?oc=5",
+      "source_id": "S15",
+      "source_kind": "聚合线索"
+    }
+  ],
+  "follow_up_items": [
+    {
+      "target": "算电协同应对人工智能时代能源挑战，业界共议算力与电力融合发展路径_行业动态",
+      "stage": "建议跟踪",
+      "next_milestone": "关注发改委、能源局是否发布算力与电力协同发展指导意见及试点名单",
+      "priority": "中",
+      "source_id": "S21",
+      "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5TTVRjRl9VSVZQUmx6cVV1ejBoZm1QWVN5NER5dnJ3V0otalRXd1d3SkFWY05TdkpKdlN1a0NGMW9IbTNaN3drOGxMSmVVQTlhTkVQc3Z2Qng?oc=5"
+    }
+  ]
+}
