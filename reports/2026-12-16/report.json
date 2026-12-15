@@ -1,0 +1,297 @@
+{
+  "report_date": "2026-12-16",
+  "weekday": "星期三",
+  "report_number": 16,
+  "generated_at": "2026-12-16T00:53:20+08:00",
+  "cutoff_time": "2026-12-16 00:53",
+  "timezone": "Asia/Shanghai",
+  "headline": "上海十五五能源规划落地，虚拟电厂与车网互动写入量化目标",
+  "verification_status": "公开来源取样 · DeepSeek 分析",
+  "executive_summary": "上海市政府办公厅印发新型能源体系建设“十五五”规划，虚拟电厂与车网互动被写入量化目标，是本轮最需跟踪的规则变化。但上述目标数字均来自聚合转载标题，尚未在政府原文中逐条核对，目标年份、统计口径与配套市场规则待确认。同期候选另有华为与清大科越签署电力数智化合作协议、算电协同示范验证与机制完善并进的报告解读，均仅有标题，属待核线索。AI侧出现以每任务能耗为卖点的工具优化，GitHub Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试耗能低约41%（直链摘要），可为算力中心能效考核提供指标参照。总体看，地方规划正从概念转向量化目标，但项目清单、采购与交易细则尚未公开，今日不宜据此推断规模、业主或地区。",
+  "keywords": [
+    "上海十五五能源规划",
+    "虚拟电厂",
+    "车网互动",
+    "算电协同",
+    "电力数智化",
+    "每任务能耗"
+  ],
+  "generation": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "status": "analyzed"
+  },
+  "research": {
+    "title": "虚拟电厂量化目标下的验收与试点设计：以可复现基准作切入",
+    "finding": "当日关于上海虚拟电厂与车网互动的目标数字均来自聚合转载标题，未见原文与项目清单，属未核验线索；唯一可作为一手依据的是 S08，其展示用固定基准加每次尝试能耗做可复现比较，提示电网侧的计算推演与AI辅助调度若要采购验收，应固定算例集、度量单次任务能耗与时长并支持第三方复现，而非只比对展示结果。",
+    "buyer": "购买与使用需求方为省市级电力公司的调度与营销部门（需求响应平台、调度自动化与配网台区管理）、负荷聚合与充电运营方、储能运营方，以及算力中心的能源管理方；采购主体集中在省侧平台建设与配网台区侧改造。",
+    "reuse": "省侧一张图与气象的合并建议：以一张图台账（台区、线路、可调资源、容量与合同信息）为主键，气象以格点预报按地理网格与时间片挂接，形成带版本号与时戳的计算推演输入场景集；计算推演应独立于一张图单独验收，按预制算例集比较结果偏差、单次推演耗时与能耗，分别记录人工与推演方案的差异。",
+    "gap": "虚拟电厂需补齐的环节包括：可调容量与基线的核定规则、响应指令下发与回执确认、分时计量与结算数据链路、考核与补偿细则、与辅助服务或现货市场的接口；候选中均未披露上述内容，仅出现目标性表述。",
+    "next_check": "试点验证建议先在单一台区或园区做基线期与响应期对照，检查“指令—回执—计量—结算”闭环时长与偏差率；下一核验动作是查阅上海规划原文、电力交易中心与调度机构规则文件，以及公开招标公告，确认目标口径与实施主体。",
+    "risk": "证伪条件：若原文中300万千瓦与70万千瓦为累计注册上限而非可调用调节能力，或未配套计量结算与考核规则，则“量化目标即市场机会”的判断不成立；若算例集、能耗与结果指标不可复现或不公开，则基准式验收不可行。",
+    "source_ids": [
+      "S08"
+    ]
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "事关资本市场！中央财办、证监会密集发声；美股三大指数均跌超1% 丨盘前情报",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQemxNeEYzcEc1LWlseFYwaVdBSVFIS0tZNlRPbTF4UEw0WkoxelBOZFJrd092SmVNOVJOY0pZY0taTTBsdGFZZUVTVkZZTFNhaEhoYXVPdWw3SVFyQU4yb1E5bXB4YjFmUXRmWGZHVUpkYkJYM3dWQ3lwQ3B2c0RSLUN4V0ZIMnQ0czRzaw?oc=5",
+      "source_name": "21财经",
+      "published_at": "2026-12-15T08:25:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 16.47
+    },
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "source_name": "GitHub Blog",
+      "published_at": "2026-12-16T00:00:00+08:00",
+      "excerpt": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. The post How GitHub Copilot Fusion can save energy on coding agent tasks appeared first on The GitHub Blog .",
+      "source_kind": "信源直链",
+      "age_hours": 0.89
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "上海“十五五”能源规划：聚焦电动汽车电池储能调节 2030年车网互动能力达70万千瓦",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1GcWxwZlUyVFpjLUJkc0Y1VHI2STlRVDFLYTlqNXo3aTlSWU5oVGFxbkYyOHBZamNFX3hlSmdVV2FpODRsS2MteXRMVjVScDlvX0E?oc=5",
+      "source_name": "凤凰网",
+      "published_at": "2026-12-15T21:56:37+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 2.95
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "华为与清大科越签署合作协议，共筑电力数智化方案",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWFFVV0VzOTMtS3JhYlB1eVh4N3lnZkctMGwyZ0pqZzJjT3UyTTJiVVQ3QWNnNHNLSXRBQXJ2NGFFVWRyY3Q4eURXdDlFeGxXY0kwWFF3Z3RIbVlndlVzSnI4U1k2aUlPYkdCSlplbFFvem9TSEhuamJhYXFibXYtV2pRRWM?oc=5",
+      "source_name": "微博",
+      "published_at": "2026-12-15T20:11:25+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 4.7
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "上海市人民政府办公厅关于印发《上海市新型能源体系建设“十五五”规划》 的通知",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQc2JRQ3hTN1dKb0VnV2EtbEZUb0ljWFI4SFM0YTFSb1pwc1RfVlZZcFQ1OHp2R0FiTTg2bmVUR0hMSDVOZkctRWRDZVJxVkZvSGRHVTVHajY2NGZ6UFZJdDZIeVE3Vjg4cjUzR0k1eEtiUjhleklLUDZIMk9DOHNraXVSZ09oWWpIZHc?oc=5",
+      "source_name": "上海市人民政府",
+      "published_at": "2026-12-15T19:13:57+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 5.66
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "报告称中国算电协同示范验证与机制完善并进 专家建言守安全底线",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nMUhPTUhDdTAzUDRFVjFubkh6VXd6YVR0TFc2eFVnczkxUmVEUV81bF9kMm5BR0xJSmV2bXNYcWdJSkl4Ym9JeGZ5ekI3OVpqbWd0QXFVTTMyd0hicGJJWWxPNE1lXzgw?oc=5",
+      "source_name": "中国新闻网",
+      "published_at": "2026-12-15T19:05:08+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 5.8
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "上海： 力争虚拟电厂调节能力达到300万千瓦，成为新型电力系统的重要调节单元",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9Fcnp5dFpueDJhZ0JPSnZ6bUZDcHZsYVFTUTBKTHcxdm9QaHc4Umd3bVlHVFp4TnlnLXR3RGlfck55WlhWb2FEUmVvUQ?oc=5",
+      "source_name": "手机新浪网",
+      "published_at": "2026-12-15T18:02:48+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 6.84
+    }
+  ],
+  "news_items": [
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "上海“十五五”能源规划：聚焦电动汽车电池储能调节 2030年车网互动能力达70万千瓦",
+      "published_at": "2026-12-15T21:56:37+08:00",
+      "published_date": "2026-12-15",
+      "event_date": "",
+      "source_id": "S15",
+      "source_name": "凤凰网",
+      "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1GcWxwZlUyVFpjLUJkc0Y1VHI2STlRVDFLYTlqNXo3aTlSWU5oVGFxbkYyOHBZamNFX3hlSmdVV2FpODRsS2MteXRMVjVScDlvX0E?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [
+        "2030年车网互动能力达70万千瓦"
+      ],
+      "analysis": "标题称上海“十五五”能源规划聚焦电动汽车电池储能调节，2030年车网互动能力达70万千瓦；若确认，充电运营商与车企需具备双向计量、聚合接入与调度指令响应能力，虚拟电厂侧的规则与结算环节须同步补齐。",
+      "risk": "聚合转载仅标题，未披露是否含私人桩、放电功率口径、双向电价与补偿机制，也未披露具体试点项目或采购安排。",
+      "next_step": "核对原文70万千瓦的统计口径与配套价格补偿机制，并检索上海是否有车网互动试点项目公告、招标或中标信息。",
+      "id": "2026-12-16-N01"
+    },
+    {
+      "domain_id": "ai_tech",
+      "domain": "AI、科技、互联网及开源生态",
+      "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "published_at": "2026-12-16T00:00:00+08:00",
+      "published_date": "2026-12-16",
+      "event_date": "",
+      "source_id": "S08",
+      "source_name": "GitHub Blog",
+      "source_url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "source_kind": "信源直链",
+      "info_tag": "信源直链",
+      "window": "24小时内",
+      "summary": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. The post How GitHub Copilot Fusion can save energy on coding agent tasks appeared first on The GitHub Blog .",
+      "key_metrics": [
+        "used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1"
+      ],
+      "analysis": "直链摘要显示，GitHub 与微软 AI for Good Lab 的分析中，Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试能耗比第二名低约41%；对算电协同的启示是“每任务能耗”可作为可复现的能效指标，为算力中心用电管理和相关采购考核提供参照样本。",
+      "risk": "证据为一手企业博客摘要，样本为单一基准与单一任务类型，属企业自评分析，不等同于第三方认证，也不能直接外推到电网调度模型、推演平台或省级算网协同调度。",
+      "next_step": "查阅该文方法与测量口径（基准配置、能耗计量边界、第二名基线），评估能否移植为算力中心或调度AI试点的能耗考核项。",
+      "id": "2026-12-16-N02"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "上海市人民政府办公厅关于印发《上海市新型能源体系建设“十五五”规划》 的通知",
+      "published_at": "2026-12-15T19:13:57+08:00",
+      "published_date": "2026-12-15",
+      "event_date": "",
+      "source_id": "S17",
+      "source_name": "上海市人民政府",
+      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQc2JRQ3hTN1dKb0VnV2EtbEZUb0ljWFI4SFM0YTFSb1pwc1RfVlZZcFQ1OHp2R0FiTTg2bmVUR0hMSDVOZkctRWRDZVJxVkZvSGRHVTVHajY2NGZ6UFZJdDZIeVE3Vjg4cjUzR0k1eEtiUjhleklLUDZIMk9DOHNraXVSZ09oWWpIZHc?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "标题显示上海以“十五五”专项规划方式统筹新型能源体系建设，若原文如此，虚拟电厂、车网互动、储能调节将从示范事项转为规划任务，市级规则文件与项目清单是后续跟踪重点。",
+      "risk": "信源为聚合转载，仅有标题，未见规划正文、指标口径、责任分工与考核方式；不得据此推断具体规模、项目或投资主体。",
+      "next_step": "在上海市人民政府官网检索《上海市新型能源体系建设“十五五”规划》原文，摘录虚拟电厂、车网互动、储能调度相关条款与目标年份，形成条文级证据后再评估业务影响。",
+      "id": "2026-12-16-N03"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "报告称中国算电协同示范验证与机制完善并进 专家建言守安全底线",
+      "published_at": "2026-12-15T19:05:08+08:00",
+      "published_date": "2026-12-15",
+      "event_date": "",
+      "source_id": "S18",
+      "source_name": "中国新闻网",
+      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nMUhPTUhDdTAzUDRFVjFubkh6VXd6YVR0TFc2eFVnczkxUmVEUV81bF9kMm5BR0xJSmV2bXNYcWdJSkl4Ym9JeGZ5ekI3OVpqbWd0QXFVTTMyd0hicGJJWWxPNE1lXzgw?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "标题称有报告认为中国算电协同示范验证与机制完善并进，专家强调守安全底线；若成立，说明算力中心作为可调负荷参与需求响应的关注点正从试点数量转向机制与安全边界，条件式判断为计量、响应指令与安全约束规则将成为落地前提。",
+      "risk": "聚合线索只有标题，未披露报告发布机构、示范地区、参与主体与具体机制条款，也未见量化指标，不能扩写。",
+      "next_step": "查报告原文与发布方，核对示范验证涉及的省份、参与主体、机制条款及安全边界要求，再判断与地方规划的衔接点。",
+      "id": "2026-12-16-N04"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "上海： 力争虚拟电厂调节能力达到300万千瓦，成为新型电力系统的重要调节单元",
+      "published_at": "2026-12-15T18:02:48+08:00",
+      "published_date": "2026-12-15",
+      "event_date": "",
+      "source_id": "S20",
+      "source_name": "手机新浪网",
+      "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9Fcnp5dFpueDJhZ0JPSnZ6bUZDcHZsYVFTUTBKTHcxdm9QaHc4Umd3bVlHVFp4TnlnLXR3RGlfck55WlhWb2FEUmVvUQ?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [
+        "力争虚拟电厂调节能力达到300万千瓦"
+      ],
+      "analysis": "标题称上海力争虚拟电厂调节能力达到300万千瓦，并定位为新型电力系统的重要调节单元；若原文确认，则规则侧观察重点是聚合商准入、响应时序、基线核定与考核结算，而非单看容量数字。",
+      "risk": "标题未披露目标年份、是注册容量还是可调用调节能力、是否含需求响应与用户侧储能；聚合转载未见配套市场交易规则。",
+      "next_step": "核对原文中的目标年份与统计口径（注册容量/可调用容量），并查上海电力交易中心或调度机构是否同步发布需求响应、辅助服务或聚合商管理细则。",
+      "id": "2026-12-16-N05"
+    }
+  ],
+  "opportunities": [
+    {
+      "project": "上海： 力争虚拟电厂调节能力达到300万千瓦，成为新型电力系统的重要调节单元",
+      "region": "上海",
+      "owner": "待核验",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "面向负荷聚合商、用户侧储能与充电运营的调节能力供给，规则与项目清单明确前仅作线索跟踪。",
+      "source": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9Fcnp5dFpueDJhZ0JPSnZ6bUZDcHZsYVFTUTBKTHcxdm9QaHc4Umd3bVlHVFp4TnlnLXR3RGlfck55WlhWb2FEUmVvUQ?oc=5",
+      "source_id": "S20",
+      "source_kind": "聚合线索"
+    },
+    {
+      "project": "上海“十五五”能源规划：聚焦电动汽车电池储能调节 2030年车网互动能力达70万千瓦",
+      "region": "上海",
+      "owner": "待核验",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "涉及双向充放电计量、聚合接入与调度响应接口，需先确认口径与价格补偿机制。",
+      "source": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1GcWxwZlUyVFpjLUJkc0Y1VHI2STlRVDFLYTlqNXo3aTlSWU5oVGFxbkYyOHBZamNFX3hlSmdVV2FpODRsS2MteXRMVjVScDlvX0E?oc=5",
+      "source_id": "S15",
+      "source_kind": "聚合线索"
+    },
+    {
+      "project": "上海市人民政府办公厅关于印发《上海市新型能源体系建设“十五五”规划》 的通知",
+      "region": "上海",
+      "owner": "上海市人民政府办公厅",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "作为市级规则窗口，后续关注虚拟电厂、车网互动、储能调节的实施细则与项目落地信息。",
+      "source": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQc2JRQ3hTN1dKb0VnV2EtbEZUb0ljWFI4SFM0YTFSb1pwc1RfVlZZcFQ1OHp2R0FiTTg2bmVUR0hMSDVOZkctRWRDZVJxVkZvSGRHVTVHajY2NGZ6UFZJdDZIeVE3Vjg4cjUzR0k1eEtiUjhleklLUDZIMk9DOHNraXVSZ09oWWpIZHc?oc=5",
+      "source_id": "S17",
+      "source_kind": "聚合线索"
+    }
+  ],
+  "follow_up_items": [
+    {
+      "target": "华为与清大科越签署合作协议，共筑电力数智化方案",
+      "stage": "建议跟踪",
+      "next_milestone": "核验华为与清大科越合作的官方通稿，确认是否披露电力数智化方案的具体范围、试点项目或交付节点。",
+      "priority": "中",
+      "source_id": "S16",
+      "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWFFVV0VzOTMtS3JhYlB1eVh4N3lnZkctMGwyZ0pqZzJjT3UyTTJiVVQ3QWNnNHNLSXRBQXJ2NGFFVWRyY3Q4eURXdDlFeGxXY0kwWFF3Z3RIbVlndlVzSnI4U1k2aUlPYkdCSlplbFFvem9TSEhuamJhYXFibXYtV2pRRWM?oc=5"
+    },
+    {
+      "target": "报告称中国算电协同示范验证与机制完善并进 专家建言守安全底线",
+      "stage": "建议跟踪",
+      "next_milestone": "核验算电协同报告的发布机构、示范验证地区与机制条款，判断是否与地方规划口径衔接。",
+      "priority": "中",
+      "source_id": "S18",
+      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nMUhPTUhDdTAzUDRFVjFubkh6VXd6YVR0TFc2eFVnczkxUmVEUV81bF9kMm5BR0xJSmV2bXNYcWdJSkl4Ym9JeGZ5ekI3OVpqbWd0QXFVTTMyd0hicGJJWWxPNE1lXzgw?oc=5"
+    },
+    {
+      "target": "事关资本市场！中央财办、证监会密集发声；美股三大指数均跌超1% 丨盘前情报",
+      "stage": "建议跟踪",
+      "next_milestone": "核验中央财办、证监会表态原文与后续细则，确认是否涉及能源电力基础设施投融资相关内容。",
+      "priority": "中",
+      "source_id": "S01",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQemxNeEYzcEc1LWlseFYwaVdBSVFIS0tZNlRPbTF4UEw0WkoxelBOZFJrd092SmVNOVJOY0pZY0taTTBsdGFZZUVTVkZZTFNhaEhoYXVPdWw3SVFyQU4yb1E5bXB4YjFmUXRmWGZHVUpkYkJYM3dWQ3lwQ3B2c0RSLUN4V0ZIMnQ0czRzaw?oc=5"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "report_date": "2026-12-16",
+  "generated_at": "2026-12-16T00:53:20+08:00",
+  "generation": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "事关资本市场！中央财办、证监会密集发声；美股三大指数均跌超1% 丨盘前情报",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQemxNeEYzcEc1LWlseFYwaVdBSVFIS0tZNlRPbTF4UEw0WkoxelBOZFJrd092SmVNOVJOY0pZY0taTTBsdGFZZUVTVkZZTFNhaEhoYXVPdWw3SVFyQU4yb1E5bXB4YjFmUXRmWGZHVUpkYkJYM3dWQ3lwQ3B2c0RSLUN4V0ZIMnQ0czRzaw?oc=5",
+      "source_name": "21财经",
+      "published_at": "2026-12-15T08:25:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 16.47
+    },
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "source_name": "GitHub Blog",
+      "published_at": "2026-12-16T00:00:00+08:00",
+      "excerpt": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. The post How GitHub Copilot Fusion can save energy on coding agent tasks appeared first on The GitHub Blog .",
+      "source_kind": "信源直链",
+      "age_hours": 0.89
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "上海“十五五”能源规划：聚焦电动汽车电池储能调节 2030年车网互动能力达70万千瓦",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1GcWxwZlUyVFpjLUJkc0Y1VHI2STlRVDFLYTlqNXo3aTlSWU5oVGFxbkYyOHBZamNFX3hlSmdVV2FpODRsS2MteXRMVjVScDlvX0E?oc=5",
+      "source_name": "凤凰网",
+      "published_at": "2026-12-15T21:56:37+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 2.95
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "华为与清大科越签署合作协议，共筑电力数智化方案",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWFFVV0VzOTMtS3JhYlB1eVh4N3lnZkctMGwyZ0pqZzJjT3UyTTJiVVQ3QWNnNHNLSXRBQXJ2NGFFVWRyY3Q4eURXdDlFeGxXY0kwWFF3Z3RIbVlndlVzSnI4U1k2aUlPYkdCSlplbFFvem9TSEhuamJhYXFibXYtV2pRRWM?oc=5",
+      "source_name": "微博",
+      "published_at": "2026-12-15T20:11:25+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 4.7
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "上海市人民政府办公厅关于印发《上海市新型能源体系建设“十五五”规划》 的通知",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQc2JRQ3hTN1dKb0VnV2EtbEZUb0ljWFI4SFM0YTFSb1pwc1RfVlZZcFQ1OHp2R0FiTTg2bmVUR0hMSDVOZkctRWRDZVJxVkZvSGRHVTVHajY2NGZ6UFZJdDZIeVE3Vjg4cjUzR0k1eEtiUjhleklLUDZIMk9DOHNraXVSZ09oWWpIZHc?oc=5",
+      "source_name": "上海市人民政府",
+      "published_at": "2026-12-15T19:13:57+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 5.66
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "报告称中国算电协同示范验证与机制完善并进 专家建言守安全底线",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nMUhPTUhDdTAzUDRFVjFubkh6VXd6YVR0TFc2eFVnczkxUmVEUV81bF9kMm5BR0xJSmV2bXNYcWdJSkl4Ym9JeGZ5ekI3OVpqbWd0QXFVTTMyd0hicGJJWWxPNE1lXzgw?oc=5",
+      "source_name": "中国新闻网",
+      "published_at": "2026-12-15T19:05:08+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 5.8
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "上海： 力争虚拟电厂调节能力达到300万千瓦，成为新型电力系统的重要调节单元",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9Fcnp5dFpueDJhZ0JPSnZ6bUZDcHZsYVFTUTBKTHcxdm9QaHc4Umd3bVlHVFp4TnlnLXR3RGlfck55WlhWb2FEUmVvUQ?oc=5",
+      "source_name": "手机新浪网",
+      "published_at": "2026-12-15T18:02:48+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 6.84
+    }
+  ]
+}
