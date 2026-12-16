@@ -1,0 +1,247 @@
+{
+  "report_date": "2026-12-17",
+  "weekday": "星期四",
+  "report_number": 17,
+  "generated_at": "2026-12-17T07:23:41+08:00",
+  "cutoff_time": "2026-12-17 07:23",
+  "timezone": "Asia/Shanghai",
+  "headline": "算电协同与虚拟电厂运营模式受市场关注",
+  "verification_status": "公开来源取样 · Gemini 分析",
+  "executive_summary": "当前算力中心与新型电力系统协同、虚拟电厂长期运营模式成为行业重点议题，但相关商业机制与工程标准仍待实质性核验。候选线索显示产业界密集讨论算电协同及分布式光伏向源网荷储智转型，同时AI Agent工程评估机制持续演进。目前缺乏电网官方招投标及直接立项证据，各方仍处前瞻探讨与试点构想阶段。",
+  "keywords": [
+    "算电协同",
+    "虚拟电厂",
+    "源网荷储智",
+    "AI Agent",
+    "分布式光伏"
+  ],
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "research": {
+    "title": "算电协同背景下虚拟电厂与调度推演闭环演进路径",
+    "finding": "算力基础设施正从单纯负荷转向可调节的算电协同节点，分布式光伏亦朝虚拟电厂长期运营转变，促使电网侧急需建立统一的推演计算与量化评估机制。",
+    "buyer": "省级电网调度控制中心、大型智算中心运营商、独立售电及虚拟电厂聚合商。",
+    "reuse": "将高精度气象网格预报与电网省侧GIS一张图叠加，同步输入算力负载功耗与分布式光伏出力，形成气象-拓扑-负荷一体化数据图层。",
+    "gap": "缺乏标准化计算推演独立验收方案，以及面向AIDC算力负荷动态调配的电网即时响应结算规则。",
+    "next_check": "针对计算推演系统，设立黑盒离线评测集（基于S10 evals思路），比对故障推演精度；虚拟电厂侧开展AIDC毫秒级/分钟级负荷削峰响应实测。",
+    "risk": "算电协同收益无法覆盖算力集群因降频带来的业务损失，导致算力负荷参与调节意愿证伪。",
+    "source_ids": [
+      "S10"
+    ]
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S10",
+      "domain_id": "ai_tech",
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "source_name": "GitHub Blog",
+      "published_at": "2026-12-17T01:31:44+08:00",
+      "excerpt": "This step-by-step guide will help you make and improve the skills you use every day. The post How to use evals to make GitHub Copilot more effective appeared first on The GitHub Blog .",
+      "source_kind": "信源直链",
+      "age_hours": 5.87
+    },
+    {
+      "id": "S11",
+      "domain_id": "ai_tech",
+      "title": "DeepSeek Harness：连接模型与工程的 AI Agent 执行框架",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9MNmw5dE9FdHJYbG1hdXhkVGU2bDdMVkZHbE9hWEtjT0xkdVU2dHhsZzB5WG5LYmNGREJ1QjRMNTVjQlMzV29rYlR5YnJqMjBmZ1RGZlk2aWdhcGljNGxz?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-16T19:06:09+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.29
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "分布式光伏市场化下一程：源网荷储智、虚拟电厂长期运营",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSGktZUJFVlFIbjVGMUNIX25ETzFjajVuZGFEd1JZdVRYYnZPdWxOZHFxNWlYcTAwODh3VmFkTEUzUndvMzYzbVZyZjBPRDFXeWV5aWdKR0pObDJCOHhYcGdwSERrM2JVRGdzU2lNMlZVMHJaSENnbDlkUG9famFoTDFaWlRVQ1pP?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-16T16:07:17+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.27
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "行走中卫，看算电协同的“闽宁样板”",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE52SFlyUWVabVB5VEtqQ0w2emJjQXo0dHVzS1FMQ3QxZFFOcVl0eWt5cUg4dzRVS25FRGtpZzdaWDVEWm4xUXZmNnBPZjc?oc=5",
+      "source_name": "凤凰网",
+      "published_at": "2026-12-16T15:33:28+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.84
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "AI时代AIDC能源挑战 算电协同与绿电直连受关注",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBuRG92VE1PLUVCZ01JbWZaY2wwRjJJdGVMdHh0TXNUUER1TkEzd1JBMERWamw2U1FfRWZBbHhZbzBsSkt3YVNscUVKbjVnelBBRFVSUWhjVQ?oc=5",
+      "source_name": "天脉财经",
+      "published_at": "2026-12-16T13:30:30+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 17.89
+    }
+  ],
+  "news_items": [
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "分布式光伏市场化下一程：源网荷储智、虚拟电厂长期运营",
+      "published_at": "2026-12-16T16:07:17+08:00",
+      "published_date": "2026-12-16",
+      "event_date": "",
+      "source_id": "S16",
+      "source_name": "Sohu",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSGktZUJFVlFIbjVGMUNIX25ETzFjajVuZGFEd1JZdVRYYnZPdWxOZHFxNWlYcTAwODh3VmFkTEUzUndvMzYzbVZyZjBPRDFXeWV5aWdKR0pObDJCOHhYcGdwSERrM2JVRGdzU2lNMlZVMHJaSENnbDlkUG9famFoTDFaWlRVQ1pP?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "若分布式光伏加速向源网荷储智融合及虚拟电厂模式演进，将对配网台区平衡、聚合响应及分布式交易运营平台提出更严格的技术与商业要求。",
+      "risk": "仅为媒体观点探讨聚合线索，缺乏电网调度细则与具体项目试点证据，落地进度存在不确定性。",
+      "next_step": "核验国家电网或各省电力交易中心针对分布式光伏聚合参与调峰调频的准入细则。",
+      "id": "2026-12-17-N01"
+    },
+    {
+      "domain_id": "ai_tech",
+      "domain": "AI、科技、互联网及开源生态",
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "published_at": "2026-12-17T01:31:44+08:00",
+      "published_date": "2026-12-17",
+      "event_date": "",
+      "source_id": "S10",
+      "source_name": "GitHub Blog",
+      "source_url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "source_kind": "信源直链",
+      "info_tag": "信源直链",
+      "window": "24小时内",
+      "summary": "This step-by-step guide will help you make and improve the skills you use every day. The post How to use evals to make GitHub Copilot more effective appeared first on The GitHub Blog .",
+      "key_metrics": [],
+      "analysis": "GitHub提出利用evals（评估体系）提升Copilot等AI工具效能的实践指南，为工业垂直模型及Agent计算推演的量化验收提供了工程范式。",
+      "risk": "信源主要针对软件编码辅助场景，直接迁移至高可靠性要求的电网物理计算推演需额外安全验证。",
+      "next_step": "评估将该evals量化方法引入电网计算推演与模型验收测试体系的可行性。",
+      "id": "2026-12-17-N02"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "行走中卫，看算电协同的“闽宁样板”",
+      "published_at": "2026-12-16T15:33:28+08:00",
+      "published_date": "2026-12-16",
+      "event_date": "",
+      "source_id": "S17",
+      "source_name": "凤凰网",
+      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE52SFlyUWVabVB5VEtqQ0w2emJjQXo0dHVzS1FMQ3QxZFFOcVl0eWt5cUg4dzRVS25FRGtpZzdaWDVEWm4xUXZmNnBPZjc?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "宁夏中卫展现算电协同“闽宁样板”，若其机制成熟，可为西南及西北新能源基地算力负荷互动提供跨区域消纳与调度参考。",
+      "risk": "属于区域新闻聚合线索，算电互动的具体调节功率容量、响应收益与电网调度规则未明确公开。",
+      "next_step": "查阅国网宁夏电力及当地能源主管部门关于算电协同示范试点的验收和监测数据。",
+      "id": "2026-12-17-N03"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "AI时代AIDC能源挑战 算电协同与绿电直连受关注",
+      "published_at": "2026-12-16T13:30:30+08:00",
+      "published_date": "2026-12-16",
+      "event_date": "",
+      "source_id": "S20",
+      "source_name": "天脉财经",
+      "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBuRG92VE1PLUVCZ01JbWZaY2wwRjJJdGVMdHh0TXNUUER1TkEzd1JBMERWamw2U1FfRWZBbHhZbzBsSkt3YVNscUVKbjVnelBBRFVSUWhjVQ?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "算力中心能耗提升倒逼算电协同与绿电直连技术探索，若形成有效负荷调节机制，可作为高质量可调节负荷接入电网虚拟电厂系统。",
+      "risk": "聚合报道未披露具体直连供电政策批复与技术调度规程，政策合规与跨网协调难度高。",
+      "next_step": "排查发改委或能源局关于数据中心绿电直连试点的正式批复文件。",
+      "id": "2026-12-17-N04"
+    },
+    {
+      "domain_id": "ai_tech",
+      "domain": "AI、科技、互联网及开源生态",
+      "title": "DeepSeek Harness：连接模型与工程的 AI Agent 执行框架",
+      "published_at": "2026-12-16T19:06:09+08:00",
+      "published_date": "2026-12-16",
+      "event_date": "",
+      "source_id": "S11",
+      "source_name": "CSDN",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9MNmw5dE9FdHJYbG1hdXhkVGU2bDdMVkZHbE9hWEtjT0xkdVU2dHhsZzB5WG5LYmNGREJ1QjRMNTVjQlMzV29rYlR5YnJqMjBmZ1RGZlk2aWdhcGljNGxz?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "DeepSeek Harness等Agent执行框架的推出，反映AI大模型向工业和调度工程闭环落地推进，有利于复杂系统自动决策及推演计算。",
+      "risk": "仅为工程框架发布线索，未证实其在电网调度或电力推演场景中的实际适配与安全性。",
+      "next_step": "跟进该框架在电力垂直领域工具链调用与推演计算的代码开源或适配评测。",
+      "id": "2026-12-17-N05"
+    }
+  ],
+  "opportunities": [
+    {
+      "project": "分布式光伏市场化下一程：源网荷储智、虚拟电厂长期运营",
+      "region": "待核验",
+      "owner": "待核验",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "虚拟电厂运营平台开发、配网台区分布式资源聚合调控。",
+      "source": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSGktZUJFVlFIbjVGMUNIX25ETzFjajVuZGFEd1JZdVRYYnZPdWxOZHFxNWlYcTAwODh3VmFkTEUzUndvMzYzbVZyZjBPRDFXeWV5aWdKR0pObDJCOHhYcGdwSERrM2JVRGdzU2lNMlZVMHJaSENnbDlkUG9famFoTDFaWlRVQ1pP?oc=5",
+      "source_id": "S16",
+      "source_kind": "聚合线索"
+    },
+    {
+      "project": "行走中卫，看算电协同的“闽宁样板”",
+      "region": "待核验",
+      "owner": "待核验",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "算力负荷柔性控制系统、算电互动调度推演与能量管理。",
+      "source": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE52SFlyUWVabVB5VEtqQ0w2emJjQXo0dHVzS1FMQ3QxZFFOcVl0eWt5cUg4dzRVS25FRGtpZzdaWDVEWm4xUXZmNnBPZjc?oc=5",
+      "source_id": "S17",
+      "source_kind": "聚合线索"
+    }
+  ],
+  "follow_up_items": [
+    {
+      "target": "分布式光伏市场化下一程：源网荷储智、虚拟电厂长期运营",
+      "stage": "建议跟踪",
+      "next_milestone": "关注国家发改委或国家电网关于分布式光伏入市交易及虚拟电厂聚合运营指引文件发布",
+      "priority": "中",
+      "source_id": "S16",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSGktZUJFVlFIbjVGMUNIX25ETzFjajVuZGFEd1JZdVRYYnZPdWxOZHFxNWlYcTAwODh3VmFkTEUzUndvMzYzbVZyZjBPRDFXeWV5aWdKR0pObDJCOHhYcGdwSERrM2JVRGdzU2lNMlZVMHJaSENnbDlkUG9famFoTDFaWlRVQ1pP?oc=5"
+    },
+    {
+      "target": "行走中卫，看算电协同的“闽宁样板”",
+      "stage": "建议跟踪",
+      "next_milestone": "追踪中卫算电协同试点的官方运行数据及电网调度并网细则公开",
+      "priority": "中",
+      "source_id": "S17",
+      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE52SFlyUWVabVB5VEtqQ0w2emJjQXo0dHVzS1FMQ3QxZFFOcVl0eWt5cUg4dzRVS25FRGtpZzdaWDVEWm4xUXZmNnBPZjc?oc=5"
+    }
+  ]
+}

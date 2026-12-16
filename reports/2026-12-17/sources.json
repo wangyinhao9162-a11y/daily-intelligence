@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-17",
+  "generated_at": "2026-12-17T07:23:41+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S10",
+      "domain_id": "ai_tech",
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "source_name": "GitHub Blog",
+      "published_at": "2026-12-17T01:31:44+08:00",
+      "excerpt": "This step-by-step guide will help you make and improve the skills you use every day. The post How to use evals to make GitHub Copilot more effective appeared first on The GitHub Blog .",
+      "source_kind": "信源直链",
+      "age_hours": 5.87
+    },
+    {
+      "id": "S11",
+      "domain_id": "ai_tech",
+      "title": "DeepSeek Harness：连接模型与工程的 AI Agent 执行框架",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9MNmw5dE9FdHJYbG1hdXhkVGU2bDdMVkZHbE9hWEtjT0xkdVU2dHhsZzB5WG5LYmNGREJ1QjRMNTVjQlMzV29rYlR5YnJqMjBmZ1RGZlk2aWdhcGljNGxz?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-16T19:06:09+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.29
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "分布式光伏市场化下一程：源网荷储智、虚拟电厂长期运营",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSGktZUJFVlFIbjVGMUNIX25ETzFjajVuZGFEd1JZdVRYYnZPdWxOZHFxNWlYcTAwODh3VmFkTEUzUndvMzYzbVZyZjBPRDFXeWV5aWdKR0pObDJCOHhYcGdwSERrM2JVRGdzU2lNMlZVMHJaSENnbDlkUG9famFoTDFaWlRVQ1pP?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-16T16:07:17+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.27
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "行走中卫，看算电协同的“闽宁样板”",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE52SFlyUWVabVB5VEtqQ0w2emJjQXo0dHVzS1FMQ3QxZFFOcVl0eWt5cUg4dzRVS25FRGtpZzdaWDVEWm4xUXZmNnBPZjc?oc=5",
+      "source_name": "凤凰网",
+      "published_at": "2026-12-16T15:33:28+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.84
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "AI时代AIDC能源挑战 算电协同与绿电直连受关注",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBuRG92VE1PLUVCZ01JbWZaY2wwRjJJdGVMdHh0TXNUUER1TkEzd1JBMERWamw2U1FfRWZBbHhZbzBsSkt3YVNscUVKbjVnelBBRFVSUWhjVQ?oc=5",
+      "source_name": "天脉财经",
+      "published_at": "2026-12-16T13:30:30+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 17.89
+    }
+  ]
+}
