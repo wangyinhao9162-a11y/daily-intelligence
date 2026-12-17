@@ -1,0 +1,17 @@
+{
+  "report_date": "2026-12-18",
+  "generated_at": "2026-12-18T07:24:05+08:00",
+  "generation": {
+    "provider": "rss",
+    "model": "",
+    "status": "research_only"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 2,
+    "candidates": 0,
+    "target": 5,
+    "fresh": 0
+  },
+  "sources": []
+}
