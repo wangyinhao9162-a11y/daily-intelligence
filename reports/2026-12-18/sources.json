@@ -1,17 +1,73 @@
 {
   "report_date": "2026-12-18",
-  "generated_at": "2026-12-18T07:24:05+08:00",
+  "generated_at": "2026-12-18T10:29:53+08:00",
   "generation": {
-    "provider": "rss",
-    "model": "",
-    "status": "research_only"
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "status": "analyzed"
   },
   "coverage": {
     "feeds_total": 9,
-    "feeds_ok": 2,
-    "candidates": 0,
+    "feeds_ok": 8,
+    "candidates": 20,
     "target": 5,
-    "fresh": 0
+    "fresh": 5
   },
-  "sources": []
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "银河证券：端侧应用迎新亮点，红利资产配置价值凸显丨券商晨会精选",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPZkI2WUlDb3BBUlFWNFhPRHVLeVpBUUdnVVZMU3pXaEhjd3F4c1Z1YS1pYVpxbE9ySlpRbnBHU1RLZHZ6bHVYLUo1Z0xfbUxueXVycXpQMndGUXRWRS1Tc3Z1WDI2TXA1ZlVQN2FOVlFNN3F2cHZkNWJUS19hWTRYb044RWMxSDhKTGkxdw?oc=5",
+      "source_name": "21财经",
+      "published_at": "2026-12-18T09:12:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 1.3
+    },
+    {
+      "id": "S06",
+      "domain_id": "ai_tech",
+      "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+      "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+      "source_name": "GitHub Blog",
+      "published_at": "2026-12-18T07:34:10+08:00",
+      "excerpt": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable. The post How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day appeared first on The GitHub Blog .",
+      "source_kind": "信源直链",
+      "age_hours": 2.93
+    },
+    {
+      "id": "S13",
+      "domain_id": "grid_digital",
+      "title": "湖南气象筑起“防冰屏障” 科技赋能护航电网安全运行",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE00VUlXUzRkcENVQlZBTDN5VGw3UkNMN1VfWnZMd21ta1dkZ2djR3BXTkEtZVNrN1p0ZTl2YV9DWTVKR09iR2V0ZzR0MkRDSXoxaFFwaXRqVkRkOWgtVm0yUDZCWQ?oc=5",
+      "source_name": "湖南红网",
+      "published_at": "2026-12-17T18:54:48+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.58
+    },
+    {
+      "id": "S14",
+      "domain_id": "vpp_energy",
+      "title": "协鑫能科旗下上海协鑫新能获虚拟电厂平台奖励超100万元_公司新闻",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1XcVNHYy0xQ1JHUElhdlR4V0I3blFISTRBTGhualhhMm9LeW9fbVZiWFFqRmpPWTVWQXNOSFB6SExWT1psbnYwb2VBTkxnT2xVMDZDRktzNVoyVHo3X0ctclhibzE?oc=5",
+      "source_name": "证券之星",
+      "published_at": "2026-12-18T09:56:12+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 0.56
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "广东公布第十四批列入虚拟电厂运营商目录企业名单",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4zeXIxVmlnclFaUFFuSklQYVllTUp0Q1ZkeHZJRTRnU2Rvdkk5U2lhcm14NVo0b0xOTzgtS3RtaFBXa3ZUdWxSd2dWbXNCSzMwNmpKSg?oc=5",
+      "source_name": "世纪新能源网",
+      "published_at": "2026-12-17T22:39:29+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.84
+    }
+  ]
 }
