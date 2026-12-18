@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-19",
+  "generated_at": "2026-12-19T07:23:55+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 22,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S09",
+      "domain_id": "ai_tech",
+      "title": "Adding custom CodeQL queries to Code Scanning",
+      "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+      "source_name": "GitHub Blog",
+      "published_at": "2026-12-19T00:00:00+08:00",
+      "excerpt": "Learn how to configure options in the advanced setup and add custom CodeQL queries. The post Adding custom CodeQL queries to Code Scanning appeared first on The GitHub Blog .",
+      "source_kind": "信源直链",
+      "age_hours": 7.4
+    },
+    {
+      "id": "S11",
+      "domain_id": "ai_tech",
+      "title": "1万个Agent上岗！AI三年创收25亿，年Token调用量超14万亿，TCL晒出AI成绩单",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE84U1Y4UWdJVEhaSllOT1pweVpDdTlxZTZDNmE2VE5Lby1vOUJPbk81c1h3UllYTVM2SDJKV3o1d04xRlB2a1ZoVg?oc=5",
+      "source_name": "智东西",
+      "published_at": "2026-12-18T19:00:37+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.39
+    },
+    {
+      "id": "S14",
+      "domain_id": "grid_digital",
+      "title": "科技托举，华为智护湘潭台区用电安稳",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9sbjd0UGctdjBzOWZPMmhVemlXSXZGMzVfTFdtMFFLY0Z0ZGdCZGxCdHFzSnFpaXFmUHpYSkdKT3dfVFhVdTRUT3BNOHFhQVpVUE9fZmdCYw?oc=5",
+      "source_name": "天脉财经",
+      "published_at": "2026-12-18T21:58:06+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.43
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "浙大网新(600797.SH)：目前没有算电协同项目收入_公司新闻_财经",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBZQ3V6Qk9lVkhoc25GV1BTekFJWHFrVGd0aGNpanRVMW9Vb3Jpa0RGc21jQlN0T1ppMVFSRENmV3N1c1ZEZDE5R2tTLW9nRDI1eTFIT3QwQmRzVi10ek5IVw?oc=5",
+      "source_name": "证券之星",
+      "published_at": "2026-12-18T19:55:13+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.48
+    },
+    {
+      "id": "S21",
+      "domain_id": "vpp_energy",
+      "title": "中兴通讯与南瑞继保等联合发布《面向园区的算电协同技术白皮书》：共探数字与能源融合新范式",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1yLWJMbm5QcVZyT3RndXpOWWxYWDU2YVlVMEtndkFHcU5ha2hwQy1kTGV0RXdQVUo0Ti1zQWNjd0N6blBjY3RNaEIweWcwckRXQS1vY0toQmxfU18wOWFJ?oc=5",
+      "source_name": "飞象网",
+      "published_at": "2026-12-18T16:08:23+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.26
+    }
+  ]
+}
