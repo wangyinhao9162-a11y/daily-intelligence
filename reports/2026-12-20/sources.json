@@ -1,0 +1,84 @@
+{
+  "report_date": "2026-12-20",
+  "generated_at": "2026-12-20T07:23:48+08:00",
+  "generation": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 18,
+    "target": 5,
+    "fresh": 4
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "五天三次“点名”股市，上证指数坚守3600点",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPS2FaanhaTEpSdUJNamZEOFRTeXNRazhXOHdxYzVDamhTSkVGRGt6REdKbENaQVB3OVd5TWpRX3UwUEY5U2NmYmt6TG5yOEIzV0l3NWZDei1yNEtXQm0yRHJCRER4dWMwNTJuLWhjXy04MEhWZEdkNHRnUDB1TlZwclFnUGNHMzFi?oc=5",
+      "source_name": "Sohu",
+      "published_at": "2026-12-19T13:18:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 18.1
+    },
+    {
+      "id": "S04",
+      "domain_id": "ai_tech",
+      "title": "GPT-6 Astra深度解析：从对话到操作的AI Agent范式转移",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5fQjZZNHRSYkwzT1dNemFMR1ZBWW5SRU5YVjBJNEh0dU9LSWFhRlM3bkxGZHhhREk4eVMtXzY0TUdNVkYyZU9WeWpDa29EOGlzVWdja3Z2VkVCSHE0VGww?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-19T23:04:51+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 8.32
+    },
+    {
+      "id": "S06",
+      "domain_id": "ai_tech",
+      "title": "Google推出自动微调Agent：不懂机器学习也能定制大模型，约5轮对话、不到1.5小时跑完",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAwVVB3MGs4YzYzNzdaS2ZwOHZLaVhqb09KbnZsaEx2VVo1SWVOdkI0TXdBMjhnVVJTMkpPZU9yUXdsZEJHQVNPX1R3MUFqcW9FeGF5d2Nn?oc=5",
+      "source_name": "BlockBeats",
+      "published_at": "2026-12-19T16:31:23+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.87
+    },
+    {
+      "id": "S12",
+      "domain_id": "vpp_energy",
+      "title": "苏青携手算电协同 京峰智算实现主体封顶",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9VM09lUUY4Y3M3TUNKMk1TUEswNVZRNGhPWjRYM3ZVaXJzSzJKS3pQMGQ5cWxBd3BwbTc5WENxVU9DX3ZqOHZibU1RWWJlWk5PajljSEx5S3EyUHZKYXl5RjYxRFRReHJITTVna0Y1WldPc0VP?oc=5",
+      "source_name": "青海新闻网",
+      "published_at": "2026-12-19T22:15:45+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.13
+    },
+    {
+      "id": "S14",
+      "domain_id": "vpp_energy",
+      "title": "科智咨询：中国算电协同产业投资研究报告2026",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZNE5HcG5RT1RrVWtDbGhwbUxmZ1YwdmJCellGbWhYM3o5Q3d5MWJFc2pZc0ZHdV9NLTRINXhkRTJIMlJicXBXemU2M19LajNraTctSW4xTXBFWXFTWnZoU1hGSXN6cW5nZ2hWR2pfQzVkM1ZoU0E?oc=5",
+      "source_name": "新浪财经",
+      "published_at": "2026-12-19T16:46:08+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.63
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "浙大网新：公司目前没有算电协同项目收入",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9ndVhLd3ZsR19YMmNKbnRwY0paTmpkR2h2OTNUNFBZZW1RREh2YUtGSE45cGtIbHJDYUZnYnA5U21CMV9IVVRrZUVnUjhiOHFtUnBWcQ?oc=5",
+      "source_name": "富途牛牛",
+      "published_at": "2026-12-19T08:22:25+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 23.02
+    }
+  ]
+}
