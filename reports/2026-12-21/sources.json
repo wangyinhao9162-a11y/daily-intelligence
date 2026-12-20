@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-21",
+  "generated_at": "2026-12-21T07:23:48+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 18,
+    "target": 5,
+    "fresh": 4
+  },
+  "sources": [
+    {
+      "id": "S04",
+      "domain_id": "ai_tech",
+      "title": "AI Agent可观测性：用追踪工具看清每一步执行轨迹",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9UeWVfN0ZSVE5wTWhBd0FXR2dxVWhfak90dTQ2TGlZUVFzU3pKS3N1cGRGUW9UUWRKNURaX2stTlc2YXIzRTM1dzVWWkpva041RTBQMzFtRzh6NlNieXdn?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-21T05:23:22+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 2.01
+    },
+    {
+      "id": "S07",
+      "domain_id": "ai_tech",
+      "title": "2026年AI行业五大关键趋势：从Agent落地到工程化重构",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9lVjM1TzNWN1g5Y0dsdlJiWVpsU1pTWk1NN01SLVpRX1huVWlIcU5FT0o0S3pLVWM3WHNhNTNoeGdVN1pOUlFkQWczMHJWMEtDb1NESVl0b0U3aGpHVVBn?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-20T21:28:45+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.92
+    },
+    {
+      "id": "S12",
+      "domain_id": "vpp_energy",
+      "title": "一边回购一边减资 圣元环保“瘦身”主业与试水算电协同",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxORS1nYVJ0bTQ5Qk1QV085QmZxMEIzNWVtbkhWS0szUUZLS1NiOWZfY01VNjRUR1NEd1Q3bGFMczBlbG1wdExUX0ZjVXhRdnp2Uk9FSjFwdHctLThBVXl5Ykh4elpiUzkzRGVabWR2bm9jZnZ5Ylk3Q3FoWjFTQnltUDVYMHpaeFdO?oc=5",
+      "source_name": "搜狐网",
+      "published_at": "2026-12-21T00:35:21+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 6.81
+    },
+    {
+      "id": "S14",
+      "domain_id": "vpp_energy",
+      "title": "聚焦川藏算电协同与词元经济新生态 第九届大数据应用实践大会将于12月22日在雅安举行",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA3aW45UTYxWG1GQXkzRFZWRDl5c0dkSHZTOWJZVFJfZDl0cjBLTjZ0LTFvMHRxem04M2xmVG1aTVlxZVBNNUUzU1JpSi1XNktKMUJOaDVaeXdRUDlyQzU1cjRiZkN4TEJoRGQzenppNA?oc=5",
+      "source_name": "央广网",
+      "published_at": "2026-12-20T17:18:14+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.09
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "最新财新周刊｜虚拟电厂提速",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE16Q01GTEtRQ0VnYlk4bzJKcEFTYmdxeXJ1Ymc2TnctSGF2LVkzV0NHR1pTZW1rYzRiZDFoRlJ2dTRKZEpmR1E4MFg3U0s4aC14ZkZ1aEFjTlNrUkpvZVAtQg?oc=5",
+      "source_name": "财新周刊",
+      "published_at": "2026-12-19T22:11:15+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 33.21
+    }
+  ]
+}
