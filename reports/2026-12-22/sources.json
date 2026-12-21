@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-22",
+  "generated_at": "2026-12-22T07:23:53+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S13",
+      "domain_id": "ai_tech",
+      "title": "Codex执行轨迹：让大模型Agent的每一步决策都可追踪",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE54Zl9NV1RqalIxVWY3djFQNmhXYkp2b2RNQ1VpbGt1S09aUktDdTBFZVlBaEExUl9MWkVhbUxaeU1rUVZEVWtOdjhZNjNSeDJZYzBtTm1oOXdMZmRpUDIw?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2026-12-22T00:11:54+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 7.2
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "广州市增城区宁西晟源 200MW/400MWh独立储能项目计划招标",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE51dFpSSThoTVoxZl83NVR1VmRPUjlBQUYtS212aUp6NWFPTnFSekNxRndoWkVXb0E0cGR5YWtUc25HUTZ3NXNpZ3kxZUVscWRCTTdxbg?oc=5",
+      "source_name": "世纪新能源网",
+      "published_at": "2026-12-21T23:24:33+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 7.99
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "南网能源：立足南方区域稳步推进虚拟电厂业务_公司新闻",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1VSUZ0SGZIUXNmVUNkQmV0NUNtNzhUcjNZZ2c3WE5CbmtKbWtQWjVmOS1uU21aazV2a0tpSWRYU004a1dWRlhaZkt0eElqcWFWNkZVRWtSaUNQb3UtdTZoWnBR?oc=5",
+      "source_name": "证券之星",
+      "published_at": "2026-12-21T22:00:38+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.39
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "内蒙古：预计“十五五”新能源装机年均增长30GW以上，实施1638个新型电网项目",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE54T0FURjNSVUtRYWFDMzJrYXBrN1FPMU1KcHVKVEgtaW9HR0k2Z3lqT1ZrZE9TTG44VHRMLUF1dnlRS05wX3FjX1ItUkxydGdfeUFRUkI4dkRNZVpUV2RvWU81eHUwUkgyVmg0Vm0xR0gtQQ?oc=5",
+      "source_name": "新浪网",
+      "published_at": "2026-12-21T21:50:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.56
+    },
+    {
+      "id": "S21",
+      "domain_id": "vpp_energy",
+      "title": "国家能源局修订印发《电力并网运行管理规定》",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBsWk15aWUtZTlldURqNkpnYU9PUVR2Y0VXYWF6dEJsWjhqN09vTHJHVWExUU9Ybl9RNDJQLTlhNDhzbHM4ek41RThuQzJSWjlON1JTMXBkcjJleDFuTG5HWWNoSW4?oc=5",
+      "source_name": "中国煤炭资源网",
+      "published_at": "2026-12-21T16:32:20+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.86
+    }
+  ]
+}
