@@ -1,0 +1,268 @@
+{
+  "report_date": "2026-12-23",
+  "weekday": "星期三",
+  "report_number": 23,
+  "generated_at": "2026-12-23T07:23:46+08:00",
+  "cutoff_time": "2026-12-23 07:23",
+  "timezone": "Asia/Shanghai",
+  "headline": "雅安算电协同升温，配网数智化与A股回暖待核验",
+  "verification_status": "公开来源取样 · DeepSeek 分析",
+  "executive_summary": "今日主线证据偏弱：雅安算电协同联盟与配网设计数智化合作均只有聚合标题，尚无官方公告可核验主体、范围和进度。A股超4700只个股上涨同样来自聚合线索，不能直接外推电力设备或算力板块资金流向。相对可用的直链仅是GitHub可自改进数据分析智能体的实践，但与电网业务无直接关联。整体看，算电协同属区域产业动作，配网数智化属工具层合作；虚拟电厂规则、响应机制、交易与项目进度在本批候选中缺位。",
+  "keywords": [
+    "算电协同",
+    "配网数智化",
+    "虚拟电厂",
+    "数据分析智能体",
+    "A股"
+  ],
+  "generation": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "status": "analyzed"
+  },
+  "research": {
+    "title": "从电网一张图到可结算的能源运营",
+    "finding": "先统一资源、拓扑和表计，再验证资源在网络约束下的实际可调能力。最后把一次调用的申报、执行、计量和分账做成可复核的闭环。",
+    "buyer": "面向省地电网的数字化和调控部门，以及掌握园区负荷、充换电和储能资源的虚拟电厂运营商。",
+    "reuse": "省侧一张图和气象融合负责把设备、表计、天气与负荷预测对齐；计算推演负责容量校核、风险仿真和运行方式比较。两块分别验收，复用统一的资源编码。",
+    "gap": "核对表计映射、基线版本、分区聚合和结算时段。构网型储能另外验证暂态性能与并网测试，不能用可调容量代替。",
+    "next_check": "先拿一个资源包做端到端回放。对齐申报曲线、调度指令、实测电量和逐户账单，再决定扩容和收费模式。",
+    "risk": "签约容量与实际履约电量有不同口径。项目回报需要地方准入细则、真实调用和结算记录验证。",
+    "source_ids": []
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 22,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "A股三大指数集体收红 超4700只个股上涨",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQVU1fQUtYZXFSVmlWN0U5WkhiUWlScy0wY2ZTSERXd3lvdW9nMS16NHBqRkg0QmJOSU5TMTgzQWFUR0o3cnVHSV9WM0NMRmR4SkxqYk56QXdqZ242NXFSZXBSMHJyOHhRRTdTY1piQTUzZU5BZGdidmJMR3FtczROd3pB?oc=5",
+      "source_name": "新浪网",
+      "published_at": "2026-12-22T18:44:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.66
+    },
+    {
+      "id": "S12",
+      "domain_id": "ai_tech",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "source_name": "GitHub Blog",
+      "published_at": "2026-12-23T00:00:00+08:00",
+      "excerpt": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The GitHub Blog .",
+      "source_kind": "信源直链",
+      "age_hours": 7.4
+    },
+    {
+      "id": "S15",
+      "domain_id": "grid_digital",
+      "title": "浩辰软件携手特能博世 打造国产配网设计数智化新标杆",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9IWlRIODEyclRCOUppbGtQSzdUbTg0dC1oY210TVhXYlV2cHdidndzYjgxdHNGdl8wa1N1aVdwR0E3am54QTNNZ2FWNWNsbUs2NE9qeGZEMWY2dklic3o5WHFn?oc=5",
+      "source_name": "同花顺",
+      "published_at": "2026-12-22T17:37:15+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.78
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "共建算电协同新通道 四川雅安要推动川藏电力走廊变算力走廊",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPM0ZHWWRHZUhBeVZiOXRqZzZjRDFoUk9vaWNaWHpKMzRnYk5wYnRMUUVqOWk0MDRYNlFPX0ZjakIwOVRaM1QtODhWaHp0Um03cFJWWnkyX2tTQU9XUnFQZnRPUjlQMUhZXzhGdUJ1VGIxYlpfV0NHeVVCcHZnX1dLQ0x0MXBpYmpSWWVVVw?oc=5",
+      "source_name": "搜狐网",
+      "published_at": "2026-12-22T23:31:46+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 7.87
+    },
+    {
+      "id": "S22",
+      "domain_id": "vpp_energy",
+      "title": "川藏算电协同生态联盟成立，雅安接上“算电协同”新通道｜C视频",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBTZ0IwbmZ5QWU2T3pQVlZVVUNNZEVoZVJYSkVUM0ZOY1NDeFFCMTRGamZJN2M3bzQ2MzU4YXpQUG9pcjM1b1UtQWh6WkxWWVpTZ2ZKVW5CWjBaUG55b1Zv?oc=5",
+      "source_name": "四川在线",
+      "published_at": "2026-12-22T19:29:51+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.9
+    }
+  ],
+  "news_items": [
+    {
+      "domain_id": "grid_digital",
+      "domain": "电网一张图、计算推演及电网数字化",
+      "title": "浩辰软件携手特能博世 打造国产配网设计数智化新标杆",
+      "published_at": "2026-12-22T17:37:15+08:00",
+      "published_date": "2026-12-22",
+      "event_date": "",
+      "source_id": "S15",
+      "source_name": "同花顺",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9IWlRIODEyclRCOUppbGtQSzdUbTg0dC1oY210TVhXYlV2cHdidndzYjgxdHNGdl8wa1N1aVdwR0E3am54QTNNZ2FWNWNsbUs2NE9qeGZEMWY2dklic3o5WHFn?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "浩辰软件与特能博世合作指向国产配网设计数智化，可能影响配网台区设计、出图与数据贯通效率；但标题未披露产品、客户、合同或试点范围，暂不能判断对省侧一张图的接口价值。",
+      "risk": "聚合线索，仅标题可见，未见双方公告或官方采购、试点文件；“新标杆”为宣传性表述。",
+      "next_step": "查两家公司公告、官网及软件版本说明，核验是否服务国网或南网配网设计单位、是否提供台区级数据接口和试点名单。",
+      "id": "2026-12-23-N01"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "共建算电协同新通道 四川雅安要推动川藏电力走廊变算力走廊",
+      "published_at": "2026-12-22T23:31:46+08:00",
+      "published_date": "2026-12-22",
+      "event_date": "",
+      "source_id": "S16",
+      "source_name": "搜狐网",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPM0ZHWWRHZUhBeVZiOXRqZzZjRDFoUk9vaWNaWHpKMzRnYk5wYnRMUUVqOWk0MDRYNlFPX0ZjakIwOVRaM1QtODhWaHp0Um03cFJWWnkyX2tTQU9XUnFQZnRPUjlQMUhZXzhGdUJ1VGIxYlpfV0NHeVVCcHZnX1dLQ0x0MXBpYmpSWWVVVw?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "雅安提出推动川藏电力走廊变算力走廊，指向算力设施与电力通道协同，可能带来区域负荷预测、绿电交易和可调负荷服务需求；标题未披露项目、规则、投资或业主。",
+      "risk": "聚合线索，仅标题可见，无官方文件或项目清单；不能据此推断虚拟电厂交易机制或规模。",
+      "next_step": "检索雅安市政府、发改委及电网公司发布，核实算电协同项目清单、联盟成员、接入与调度安排。",
+      "id": "2026-12-23-N02"
+    },
+    {
+      "domain_id": "market",
+      "domain": "A股市场、投资机会及宏观政策",
+      "title": "A股三大指数集体收红 超4700只个股上涨",
+      "published_at": "2026-12-22T18:44:00+08:00",
+      "published_date": "2026-12-22",
+      "event_date": "",
+      "source_id": "S01",
+      "source_name": "新浪网",
+      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQVU1fQUtYZXFSVmlWN0U5WkhiUWlScy0wY2ZTSERXd3lvdW9nMS16NHBqRkg0QmJOSU5TMTgzQWFUR0o3cnVHSV9WM0NMRmR4SkxqYk56QXdqZ242NXFSZXBSMHJyOHhRRTdTY1piQTUzZU5BZGdidmJMR3FtczROd3pB?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [
+        "超4700只个股上涨"
+      ],
+      "analysis": "A股主要指数收红、上涨个股面较广，可作为风险偏好回暖的背景，但标题未提供电力设备、算力或公用事业板块数据，不能直接推导电网与综合能源订单或估值变化。",
+      "risk": "仅聚合线索且无摘要，指数与个股数据未经核验；与电网、虚拟电厂无直接业务关联。",
+      "next_step": "核对交易所或权威媒体收盘数据，并单独检索电网设备、配网自动化、虚拟电厂概念板块成交与公告。",
+      "id": "2026-12-23-N03"
+    },
+    {
+      "domain_id": "ai_tech",
+      "domain": "AI、科技、互联网及开源生态",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "published_at": "2026-12-23T00:00:00+08:00",
+      "published_date": "2026-12-23",
+      "event_date": "",
+      "source_id": "S12",
+      "source_name": "GitHub Blog",
+      "source_url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "source_kind": "信源直链",
+      "info_tag": "信源直链",
+      "window": "24小时内",
+      "summary": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The GitHub Blog .",
+      "key_metrics": [],
+      "analysis": "GitHub博客称其内部数据分析智能体可在请求之间学习，并称这是迈向自改进分析智能体的第一步；该思路可借鉴到电网数据分析、模型迭代和Agent运维，但材料未涉及电力场景。",
+      "risk": "唯一信源直链，但仅有摘要；未披露方法、数据权限、评估指标或生产效果，不能视为已核验的电网AI能力。",
+      "next_step": "通读全文，提取学习机制、评测方式、人工审核与数据隔离设计，再评估是否适用于调度数据或配网台区分析。",
+      "id": "2026-12-23-N04"
+    },
+    {
+      "domain_id": "vpp_energy",
+      "domain": "虚拟电厂、综合能源及新型电力系统",
+      "title": "川藏算电协同生态联盟成立，雅安接上“算电协同”新通道｜C视频",
+      "published_at": "2026-12-22T19:29:51+08:00",
+      "published_date": "2026-12-22",
+      "event_date": "",
+      "source_id": "S22",
+      "source_name": "四川在线",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBTZ0IwbmZ5QWU2T3pQVlZVVUNNZEVoZVJYSkVUM0ZOY1NDeFFCMTRGamZJN2M3bzQ2MzU4YXpQUG9pcjM1b1UtQWh6WkxWWVpTZ2ZKVW5CWjBaUG55b1Zv?oc=5",
+      "source_kind": "聚合线索",
+      "info_tag": "聚合线索",
+      "window": "24小时内",
+      "summary": "",
+      "key_metrics": [],
+      "analysis": "川藏算电协同生态联盟成立，可作为跟踪四川算电协同项目进度的线索；对虚拟电厂而言，关键看联盟是否包含可调负荷、储能和交易主体，但标题未披露成员与治理机制。",
+      "risk": "聚合线索加视频标题，未提供联盟章程、成员名单或项目进度，成立时间和层级待核验。",
+      "next_step": "查雅安官方发布和联盟首批成员名单，确认是否有电网调度、负荷聚合商、储能及交易机构参与。",
+      "id": "2026-12-23-N05"
+    }
+  ],
+  "opportunities": [
+    {
+      "project": "共建算电协同新通道 四川雅安要推动川藏电力走廊变算力走廊",
+      "region": "四川雅安",
+      "owner": "待核验",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "算电协同，关注负荷预测、绿电交易与可调负荷机制",
+      "source": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPM0ZHWWRHZUhBeVZiOXRqZzZjRDFoUk9vaWNaWHpKMzRnYk5wYnRMUUVqOWk0MDRYNlFPX0ZjakIwOVRaM1QtODhWaHp0Um03cFJWWnkyX2tTQU9XUnFQZnRPUjlQMUhZXzhGdUJ1VGIxYlpfV0NHeVVCcHZnX1dLQ0x0MXBpYmpSWWVVVw?oc=5",
+      "source_id": "S16",
+      "source_kind": "聚合线索"
+    },
+    {
+      "project": "川藏算电协同生态联盟成立，雅安接上“算电协同”新通道｜C视频",
+      "region": "待核验",
+      "owner": "待核验",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "生态联盟，待核成员、项目清单与电网接入安排",
+      "source": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBTZ0IwbmZ5QWU2T3pQVlZVVUNNZEVoZVJYSkVUM0ZOY1NDeFFCMTRGamZJN2M3bzQ2MzU4YXpQUG9pcjM1b1UtQWh6WkxWWVpTZ2ZKVW5CWjBaUG55b1Zv?oc=5",
+      "source_id": "S22",
+      "source_kind": "聚合线索"
+    },
+    {
+      "project": "浩辰软件携手特能博世 打造国产配网设计数智化新标杆",
+      "region": "待核验",
+      "owner": "待核验",
+      "stage": "待原文核验",
+      "budget": "待核验",
+      "tier_code": "C",
+      "tier": "C类 · 待跟踪线索",
+      "fit": "配网设计工具，待核客户、产品与试点",
+      "source": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9IWlRIODEyclRCOUppbGtQSzdUbTg0dC1oY210TVhXYlV2cHdidndzYjgxdHNGdl8wa1N1aVdwR0E3am54QTNNZ2FWNWNsbUs2NE9qeGZEMWY2dklic3o5WHFn?oc=5",
+      "source_id": "S15",
+      "source_kind": "聚合线索"
+    }
+  ],
+  "follow_up_items": [
+    {
+      "target": "共建算电协同新通道 四川雅安要推动川藏电力走廊变算力走廊",
+      "stage": "建议跟踪",
+      "next_milestone": "雅安官方发布算电协同项目清单或联盟成员名单",
+      "priority": "高",
+      "source_id": "S16",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPM0ZHWWRHZUhBeVZiOXRqZzZjRDFoUk9vaWNaWHpKMzRnYk5wYnRMUUVqOWk0MDRYNlFPX0ZjakIwOVRaM1QtODhWaHp0Um03cFJWWnkyX2tTQU9XUnFQZnRPUjlQMUhZXzhGdUJ1VGIxYlpfV0NHeVVCcHZnX1dLQ0x0MXBpYmpSWWVVVw?oc=5"
+    },
+    {
+      "target": "川藏算电协同生态联盟成立，雅安接上“算电协同”新通道｜C视频",
+      "stage": "建议跟踪",
+      "next_milestone": "联盟章程、首批成员及项目进度披露",
+      "priority": "高",
+      "source_id": "S22",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBTZ0IwbmZ5QWU2T3pQVlZVVUNNZEVoZVJYSkVUM0ZOY1NDeFFCMTRGamZJN2M3bzQ2MzU4YXpQUG9pcjM1b1UtQWh6WkxWWVpTZ2ZKVW5CWjBaUG55b1Zv?oc=5"
+    },
+    {
+      "target": "浩辰软件携手特能博世 打造国产配网设计数智化新标杆",
+      "stage": "建议跟踪",
+      "next_milestone": "浩辰软件或特能博世公告、官网案例及试点名单",
+      "priority": "中",
+      "source_id": "S15",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9IWlRIODEyclRCOUppbGtQSzdUbTg0dC1oY210TVhXYlV2cHdidndzYjgxdHNGdl8wa1N1aVdwR0E3am54QTNNZ2FWNWNsbUs2NE9qeGZEMWY2dklic3o5WHFn?oc=5"
+    }
+  ]
+}

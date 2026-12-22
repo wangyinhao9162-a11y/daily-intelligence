@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-23",
+  "generated_at": "2026-12-23T07:23:46+08:00",
+  "generation": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 22,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "A股三大指数集体收红 超4700只个股上涨",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQVU1fQUtYZXFSVmlWN0U5WkhiUWlScy0wY2ZTSERXd3lvdW9nMS16NHBqRkg0QmJOSU5TMTgzQWFUR0o3cnVHSV9WM0NMRmR4SkxqYk56QXdqZ242NXFSZXBSMHJyOHhRRTdTY1piQTUzZU5BZGdidmJMR3FtczROd3pB?oc=5",
+      "source_name": "新浪网",
+      "published_at": "2026-12-22T18:44:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.66
+    },
+    {
+      "id": "S12",
+      "domain_id": "ai_tech",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "source_name": "GitHub Blog",
+      "published_at": "2026-12-23T00:00:00+08:00",
+      "excerpt": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The GitHub Blog .",
+      "source_kind": "信源直链",
+      "age_hours": 7.4
+    },
+    {
+      "id": "S15",
+      "domain_id": "grid_digital",
+      "title": "浩辰软件携手特能博世 打造国产配网设计数智化新标杆",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9IWlRIODEyclRCOUppbGtQSzdUbTg0dC1oY210TVhXYlV2cHdidndzYjgxdHNGdl8wa1N1aVdwR0E3am54QTNNZ2FWNWNsbUs2NE9qeGZEMWY2dklic3o5WHFn?oc=5",
+      "source_name": "同花顺",
+      "published_at": "2026-12-22T17:37:15+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.78
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "共建算电协同新通道 四川雅安要推动川藏电力走廊变算力走廊",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPM0ZHWWRHZUhBeVZiOXRqZzZjRDFoUk9vaWNaWHpKMzRnYk5wYnRMUUVqOWk0MDRYNlFPX0ZjakIwOVRaM1QtODhWaHp0Um03cFJWWnkyX2tTQU9XUnFQZnRPUjlQMUhZXzhGdUJ1VGIxYlpfV0NHeVVCcHZnX1dLQ0x0MXBpYmpSWWVVVw?oc=5",
+      "source_name": "搜狐网",
+      "published_at": "2026-12-22T23:31:46+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 7.87
+    },
+    {
+      "id": "S22",
+      "domain_id": "vpp_energy",
+      "title": "川藏算电协同生态联盟成立，雅安接上“算电协同”新通道｜C视频",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBTZ0IwbmZ5QWU2T3pQVlZVVUNNZEVoZVJYSkVUM0ZOY1NDeFFCMTRGamZJN2M3bzQ2MzU4YXpQUG9pcjM1b1UtQWh6WkxWWVpTZ2ZKVW5CWjBaUG55b1Zv?oc=5",
+      "source_name": "四川在线",
+      "published_at": "2026-12-22T19:29:51+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.9
+    }
+  ]
+}
