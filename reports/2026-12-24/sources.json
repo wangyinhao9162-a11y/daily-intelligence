@@ -1,0 +1,73 @@
+{
+  "report_date": "2026-12-24",
+  "generated_at": "2026-12-24T07:23:52+08:00",
+  "generation": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "status": "analyzed"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 5,
+    "fresh": 5
+  },
+  "sources": [
+    {
+      "id": "S10",
+      "domain_id": "ai_tech",
+      "title": "刚刚，Kimi K3.1 Pro杀进全球前四，Agent第一",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1UUmZnTVJDdW5Za0NJNTNnNkcyTWVOck0zV29wak8xcVV6Mm1YWDI1X2lncUs3M3haQ3ZtY3ZKdU5PY0EzaDhUZHc2dExqQQ?oc=5",
+      "source_name": "36Kr",
+      "published_at": "2026-12-23T17:55:09+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.48
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "热词：“人工智能+” 挖掘“算电协同”“算水协同”潜能",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5vQU1MRTVaUmd1NUsxRFhtQjdVNV9fVlVDNFlNUmdsX3Nzc0NpdHBESGNhWWE0aDhvNFFlaEVROEYyeUFSNEhrVWZqNGRZQQ?oc=5",
+      "source_name": "川观新闻",
+      "published_at": "2026-12-23T23:41:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 7.71
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "算电协同，从舱开始！天合智算SST电力预制舱重磅发布",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1TMmh2RmdyamZ6NUJtN0gxSXk1SXpLZ0tvZEtlM2JuUlNzV014WFF0clpHYjlQYVBpYU5UOGJReVRHQmM3dFhZX3BsMk1aaFdXRl9jWg?oc=5",
+      "source_name": "世纪新能源网",
+      "published_at": "2026-12-23T23:20:38+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 8.05
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "中电储能联合高校院所共建内蒙古自治区首个算电协同调控重点实验室",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1adHFVOWtXc0pKYWFITnY3c21kV1JHNEJyWnh4eDFTVDAxNXdEaklnRnlHcURtbHdBTzJpTlBGWERYZGZ3TmpwWXVfLWh3NDZhYlJ1QmRpd1FjR0pp?oc=5",
+      "source_name": "国际太阳能光伏网",
+      "published_at": "2026-12-23T18:01:33+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.37
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "浙江中新电力扎实推进虚拟电厂建设 聚合分散资源赋能电网稳健运行",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaUlwdUVKWVUyZVdGRWJPRzRyVlE4a3Uxc0ktd2xaak91OWI3TlkwVGI1bEE4N192MG1rRktaZ3J2ZVdXeG9JRGs4RnVpd29HUjI4ZHJndFBNQnBVeENVVm1nVWxWZnczZkhDT29OM2d0OEFpLUo4UzNBNWhLd1ppcnRB?oc=5",
+      "source_name": "新华网浙江",
+      "published_at": "2026-12-23T16:10:28+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.22
+    }
+  ]
+}
