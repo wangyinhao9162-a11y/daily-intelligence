@@ -182,7 +182,9 @@ def render_report(data, settings):
             f'<p>GPT：{e(row["gpt_review"] or "尚未复核")}</p>'
             f'<p>原文摘录：{e(row["quote"] or row["excerpt"] or "缺少正文")}</p>'
             f'<p>冲突：{e(row["conflicts"])}</p><p>{e(row["final_conclusion"])}</p>'
-            f'<p>待办：{e(row["pending"])}</p></article>' for row in reviews
+            f'<p>待办：{e(row["pending"])}</p>'
+            + "".join(f'<p>独立信源：{source_link(other["url"], "信源直链", other["source_name"])} · {e(other["quote"])}</p>' for other in row.get("independent_sources", []))
+            + '</article>' for row in reviews
         )
         sections.append(("evidence-review", "双模型证据审核", 2, review_cards))
     followups = "".join(

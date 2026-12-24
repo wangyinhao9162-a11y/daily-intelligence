@@ -1,4 +1,4 @@
-# 每日投资 · 科技 · 能源产业情报 V4.3
+# 每日投资 · 科技 · 能源产业情报 V5.0
 
 [打开简报](https://wangyinhao9162-a11y.github.io/daily-intelligence/) · [历史归档](https://wangyinhao9162-a11y.github.io/daily-intelligence/reports/) · [Actions 运行记录](https://github.com/wangyinhao9162-a11y/daily-intelligence/actions)
 
@@ -18,7 +18,7 @@
 | --- | --- |
 | Secret `GEMINI_API_KEY` | Gemini API |
 | Secret `DEEPSEEK_API_KEY` | DeepSeek API |
-| Variable `REPORT_PROVIDER` | 首选生成后端，默认为 `gemini`，也可设为 `deepseek` |
+| Variable `REPORT_PROVIDER` | 首选生成后端，默认为 `deepseek`，也可设为 `deepseek` |
 | Variable `GEMINI_MODEL` | 默认为 `gemini-3.8-flash` |
 | Variable `DEEPSEEK_MODEL` | 默认为 `deepseek-flash` |
 
@@ -36,3 +36,10 @@ python scripts/validate_report.py
 python -m unittest discover -s tests -v
 python -m http.server 8000
 ```
+
+## V5.0 工作台
+
+- [产业情报工作台](https://wangyinhao9162-a11y.github.io/daily-intelligence/workbench.html) 提供省级地图、项目时间线、企业追踪、历史趋势和自动研判费用记录。
+- [智能助手](https://wangyinhao9162-a11y.github.io/daily-intelligence/assistant.html) 支持本地历史检索及授权 Worker 问答。
+- 可选 Secret `OPENAI_API_KEY` 用于 GPT 重点复核，缺少密钥时继续采集与生成。
+- [实施、测试与生产配置](V5-DELIVERY.md) 包含来源采集、安全、费用账本和 Worker 部署说明。

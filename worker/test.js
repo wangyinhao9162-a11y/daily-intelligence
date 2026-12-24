@@ -13,7 +13,7 @@ test('unauthorized request cannot call paid API',async()=>{
 });
 test('budget reserves before API and stops excess requests',async()=>{
  const values=new Map();
- const storage={get:async k=>values.get(k),put:async(k,v)=>values.set(k,v),transaction:async fn=>fn(storage)};
+ const storage={get:async k=>values.get(k),put:async(k,v)=>values.set(k,v),transaction:async fn=>fn(storage),list:async ({prefix})=>new Map([...values].filter(([k])=>k.startsWith(prefix)))};
  const budget=new Budget({storage},{OPENAI_API_KEY:'mock'});
  const original=globalThis.fetch;
  let calls=0;
@@ -27,5 +27,7 @@ test('budget reserves before API and stops excess requests',async()=>{
    const data=await result.json();assert.equal(data.answer,'mock answer');assert.equal(data.tokens,2000);
   }
   assert.equal(blocked,true);assert.ok(calls<10);
+  const ledger=await budget.fetch(new Request('https://internal/chat',{method:'POST',body:JSON.stringify({action:'ledger'})}));
+  const records=await ledger.json();assert.equal(records.records.length,calls);assert.ok(records.records.every(r=>r.status==='success'&&r.price.input===1));
  }finally{globalThis.fetch=original;}
 });

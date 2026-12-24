@@ -76,6 +76,13 @@ def main():
                     page.goto(f"{base}/workbench.html")
                     expect(page.locator("#status")).to_contain_text("归档实际记录")
                     expect(page.locator("#kpis .wb-kpi")).to_have_count(3)
+                    expect(page.locator("#province-map button")).to_have_count(34)
+                    page.locator("#province-map button").filter(has_text="四川").click()
+                    expect(page.locator("#province")).to_have_value("四川")
+                    page.locator("#province-map button").filter(has_text="四川").click()
+                    expect(page.locator("#province")).to_have_value("")
+                    expect(page.locator("#costs")).to_contain_text("模型调用")
+
                     page.locator("#query").fill("没有匹配的测试词")
                     expect(page.locator("#news")).to_contain_text("暂无匹配")
                     page.locator("#query").fill("")

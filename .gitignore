@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Locally collected source bodies, never republished verbatim.
+.cache/

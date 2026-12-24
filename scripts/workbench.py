@@ -1,9 +1,10 @@
 """Build a compact, public historical index from existing editions."""
 import json
-import hashlib
 from pathlib import Path
+import sqlite3
 from evidence import source_grade
-from collect_news import safe_url, title_key
+from collect_news import safe_url
+from project_identity import identity, update_project
 
 
 def build_index(base, entries):
@@ -25,10 +26,15 @@ def build_index(base, entries):
             title = row.get('project', '')
             if not url or not title:
                 continue
-            key = hashlib.sha256(title_key(title).encode()).hexdigest()[:16]
+            key = identity(row)
             project = projects.setdefault(key, {'id': key, 'timeline': []})
-            project.update({k: row.get(k, '待核验') for k in ('project', 'region', 'owner', 'stage', 'budget', 'fit', 'tier_code')})
-            project.update(date=day, url=url, grade=source_grade(row, config))
-            project['timeline'].append({'date': day, 'stage': project['stage'], 'url': url})
+            update_project(project, row, day, url, source_grade(row, config))
     data = {'editions': editions[::-1], 'news': news[::-1], 'projects': list(projects.values()), 'companies': [name for key, names in watchlist.items() if key.endswith('_entities') for name in names]}
+    db = base / 'data/intelligence.db'
+    data['model_usage'] = []
+    if db.is_file():
+        with sqlite3.connect(f'file:{db}?mode=ro', uri=True) as conn:
+            conn.row_factory = sqlite3.Row
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='model_usage'").fetchone():
+                data['model_usage'] = [dict(row) for row in conn.execute("SELECT day, requested_at, provider, model, scenario, input_tokens, cached_tokens, output_tokens, price_json, reserved_usd, cost_usd, status FROM model_usage ORDER BY requested_at DESC LIMIT 200")]
     (base / 'reports/workbench.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')

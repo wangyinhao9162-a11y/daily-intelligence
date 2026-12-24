@@ -21,3 +21,8 @@
 .wb-bar{height:10px;background:var(--pine);border-radius:4px;max-width:100%}.wb-muted{color:var(--muted)}
 .wb-message{white-space:pre-wrap;margin:10px 0}.wb-message a{overflow-wrap:anywhere}.wb-scroll{overflow-x:auto}
 @media(max-width:720px){.workspace-grid{grid-template-columns:1fr}.workspace{padding:16px 16px 100px}.masthead nav{flex-wrap:wrap}.workspace input,.workspace select{width:100%}}
+.province-map{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(9,auto);gap:5px;background:var(--surface);border:1px solid var(--rule);padding:12px;border-radius:12px;margin-bottom:12px}
+.workspace .province-tile{min-width:0;padding:6px 2px;min-height:42px;font-size:clamp(9px,1.4vw,14px);background:var(--wash);color:var(--ink);border-color:var(--rule);overflow-wrap:anywhere}
+.workspace .province-tile:not([data-count="0"]){background:var(--pine);color:var(--ivory)}
+.workspace .province-tile[aria-pressed="true"]{border:2px solid var(--gold);outline:2px solid var(--accent)}
+@media(max-width:480px){.province-map{gap:2px;padding:5px}.workspace .province-tile{font-size:9px;min-height:32px;padding:2px}}

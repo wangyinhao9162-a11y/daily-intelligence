@@ -44,3 +44,16 @@ $('chat').addEventListener('submit',event=>{event.preventDefault();const value=$
 $('suggestions').addEventListener('click',event=>{if(event.target.tagName==='BUTTON') ask(event.target.textContent);});
 $('retry').onclick=()=>ask(last);
 $('clear').onclick=()=>{if(!busy){history=[];last='';$('messages').replaceChildren();}};
+$('show-ledger').onclick = async () => {
+  const resultBox=$('chat-ledger');
+  resultBox.textContent='正在读取授权费用账本…';
+  try {
+    const endpoint=$('endpoint').value.trim();
+    if(!endpoint || new URL(endpoint).protocol!=='https:' || !$('token').value) throw Error('请先填写 HTTPS 服务地址和访问令牌');
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+$('token').value},body:JSON.stringify({action:'ledger'})});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error||'账本暂不可用');
+    resultBox.textContent=data.day+' · 剩余 $'+data.remaining.toFixed(6);
+    for(const record of data.records){const row=document.createElement('p');row.textContent=record.time+' · '+record.model+' · '+record.status+' · '+(record.cost===undefined?'预留 $'+record.reserved.toFixed(6):'费用 $'+record.cost.toFixed(6));resultBox.append(row);}
+  }catch(error){resultBox.textContent=error.message;}
+};
