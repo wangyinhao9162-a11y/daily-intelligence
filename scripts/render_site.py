@@ -4,6 +4,9 @@ import re
 from collections import Counter
 from datetime import date
 from html import escape
+from urllib.parse import urlsplit
+
+from collect_news import safe_url
 
 from workbench import build_index
 from review_store import STATUS_LABELS
@@ -104,7 +107,13 @@ def front_page(research):
 
 
 def source_link(url, kind, title):
-    text = "打开聚合线索" if kind == "聚合线索" else "打开信源"
+    url = safe_url(url)
+    if not url:
+        return "暂无可用链接"
+    if kind == "聚合线索" or urlsplit(url).hostname == "news.google.com":
+        text = "查看聚合报道"
+    else:
+        text = "查看原文"
     return (
         f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">'
         f'{text}<span class="visually-hidden">：{e(title)}（新窗口）</span>'
@@ -331,8 +340,6 @@ def rebuild_indexes(base, settings):
         raise ValueError("没有可供归档的简报")
 
     build_index(base, entries)
-    index_path = base / "reports/workbench.json"
-    audit_index = json.loads(index_path.read_text()) if index_path.is_file() else {}
     day, latest = entries[0]
     href = f"reports/{day}/index.html"
     schedule, recovery = settings["daily_schedule_time"], settings["daily_recovery_time"]
@@ -343,20 +350,20 @@ def rebuild_indexes(base, settings):
     title = latest.get("headline") or "最新一期产业简报"
     meta = f'{issue_date(day)} · 第 {e(latest.get("report_number", "—"))} 期'
     news = latest.get("news_items") or []
-    audit_by_url = {r.get("url"): r for r in audit_index.get("reviews", []) if r.get("date") == day}
-    audit_rows = list(audit_by_url.values())
-    audit_counts = Counter(r.get("status", "pending") for r in audit_rows)
     signals = []
     for key, label in DOMAIN_LABELS.items():
         item = next((row for row in news if domain_of(row) == key), None)
         if item:
             item_url = f'{href}#{e(item["id"])}' if item.get("domain_id") and item.get("id") else href
-            signal = (
+            source_name = item.get("source_name") or "未标注"
+            published_date = item.get("published_date") or (item.get("published_at") or "")[:10]
+            source = source_link(item.get("source_url"), item.get("source_kind"), item["title"])
+            details = " · ".join(e(value) for value in (source_name, published_date) if value)
+            signals.append(
+                f'<article class="card"><div class="meta"><span class="pill">{label}</span></div>'
                 f'<h3><a href="{item_url}">{e(item["title"])}</a></h3>'
-                f'<p class="muted">{e(item.get("source_name", ""))} · {e(item.get("published_date", ""))}</p>'
+                f'<div class="signal-source"><span>信源 {details}</span><span>{source}</span></div></article>'
             )
-            status = audit_by_url.get(item.get("source_url"), {}).get("status", "pending")
-            signals.append(f'<article class="card"><div class="meta"><span class="pill">{label}</span><span class="pill review-badge" data-review-status="{e(status)}">{e(STATUS_LABELS.get(status,"待审核"))}</span></div>{signal}</article>')
     kind = f" · {e(provider)}" if provider else ""
     research = latest.get("research") or BASE_RESEARCH
     lead = bounded_summary(report_summary(latest), 145) or research["finding"]
@@ -370,9 +377,8 @@ def rebuild_indexes(base, settings):
         <p class="lede">{e(lead)}</p>
       </div>
       <aside class="cover-judgment" aria-labelledby="cover-judgment-title">
-        <h2 id="cover-judgment-title">{"GPT 核心研判" if latest.get("gpt_final") else "初步判断 · 待 GPT 复核"}</h2>
+        <h2 id="cover-judgment-title">本期产业观察</h2>
         <p>{e(finding)}</p>
-        <p><a href="review.html">进入自动审核中心 →</a></p>
         <p class="cover-next"><strong>下一步核验</strong> {e(next_check)}</p>
       </aside>
       <div class="cover-actions">
@@ -386,12 +392,6 @@ def rebuild_indexes(base, settings):
         f'<small>本期收录 {len(news)} 条 · 首页精选 {len(signals)} 条</small></div>'
         f'<div class="signal-grid">{"".join(signals)}</div></section>' if signals else ""
     )
-    audit_section = (
-        f'<section><div class="section-head"><h2>今日 GPT 自动审核</h2><a href="review.html">查看审核中心 →</a></div>'
-        f'<div class="review-summary"><span>已审核 <strong>{sum(1 for r in audit_rows if r.get("reviewed_at") and r.get("status") in ("passed","warning","conflict"))}</strong></span>'
-        f'<span>通过 <strong>{audit_counts["passed"]}</strong></span><span>待核验 <strong>{sum(audit_counts[k] for k in ("pending","warning","manual_review","processing","failed"))}</strong></span>'
-        f'<span>模型分歧 <strong>{audit_counts["conflict"]}</strong></span></div></section>'
-    )
     opportunities = latest.get("opportunities") or []
     policy = [row for row in news if any(word in row["title"] for word in ("政策","办法","通知","规定","意见","规则"))]
     policy_items = "".join(f'<li><a href="{href}#{e(row.get("id",""))}">{e(row["title"])}</a></li>' for row in policy[:4])
@@ -401,7 +401,7 @@ def rebuild_indexes(base, settings):
         f'{cover}<div class="status"><strong>简报生成</strong> {e(published)} 北京时间{kind}'
         f'<p data-edition="{day}" data-generated-at="{e(generation_time)}" data-schedule="{e(schedule)}" '
         f'data-recovery="{e(recovery)}" role="status">每日 {e(schedule)} 计划触发，{e(recovery)} 补跑。</p></div>'
-        f'{policy_section}{signals_section}{audit_section}<section><div class="section-head"><h2>商业机会与企业追踪</h2><a href="workbench.html">查看历史项目与产业趋势 →</a></div>'
+        f'{signals_section}{policy_section}<section><div class="section-head"><h2>商业机会与企业追踪</h2><a href="workbench.html">查看历史项目与产业趋势 →</a></div>'
         f'{f"<ul>{opportunity_items}</ul>" if opportunity_items else "<p>本期暂无项目线索。</p>"}</section><section class="research-preview"><div class="section-head"><h2>专题图解</h2>'
         f'<a href="{href}{"#research" if latest.get("headline") else ""}">阅读全文中的专题</a></div>'
         f'{cover_figure()}</section>'
