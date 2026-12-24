@@ -178,9 +178,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const root = new URL('.', brand.href);
   const themeButton = nav.querySelector('[data-theme-toggle]');
   const links = [
-    ['index.html', '每日情报'], ['review.html', 'AI 自动审核'],
-    ['workbench.html', '产业情报工作台'], ['assistant.html', 'AI 研究助手'],
-    ['costs.html', '系统与成本中心']
+    ['index.html', '每日情报'], ['workbench.html', '产业情报工作台'],
+    ['reports/index.html', '历史归档']
   ].map(([path,label]) => {
     const a = document.createElement('a');
     a.href = new URL(path, root).href;
@@ -191,4 +190,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   brand.textContent = 'Daily Intelligence';
   nav.replaceChildren(...links, ...(themeButton ? [themeButton] : []));
+  const footer = document.querySelector('footer.footer');
+  const costUrl = new URL('costs.html', root).href;
+  if (footer && !Array.from(footer.querySelectorAll('a')).some(link => link.href === costUrl)) {
+    const link = document.createElement('a');
+    link.href = costUrl;
+    link.textContent = '系统与成本中心';
+    footer.append(' · ', link);
+  }
 });
