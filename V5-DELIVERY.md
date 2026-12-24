@@ -19,7 +19,7 @@
 - https://api-docs.deepseek.com/quick_start/pricing/
 
 ## Worker 部署
-在具有 Cloudflare 权限的账户中进入 worker 目录，使用 Wrangler 登录后执行 npx wrangler deploy；通过 npx wrangler secret put OPENAI_API_KEY 与 npx wrangler secret put ACCESS_TOKEN 配置服务端密钥，访问令牌应为高熵随机值。助手页输入 Worker HTTPS 地址及访问令牌。GPT 对话上限 $0.05/日，20 次；自动复核单次预约上限 $0.05。目前自动复核尚未配置 GitHub Secret 或持久化每日额度，因此不启用。原有定时任务保留。
+在具有 Cloudflare 权限的账户中进入 worker 目录，使用 Wrangler 登录后执行 npx wrangler deploy；通过 npx wrangler secret put OPENAI_API_KEY 与 npx wrangler secret put ACCESS_TOKEN 配置服务端密钥，访问令牌应为高熵随机值。管理员在 `assets/assistant.js` 中固定已核验的 Worker HTTPS 地址（`WORKER_ENDPOINT`），用户仅输入访问令牌；默认空地址关闭远程功能。GPT 对话上限 $0.05/日，20 次；自动复核单次预约上限 $0.05。目前自动复核尚未配置 GitHub Secret 或持久化每日额度，因此不启用。原有定时任务保留。
 
 ## 验收
 本地 Python 12 项、Worker Mock 3 项、现有浏览器回归和新增工作台及助手测试均通过（1440、390、320px Chromium）。无真实付费接口调用。生产密钥、Cloudflare Worker 实际授权、生产 GPT 联通及 Safari 真机待确认。原始日报与 SQLite 文件未改动。

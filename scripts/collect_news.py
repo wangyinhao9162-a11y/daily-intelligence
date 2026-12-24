@@ -12,6 +12,7 @@ from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
+from secure_http import authenticated_urlopen
 
 RETRYABLE = {408, 429, 500, 502, 503, 504}
 DEFAULT_MODELS = {"gemini": "gemini-3.8-flash", "deepseek": "deepseek-flash"}
@@ -211,7 +212,7 @@ def post_json(url, headers, body, sleep=time.sleep, attempts=3):
     for attempt in range(attempts):
         try:
             # A provider receives public feed evidence only. Keys stay in HTTP headers.
-            with urlopen(req, timeout=50) as response:
+            with authenticated_urlopen(req, timeout=50) as response:
                 return json.load(response)
         except HTTPError as exc:
             code = exc.code

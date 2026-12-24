@@ -1,6 +1,20 @@
 'use strict';
 const $ = id => document.getElementById(id);
 let history = [], last = '', busy = false;
+// Administrator-controlled, exact endpoint. Blank disables remote chat; never accept a user URL.
+const WORKER_ENDPOINT = ''; // Set only after deploying and reviewing the trusted Worker.
+function trustedEndpoint() {
+  if (!WORKER_ENDPOINT) return '';
+  const url = new URL(WORKER_ENDPOINT);
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) throw Error('管理员服务地址无效');
+  return url.href;
+}
+async function authorizedRequest(payload) {
+  const endpoint = trustedEndpoint();
+  if (!endpoint || !$('token').value) throw Error('GPT 服务未配置或未授权');
+  return fetch(endpoint, {method:'POST',redirect:'error',credentials:'omit',headers:{'Content-Type':'application/json','Authorization':'Bearer '+$('token').value},body:JSON.stringify(payload)});
+}
+if (!trustedEndpoint()) $('token').disabled = true;
 function message(role, text, sources = []) {
   const box = document.createElement('article'); box.className = 'wb-message wb-panel';
   const title = document.createElement('h3'); title.textContent = role;
@@ -27,11 +41,10 @@ async function ask(question) {
   try {
     const data = await fetch('reports/workbench.json').then(r => { if (!r.ok) throw Error('历史索引不可用'); return r.json(); });
     const rows = retrieve(data, question);
-    const endpoint = $('endpoint').value.trim();
+    const endpoint = trustedEndpoint();
     let answer = rows.length ? '历史资料检索结果，请结合原始信源核验。\n' + rows.map(r => r.date+' · '+r.title+'（信源 '+r.grade+' · '+(r.review_status==='passed'?'GPT 已审核':'待复核')+'）').join('\n') : '暂无匹配历史资料。';
     if (endpoint && $('token').value) {
-      if (new URL(endpoint).protocol !== 'https:') throw Error('服务地址必须使用 HTTPS');
-      const response = await fetch(endpoint, {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+$('token').value},body:JSON.stringify({question,history:history.slice(-4),evidence:rows.map(r=>({title:r.title,url:r.url,date:r.date,grade:r.grade,summary:r.summary,review_status:r.review_status,review_evidence:r.review_evidence,gpt_judgment:r.gpt_judgment}))})});
+      const response = await authorizedRequest({question,history:history.slice(-4),evidence:rows.map(r=>({title:r.title,url:r.url,date:r.date,grade:r.grade,summary:r.summary,review_status:r.review_status,review_evidence:r.review_evidence,gpt_judgment:r.gpt_judgment}))});
       const result = await response.json();
       if (!response.ok) throw Error(result.error || 'GPT 请求失败');
       answer = result.answer; $('usage').textContent = result.model+' · Token '+result.tokens+' · 费用 $'+result.cost.toFixed(6)+' · 今日剩余 $'+result.remaining.toFixed(6);
@@ -48,9 +61,7 @@ $('show-ledger').onclick = async () => {
   const resultBox=$('chat-ledger');
   resultBox.textContent='正在读取授权费用账本…';
   try {
-    const endpoint=$('endpoint').value.trim();
-    if(!endpoint || new URL(endpoint).protocol!=='https:' || !$('token').value) throw Error('请先填写 HTTPS 服务地址和访问令牌');
-    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+$('token').value},body:JSON.stringify({action:'ledger'})});
+    const response=await authorizedRequest({action:'ledger'});
     const data=await response.json();
     if(!response.ok)throw Error(data.error||'账本暂不可用');
     resultBox.textContent=data.day+' · 剩余 $'+data.remaining.toFixed(6);

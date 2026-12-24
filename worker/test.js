@@ -48,3 +48,10 @@ test('chat loads authoritative published review evidence instead of trusting bro
   assert.equal(response.status,200);assert.equal(modelCalls,1);assert.equal((await response.json()).answer,'mock review-backed reply');
  }finally{globalThis.fetch=previous;}
 });
+test('OpenAI request uses redirect error and does not follow a redirect',async()=>{
+ const values=new Map(), storage={get:async k=>values.get(k),put:async(k,v)=>values.set(k,v),transaction:async fn=>fn(storage)};
+ const budget=new Budget({storage},{OPENAI_API_KEY:'mock'});
+ const previous=globalThis.fetch;let calls=0;
+ globalThis.fetch=async(url,options)=>{calls++;assert.equal(url,'https://api.openai.com/v1/chat/completions');assert.equal(options.redirect,'error');throw new TypeError('redirect blocked');};
+ try{const response=await budget.fetch(new Request('https://internal/chat',{method:'POST',body:JSON.stringify({question:'test',evidence:[]})}));assert.equal(response.status,502);assert.equal(calls,1);}finally{globalThis.fetch=previous;}
+});

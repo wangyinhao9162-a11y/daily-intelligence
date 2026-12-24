@@ -7,7 +7,7 @@
 ## 自动发布
 
 - 每日按 `Asia/Shanghai` 时区 **07:23** 触发主流程，**08:17** 补跑。GitHub 排队及站点部署耗时会影响实际上线时间。
-- `main` 的日报工作流配置有更新时会额外出刊一次，用来尽早发现配置问题。Actions 运行标题会标明触发方式，日报提交本身不符合这次触发的路径条件。
+- 生产日报仅接受默认分支的定时或手动触发；工作流变更不再自动触发付费 API。PR 检查只使用 Mock。
 - 日报生成、提交和线上核对串行执行。已有完整一期时直接核对 Pages。只有信源速览时，补跑会尝试补齐模型分析并沿用期号。
 - 工作流维持现有从默认分支发布的 Pages 配置。它会核对线上日期和生成时间，发现旧版时请求 Pages 重建，持续未更新时在 Actions 中标记失败。
 - Actions 的 **Daily Intelligence → Run workflow** 可立即补跑。选中 **重做今天已发布的简报** 可主动更新当天已完成的版本。
@@ -46,4 +46,6 @@ python -m http.server 8000
 
 ## V5.1 自动审核
 
-自动重点审核与最终研判使用 OpenAI API，须配置仓库 Secret。未配置时保留初筛并标注待审核。辅助聊天维持独立 Worker 及 $0.05 每日额度。自动审核中心位于 `review.html`，完整开发验收见 [V5.1 交付报告](V5.1-DELIVERY.md)。
+自动重点审核与最终研判使用 OpenAI API，须配置 `daily-models` Environment Secret。未配置时保留初筛并标注待审核。辅助聊天维持独立 Worker 及 $0.05 每日额度。自动审核中心位于 `review.html`，完整开发验收见 [V5.1 交付报告](V5.1-DELIVERY.md)。
+
+安全加固、管理员待办及测试证据见 [API Key 安全加固](SECURITY-HARDENING.md)。交互助手默认关闭远程服务；管理员须先审核并固定 `assets/assistant.js` 中的 `WORKER_ENDPOINT`，用户不再能够输入自定义服务地址。

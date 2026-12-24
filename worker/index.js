@@ -64,7 +64,7 @@ export class Budget {
     });
     if(!accepted)return json({error:"今日预算或调用次数已达上限"},429);
     try{
-      const response=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+this.env.OPENAI_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({model:MODEL,messages:[{role:"user",content:prompt}],max_completion_tokens:MAX_OUTPUT,reasoning_effort:"low"}),signal:AbortSignal.timeout(45000)});
+      const response=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+this.env.OPENAI_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({model:MODEL,messages:[{role:"user",content:prompt}],max_completion_tokens:MAX_OUTPUT,reasoning_effort:"low"}),redirect:"error",signal:AbortSignal.timeout(45000)});
       if(!response.ok){await this.ctx.storage.put(requestId,{...record,status:"failed_or_unknown"});return json({error:"模型暂不可用"},502);}
       const data=await response.json(), usage=data.usage;
       if(!usage||!Number.isInteger(usage.prompt_tokens)||!Number.isInteger(usage.completion_tokens)){await this.ctx.storage.put(requestId,{...record,status:"usage_missing"});return json({error:"模型未返回计费记录"},502);}

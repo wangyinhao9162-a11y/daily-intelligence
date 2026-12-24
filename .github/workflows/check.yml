@@ -12,15 +12,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
-      - run: node --check assets/briefing.js && node --check assets/workbench.js && node --check assets/assistant.js && node --check assets/review.js && node tests/simulator.test.js && node --test worker/test.js
+      - run: node --check assets/briefing.js && node --check assets/workbench.js && node --check assets/assistant.js && node --check assets/review.js && node tests/simulator.test.js && node --test worker/test.js tests/assistant_security.test.js
       - name: Validate checked-in site
         run: |
           python scripts/run_daily.py --rebuild-index

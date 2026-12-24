@@ -3,7 +3,8 @@ import hashlib
 import json
 import os
 import re
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from secure_http import authenticated_urlopen as urlopen
 
 from article_evidence import independent_evidence
 from evidence import review_record, source_grade
