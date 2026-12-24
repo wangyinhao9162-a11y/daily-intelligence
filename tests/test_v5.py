@@ -9,7 +9,7 @@ from evidence import source_grade, review_record, validate_batch
 class V5(unittest.TestCase):
     def test_source_grade_and_conflict(self):
         config = json.loads((ROOT/'config/sources.json').read_text())
-        source = {'url':'https://www.ndrc.gov.cn/example','excerpt':'采购公告金额100万元'}
+        source = {'url':'https://www.ndrc.gov.cn/example','excerpt':'采购公告金额100万元', 'article_status':'captured'}
         self.assertEqual(source_grade(source,config),'S')
         self.assertEqual(source_grade({'url':'https://www.ndrc.gov.cn.evil.com/'},config),'C')
         item = {'id':'N1','title':'采购公告','source_url':source['url']}

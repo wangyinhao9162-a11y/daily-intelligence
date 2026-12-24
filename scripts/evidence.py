@@ -21,7 +21,7 @@ def source_grade(row, config):
 def review_record(item, source, verdict, config):
     grade = source_grade(source, config)
     verdict = verdict if isinstance(verdict, dict) else {}
-    excerpt = source.get('excerpt', '')
+    excerpt = source.get('article_excerpt') or source.get('excerpt', '')
     quote = verdict.get('quote', '')
     supported = isinstance(quote, str) and bool(quote.strip()) and quote in excerpt
     conflicts = verdict.get('conflicts', [])
@@ -31,7 +31,7 @@ def review_record(item, source, verdict, config):
     if requested == 'D':
         level = 'D'
     elif supported and grade in ('S', 'A') and not conflicts and requested in ('A', 'B'):
-        level = requested
+        level = requested if source.get('article_status') == 'captured' else 'B'
     elif supported and grade == 'B' and not conflicts and requested in ('A', 'B'):
         level = 'C'  # independent evidence still required
     return {'news_id': item['id'], 'title': item['title'], 'url': item['source_url'],

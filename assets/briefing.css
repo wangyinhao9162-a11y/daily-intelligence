@@ -1,72 +1,5 @@
-:root {
-  color-scheme: light;
-  --paper: #f6f9f7;
-  --paper-translucent: rgba(246, 249, 247, 0.86);
-  --surface: #ffffff;
-  --ink: #152421;
-  --muted: #435650;
-  --rule: #c5d6ce;
-  --field-border: #667b75;
-  --error: #932425;
-  --accent: #0c594e;
-  --grid-green: #128777;
-  --navigation: #0a5248;
-  --on-navigation: #ffffff;
-  --wash: #e8f4ed;
-  --figure: #f0f8f3;
-  --connector: #498276;
-  --positive: #932425;
-  --negative: #0e5c3e;
-  --serif: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  --mono: "SF Mono", ui-monospace, Consolas, monospace;
-}
-:root[data-theme=dark] {
-  color-scheme: dark;
-  --paper: #0f1715;
-  --paper-translucent: rgba(15, 23, 21, 0.84);
-  --surface: #182320;
-  --ink: #e6f0ec;
-  --muted: #b7cbc2;
-  --rule: #344a43;
-  --field-border: #6b8880;
-  --error: #f3ada8;
-  --accent: #7ad9c3;
-  --grid-green: #49b8a3;
-  --navigation: #7ad9c3;
-  --on-navigation: #0f1715;
-  --wash: #1f302b;
-  --figure: #1b2a25;
-  --connector: #77ad9d;
-  --positive: #f3ada8;
-  --negative: #8fd9b5;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) {
-    color-scheme: dark;
-    --paper: #0f1715;
-    --paper-translucent: rgba(15, 23, 21, 0.84);
-    --surface: #182320;
-    --ink: #e6f0ec;
-    --muted: #b7cbc2;
-    --rule: #344a43;
-    --field-border: #6b8880;
-    --error: #f3ada8;
-    --accent: #7ad9c3;
-    --grid-green: #49b8a3;
-    --navigation: #7ad9c3;
-    --on-navigation: #0f1715;
-    --wash: #1f302b;
-    --figure: #1b2a25;
-    --connector: #77ad9d;
-    --positive: #f3ada8;
-    --negative: #8fd9b5;
-  }
-}
-@media (prefers-contrast: more) {
-  :root { --rule: #5f756e; --field-border: #2c403a; }
-  :root[data-theme=dark] { --rule: #7a998f; --field-border: #9cb8af; }
-}
+@import url("theme.css?v=52");
+
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-padding-top: 4.5rem; }
@@ -366,10 +299,6 @@ input, select {
   .archive-card :is(h2, h3, p) { grid-column: 1; }
 }
 @media print {
-  :root, :root[data-theme=dark] {
-    color-scheme: light; --ink: #111; --muted: #333; --surface: #fff; --paper: #fff; --rule: #aaa;
-    --accent: #234c35; --figure: #fff; --wash: #f0f4f2; --connector: #777;
-  }
   .shell { width: 100%; }
   .skip-link, .topline nav, .edition-toolbar, .controls, .cover-actions, .edition-actions, .edition-exports, .footer { display: none; }
   section[hidden], article[hidden] { display: block !important; }

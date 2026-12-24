@@ -170,17 +170,25 @@ if (publication) {
 }
 document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
 
-// Keep immutable historical editions navigable from the V5 workbench.
+// Apply the common navigation to older reports without rewriting their archives.
 document.addEventListener('DOMContentLoaded', () => {
-  const nav = document.querySelector('.masthead nav');
+  const nav = document.querySelector('.masthead .topline > nav');
   const brand = document.querySelector('.masthead .brand');
   if (!nav || !brand) return;
   const root = new URL('.', brand.href);
-  for (const [path, label] of [['workbench.html', '情报工作台'], ['assistant.html', 'GPT 助手']]) {
-    const href = new URL(path, root).href;
-    if ([...nav.querySelectorAll('a')].some(a => a.href === href)) continue;
-    const link = document.createElement('a');
-    link.href = href; link.textContent = label;
-    nav.insertBefore(link, nav.querySelector('button'));
-  }
+  const themeButton = nav.querySelector('[data-theme-toggle]');
+  const links = [
+    ['index.html', '每日情报'], ['review.html', 'AI 自动审核'],
+    ['workbench.html', '产业情报工作台'], ['assistant.html', 'AI 研究助手'],
+    ['costs.html', '系统与成本中心']
+  ].map(([path,label]) => {
+    const a = document.createElement('a');
+    a.href = new URL(path, root).href;
+    a.textContent = label;
+    const here = location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname;
+    if (new URL(a.href).pathname === here) a.setAttribute('aria-current', 'page');
+    return a;
+  });
+  brand.textContent = 'Daily Intelligence';
+  nav.replaceChildren(...links, ...(themeButton ? [themeButton] : []));
 });

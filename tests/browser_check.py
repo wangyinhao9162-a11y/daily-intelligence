@@ -1,5 +1,6 @@
 """Exercise the published design and calculators at desktop and phone widths."""
 from functools import partial
+import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
@@ -76,11 +77,58 @@ def main():
                     page.goto(f"{base}/workbench.html")
                     expect(page.locator("#status")).to_contain_text("归档实际记录")
                     expect(page.locator("#kpis .wb-kpi")).to_have_count(3)
+                    expect(page.locator("#province-map button")).to_have_count(34)
+                    page.locator("#province-map button").filter(has_text="四川").click()
+                    expect(page.locator("#province")).to_have_value("四川")
+                    page.locator("#province-map button").filter(has_text="四川").click()
+                    expect(page.locator("#province")).to_have_value("")
+                    expect(page.get_by_role("link", name="系统与成本中心", exact=True)).to_be_visible()
+
                     page.locator("#query").fill("没有匹配的测试词")
                     expect(page.locator("#news")).to_contain_text("暂无匹配")
                     page.locator("#query").fill("")
                     page.locator("[data-theme-toggle]").click()
                     assert page.locator("html").get_attribute("data-theme") in ("dark", "light")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.goto(f"{base}/review.html")
+                    expect(page.locator("#review-status")).to_contain_text("最新归档")
+                    expect(page.locator("#review-kpis article")).to_have_count(7)
+                    expect(page.locator("#review-budget")).to_contain_text("研判剩余")
+                    expect(page.locator("#review-list article")).not_to_have_count(0)
+                    page.locator("#review-filter").select_option("passed")
+                    expect(page.locator("#review-list")).to_contain_text("暂无符合条件")
+                    page.reload()
+                    expect(page.locator("#review-list article")).not_to_have_count(0)
+                    page.locator("[data-theme-toggle]").click()
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    # The paid engine is mocked; verify UI persistence with a stable audit snapshot.
+                    fixture = json.loads((ROOT / "reports/workbench.json").read_text())
+                    sample = fixture["reviews"][0]
+                    sample.update(status="passed", reviewed_at="2026-12-24T10:00:00+08:00",
+                                  model="gpt-6.1-terra", quote="Mock 原文证据", excerpt="Mock 原文证据",
+                                  final_judgment="Mock 已审核判断", input_tokens=200, output_tokens=100,
+                                  cost_usd=0.0007)
+                    day = fixture["editions"][0]["date"]
+                    fixture["model_usage"] = [
+                        {"day":day,"provider":"openai","cost_usd":0.001,"reserved_usd":0.01,"input_tokens":200,"output_tokens":100},
+                        {"day":day,"provider":"deepseek","cost_usd":0.002}
+                    ]
+                    fixture["openai_cumulative_cost_usd"] = 0.009
+                    page.route("**/reports/workbench.json", lambda route: route.fulfill(json=fixture))
+                    page.reload()
+                    page.locator("#review-filter").select_option("passed")
+                    expect(page.locator("#review-list")).to_contain_text("Mock 已审核判断")
+                    expect(page.locator("#model-stats")).to_contain_text("DeepSeek 调用 1 次")
+                    expect(page.locator("#model-stats")).to_contain_text("GPT 输入 200 Token · GPT 输出 100 Token")
+                    expect(page.locator("#model-stats")).to_contain_text("累计费用 $0.009000 · 预算使用 2.5%")
+                    page.reload()
+                    expect(page.locator("#review-list")).to_contain_text("GPT 审核通过")
+                    page.unroute("**/reports/workbench.json")
+                    page.goto(f"{base}/costs.html")
+                    expect(page.locator("#cost-kpis article")).to_have_count(9)
+                    expect(page.locator("#cost-kpis")).to_contain_text("$0.050000")
+                    expect(page.locator("#cost-kpis")).to_contain_text("$0.040000")
+                    expect(page.locator("#cost-kpis")).to_contain_text("$0.010000")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     page.goto(f"{base}/assistant.html")
                     page.locator("#question").fill("虚拟电厂")
@@ -92,6 +140,21 @@ def main():
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     assert not errors, errors
                     page.close()
+                for mode in ("light", "dark"):
+                    phone = browser.new_page(viewport={"width": 390, "height": 844}, color_scheme=mode)
+                    expected = "rgb(16, 39, 32)" if mode == "dark" else "rgb(243, 240, 231)"
+                    for path in ("index.html", "review.html", "workbench.html", "assistant.html", "costs.html",
+                                 "reports/index.html", "reports/2026-12-24/index.html"):
+                        response = phone.goto(f"{base}/{path}")
+                        assert response.ok, path
+                        expect(phone.locator(".masthead nav a")).to_have_count(5)
+                        expect(phone.locator("html")).to_have_attribute("data-theme", mode)
+                        assert phone.evaluate("getComputedStyle(document.body).backgroundColor") == expected, path
+                        assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
+                    response = phone.goto(f"{base}/reports/2026-12-01/index.html")
+                    assert response.ok
+                    expect(phone.get_by_role("heading", name="每日投资·科技·能源简报", exact=True)).to_be_visible()
+                    phone.close()
                 browser.close()
         finally:
             server.shutdown()

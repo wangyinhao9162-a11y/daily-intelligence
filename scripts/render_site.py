@@ -6,6 +6,7 @@ from datetime import date
 from html import escape
 
 from workbench import build_index
+from review_store import STATUS_LABELS
 from research_sections import BASE_RESEARCH, compact_thesis, cover_figure, market_panel, research_panel, simulator
 
 DOMAIN_LABELS = {
@@ -48,7 +49,7 @@ def report_summary(data):
 def page(title, prefix, main, footer="", current="", issue=False):
     tools = f'<script defer src="{prefix}assets/simulator.js?v=5"></script>' if issue else ""
     nav = []
-    for key, path, label in (("home", "index.html", "首页"), ("archive", "reports/index.html", "历史归档"), ("workbench", "workbench.html", "情报工作台"), ("assistant", "assistant.html", "GPT 助手")):
+    for key, path, label in (("home", "index.html", "每日情报"), ("review", "review.html", "AI 自动审核"), ("workbench", "workbench.html", "产业情报工作台"), ("assistant", "assistant.html", "AI 研究助手"), ("costs", "costs.html", "系统与成本中心")):
         active = ' aria-current="page"' if key == current else ""
         nav.append(f'<a href="{prefix}{path}"{active}>{label}</a>')
     markup = f"""<!doctype html>
@@ -57,16 +58,16 @@ def page(title, prefix, main, footer="", current="", issue=False):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}｜每日产业情报</title>
-  <link rel="stylesheet" href="{prefix}assets/briefing.css?v=5">
-  <link rel="stylesheet" href="{prefix}assets/workbench.css?v=5">
-  <script defer src="{prefix}assets/briefing.js?v=5"></script>
+  <link rel="stylesheet" href="{prefix}assets/briefing.css?v=52">
+  <link rel="stylesheet" href="{prefix}assets/workbench.css?v=52">
+  <script defer src="{prefix}assets/briefing.js?v=52"></script>
   {tools}
 </head>
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="masthead">
   <div class="shell topline">
-    <a class="brand" href="{prefix}index.html">每日产业情报</a>
+    <a class="brand" href="{prefix}index.html">Daily Intelligence</a>
     <nav aria-label="站点导航">
       {"".join(nav)}
       <button type="button" class="button" data-theme-toggle aria-pressed="false">深色模式</button>
@@ -113,19 +114,28 @@ def source_link(url, kind, title):
 
 def news_card(item):
     excerpt = f'<p><strong>信源摘要</strong> {e(item["summary"])}</p>' if item["summary"] else ""
-    analysis = f'<p><strong>业务研判</strong> {e(item["analysis"])}</p>' if item["analysis"] else ""
+    analysis = f'<p><strong>初筛研判（待复核）</strong> {e(item["analysis"])}</p>' if item["analysis"] else ""
     metrics = "".join(f"<li>{e(metric)}</li>" for metric in item["key_metrics"])
     risk = f'<p><strong>核验与风险</strong> {e(item["risk"])}</p>' if item.get("risk") else ""
     action = f'<p><strong>跟进</strong> {e(item["next_step"])}</p>' if item.get("next_step") else ""
+    audit = STATUS_LABELS.get(item.get("review_status"), "待审核")
+    judgment = f'<p><strong>GPT 审核判断</strong> {e(item["gpt_final_judgment"])}</p>' if item.get("review_status") == "passed" and item.get("gpt_final_judgment") else ""
+    details = item.get("audit_details") or {}
+    audit_meta = " · ".join(e(details[k]) for k in ("review_grade", "relevance", "reviewed_at") if details.get(k))
+    audit_body = "".join(f"<p><strong>{label}</strong> {e(details[key])}</p>" for key,label in (
+        ("summary","复核摘要"),("business_value","商业价值"),("project_lead","项目线索"),("next_steps","后续跟踪")
+    ) if details.get(key))
+    facts = "".join(f"<p><strong>核心事实</strong> {e(fact.get('claim',''))} · {e(fact.get('quote',''))}</p>" for fact in (details.get("facts") or []))
+    audit_detail = f'<p class="muted">{audit_meta}</p>{audit_body}{facts}' if audit_meta else ""
     window = f"<span>{e(item['window'])}</span>" if item["window"] else ""
     return f"""
 <article class="news-entry" id="{e(item['id'])}">
   <div class="meta"><span class="pill">{e(DOMAIN_LABELS[item['domain_id']])}</span>
-    {window}<time datetime="{e(item['published_at'])}">{e(item['published_at'][:16].replace('T', ' '))}</time></div>
+    <span class="pill review-badge" data-review-status="{e(item.get('review_status', 'pending'))}">{e(audit)}</span>{window}<time datetime="{e(item['published_at'])}">{e(item['published_at'][:16].replace('T', ' '))}</time></div>
   <h3 tabindex="-1">{e(item['title'])}</h3>
   {excerpt}
   {f'<ul class="metrics">{metrics}</ul>' if metrics else ''}
-  {analysis}{risk}{action}
+  {analysis}{judgment}{audit_detail}{risk}{action}
   <div class="evidence">{e(item['source_name'])} · 信源 {e(item.get("source_grade", "待分级"))} · {e(item['source_kind'])} · {source_link(item['source_url'], item['source_kind'], item['title'])}</div>
 </article>
 """
@@ -138,16 +148,17 @@ def opportunity_panel(opportunities):
     controls = "".join(
         f'<button type="button" data-opportunity="{tier}" aria-pressed="{str(tier == "all").lower()}">{label} '
         f'({len(opportunities) if tier == "all" else counts[tier]})</button>'
-        for tier, label in (("all", "全部"), ("A", "A 采购"), ("B", "B 建设"), ("C", "C 待跟踪"))
+        for tier, label in (("all", "全部"), ("A", "A 采购"), ("B", "B 建设"), ("C", "C 待跟踪"), ("D", "D 已失效"))
     )
     cards = []
     labels = {"region": "地区", "owner": "业主", "stage": "阶段", "budget": "金额或规模"}
     for row in opportunities:
         fields = "".join(f'<div><dt>{label}</dt><dd>{e(row[key])}</dd></div>' for key, label in labels.items())
+        verification = {"verified":"已验证机会","invalid":"已失效项目"}.get(row.get("verification"), "待核验线索")
         fit = f'<p><strong>切入点</strong> {e(row["fit"])}</p>' if row["fit"] else ""
         cards.append(f"""
 <article class="card" data-tier="{e(row['tier_code'])}">
-  <div class="meta"><span class="pill">{e(row['tier'])}</span></div>
+  <div class="meta"><span class="pill">{e(row['tier'])}</span><span class="pill">{verification}</span></div>
   <h3>{e(row['project'])}</h3>
   <dl class="data-fields">{fields}</dl>
   {fit}
@@ -163,6 +174,8 @@ def render_report(data, settings):
     news = data["news_items"]
     sources = data.get("sources") or []
     research = data.get("research") or BASE_RESEARCH
+    if data.get("gpt_final"):
+        research = {**research, "finding": data["gpt_final"]["summary"]}
     coverage = data.get("coverage")
     news_content = ('<div class="news-grid">' + "".join(news_card(row) for row in news) + "</div>"
                     if news else '<p class="measure-note">新资讯待核验。本期先刊出独立研究与假设测算。</p>')
@@ -177,12 +190,14 @@ def render_report(data, settings):
     if reviews:
         review_cards = "".join(
             f'<article class="card"><h3>{e(row["title"])}</h3>'
-            f'<p>信源 {e(row["source_grade"])} · 审核 {e(row["review_grade"])}</p>'
+            f'<p>信源 {e(row["source_grade"])} · 证据 {e(row["review_grade"])} · {e(STATUS_LABELS.get(row.get("status"),"待审核"))}</p>'
             f'<p>DeepSeek：{e(row["deepseek_conclusion"])}</p>'
             f'<p>GPT：{e(row["gpt_review"] or "尚未复核")}</p>'
             f'<p>原文摘录：{e(row["quote"] or row["excerpt"] or "缺少正文")}</p>'
             f'<p>冲突：{e(row["conflicts"])}</p><p>{e(row["final_conclusion"])}</p>'
-            f'<p>待办：{e(row["pending"])}</p></article>' for row in reviews
+            f'<p>待办：{e(row["pending"])}</p>'
+            + "".join(f'<p>独立信源：{source_link(other["url"], "信源直链", other["source_name"])} · {e(other["quote"])}</p>' for other in row.get("independent_sources", []))
+            + '</article>' for row in reviews
         )
         sections.append(("evidence-review", "双模型证据审核", 2, review_cards))
     followups = "".join(
@@ -241,6 +256,7 @@ def render_report(data, settings):
     content = (
         f'{page_heading(data["headline"], meta, lead)}'
         f'<div class="issue-status"><span>{status}</span>{exports}</div>'
+        f'<p class="status">{e("GPT 核心研判已生成" if data.get("gpt_final") else "GPT 最终研判待复核 · 初筛内容保留")} · <a href="../../review.html">自动审核中心</a></p>'
         f'{analysis}{actions}{toolbar}{front_page(research)}{blocks}'
     )
     return page(data["headline"], "../../", content,
@@ -263,16 +279,17 @@ def render_markdown(data):
                   f"- 待核验：{research['next_check']}", f"- 风险：{research['risk']}", ""]
     for item in data["news_items"]:
         lines.extend([f"### {item['title']}", "",
-                      f"{item['domain']} · {item['window']} · [{item['source_name']}](<{item['source_url']}>)",
+                      f"{item['domain']} · {item['window']} · {STATUS_LABELS.get(item.get('review_status'), '待审核')} · [{item['source_name']}](<{item['source_url']}>)",
                       "", item["summary"], ""])
         lines.extend(f"- {metric}" for metric in item["key_metrics"])
-        for key, label in (("analysis", "业务研判"), ("risk", "核验与风险"), ("next_step", "跟进")):
+        for key, label in (("analysis", "初筛研判"), ("gpt_final_judgment", "GPT 审核判断"), ("risk", "核验与风险"), ("next_step", "跟进")):
             if item.get(key):
                 lines.extend(["", f"**{label}** {item[key]}", ""])
     if data["opportunities"]:
         lines.extend(["", "## 商业机会", ""])
     for row in data["opportunities"]:
-        lines.append(f"- [{row['project']}](<{row['source']}>) · {row['tier']} · {row['stage']} · {row['budget']}。{row['fit']}")
+        label = {"verified":"已验证机会","invalid":"已失效项目"}.get(row.get("verification"),"待核验线索")
+        lines.append(f"- [{row['project']}](<{row['source']}>) · {label} · {row['tier']} · {row['stage']} · {row['budget']}。{row['fit']}")
     if data["follow_up_items"]:
         lines.extend(["", "## 后续跟踪", ""])
     for row in data["follow_up_items"]:
@@ -314,6 +331,8 @@ def rebuild_indexes(base, settings):
         raise ValueError("没有可供归档的简报")
 
     build_index(base, entries)
+    index_path = base / "reports/workbench.json"
+    audit_index = json.loads(index_path.read_text()) if index_path.is_file() else {}
     day, latest = entries[0]
     href = f"reports/{day}/index.html"
     schedule, recovery = settings["daily_schedule_time"], settings["daily_recovery_time"]
@@ -324,6 +343,9 @@ def rebuild_indexes(base, settings):
     title = latest.get("headline") or "最新一期产业简报"
     meta = f'{issue_date(day)} · 第 {e(latest.get("report_number", "—"))} 期'
     news = latest.get("news_items") or []
+    audit_by_url = {r.get("url"): r for r in audit_index.get("reviews", []) if r.get("date") == day}
+    audit_rows = list(audit_by_url.values())
+    audit_counts = Counter(r.get("status", "pending") for r in audit_rows)
     signals = []
     for key, label in DOMAIN_LABELS.items():
         item = next((row for row in news if domain_of(row) == key), None)
@@ -333,11 +355,12 @@ def rebuild_indexes(base, settings):
                 f'<h3><a href="{item_url}">{e(item["title"])}</a></h3>'
                 f'<p class="muted">{e(item.get("source_name", ""))} · {e(item.get("published_date", ""))}</p>'
             )
-            signals.append(f'<article class="card"><div class="meta"><span class="pill">{label}</span></div>{signal}</article>')
+            status = audit_by_url.get(item.get("source_url"), {}).get("status", "pending")
+            signals.append(f'<article class="card"><div class="meta"><span class="pill">{label}</span><span class="pill review-badge" data-review-status="{e(status)}">{e(STATUS_LABELS.get(status,"待审核"))}</span></div>{signal}</article>')
     kind = f" · {e(provider)}" if provider else ""
     research = latest.get("research") or BASE_RESEARCH
     lead = bounded_summary(report_summary(latest), 145) or research["finding"]
-    finding = bounded_summary(research["finding"], 105) or research["finding"]
+    finding = (latest.get("gpt_final") or {}).get("summary") or bounded_summary(research["finding"], 105) or research["finding"]
     next_check = bounded_summary(research["next_check"], 100) or research["next_check"]
     cover = f"""
     <section class="cover" aria-labelledby="cover-title">
@@ -347,9 +370,9 @@ def rebuild_indexes(base, settings):
         <p class="lede">{e(lead)}</p>
       </div>
       <aside class="cover-judgment" aria-labelledby="cover-judgment-title">
-        <h2 id="cover-judgment-title">本期判断</h2>
+        <h2 id="cover-judgment-title">{"GPT 核心研判" if latest.get("gpt_final") else "初步判断 · 待 GPT 复核"}</h2>
         <p>{e(finding)}</p>
-        <p><a href="assistant.html">进入 GPT 智能助手 →</a></p>
+        <p><a href="review.html">进入自动审核中心 →</a></p>
         <p class="cover-next"><strong>下一步核验</strong> {e(next_check)}</p>
       </aside>
       <div class="cover-actions">
@@ -363,12 +386,23 @@ def rebuild_indexes(base, settings):
         f'<small>本期收录 {len(news)} 条 · 首页精选 {len(signals)} 条</small></div>'
         f'<div class="signal-grid">{"".join(signals)}</div></section>' if signals else ""
     )
+    audit_section = (
+        f'<section><div class="section-head"><h2>今日 GPT 自动审核</h2><a href="review.html">查看审核中心 →</a></div>'
+        f'<div class="review-summary"><span>已审核 <strong>{sum(1 for r in audit_rows if r.get("reviewed_at") and r.get("status") in ("passed","warning","conflict"))}</strong></span>'
+        f'<span>通过 <strong>{audit_counts["passed"]}</strong></span><span>待核验 <strong>{sum(audit_counts[k] for k in ("pending","warning","manual_review","processing","failed"))}</strong></span>'
+        f'<span>模型分歧 <strong>{audit_counts["conflict"]}</strong></span></div></section>'
+    )
+    opportunities = latest.get("opportunities") or []
+    policy = [row for row in news if any(word in row["title"] for word in ("政策","办法","通知","规定","意见","规则"))]
+    policy_items = "".join(f'<li><a href="{href}#{e(row.get("id",""))}">{e(row["title"])}</a></li>' for row in policy[:4])
+    opportunity_items = "".join(f'<li>{e(row.get("project",""))} · {e(row.get("tier","待核验"))}</li>' for row in opportunities[:4])
+    policy_section = f'<section><div class="section-head"><h2>重要政策</h2></div>{f"<ul>{policy_items}</ul>" if policy_items else "<p>本期暂无收录的政策动态。</p>"}</section>'
     body = (
         f'{cover}<div class="status"><strong>简报生成</strong> {e(published)} 北京时间{kind}'
         f'<p data-edition="{day}" data-generated-at="{e(generation_time)}" data-schedule="{e(schedule)}" '
         f'data-recovery="{e(recovery)}" role="status">每日 {e(schedule)} 计划触发，{e(recovery)} 补跑。</p></div>'
-        f'{signals_section}<section><div class="section-head"><h2>商业机会与企业追踪</h2><a href="workbench.html">查看历史项目与产业趋势 →</a></div>'
-        f'<p>本期项目线索 {len(latest.get("opportunities", []))} 条 · 新闻 {len(news)} 条</p></section><section class="research-preview"><div class="section-head"><h2>专题图解</h2>'
+        f'{policy_section}{signals_section}{audit_section}<section><div class="section-head"><h2>商业机会与企业追踪</h2><a href="workbench.html">查看历史项目与产业趋势 →</a></div>'
+        f'{f"<ul>{opportunity_items}</ul>" if opportunity_items else "<p>本期暂无项目线索。</p>"}</section><section class="research-preview"><div class="section-head"><h2>专题图解</h2>'
         f'<a href="{href}{"#research" if latest.get("headline") else ""}">阅读全文中的专题</a></div>'
         f'{cover_figure()}</section>'
         f'<section><div class="section-head"><h2>近期简报</h2><a href="reports/index.html">全部 {len(entries)} 期 →</a></div>'

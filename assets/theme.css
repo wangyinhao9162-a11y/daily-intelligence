@@ -1,0 +1,36 @@
+/* Brand primitives and semantic aliases shared by every edition and module. */
+:root {
+  color-scheme: light;
+  --forest: #183B32; --deep-forest: #102720; --ivory: #F3F0E7;
+  --soft-white: #FCFBF7; --gold: #C6A66B; --success: #36866B;
+  --warning: #C18A3A; --danger: #B65F54; --slate: #526C7A;
+  --pine: #3D6655; --paper: var(--ivory); --paper-translucent: var(--paper);
+  --surface: var(--soft-white); --ink: var(--deep-forest); --muted: #4D6157;
+  --accent: var(--forest); --rule: #D4D8CE; --field-border: #75867C;
+  --navigation: var(--forest); --on-navigation: var(--soft-white);
+  --error: #943F35; --grid-green: var(--forest); --wash: #E9E8DE;
+  --figure: var(--soft-white); --connector: var(--pine);
+  --positive: #943F35; --negative: var(--forest);
+  --status-good: #256751; --status-risk: #943F35;
+  --sans: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", serif;
+  --mono: ui-monospace, "SF Mono", Consolas, monospace;
+  --radius: 8px; --space: 1rem;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: var(--deep-forest); --surface: var(--forest);
+  --ink: var(--soft-white); --muted: #B9C9BE; --accent: var(--gold);
+  --rule: #426153; --field-border: #80998B; --navigation: var(--gold);
+  --on-navigation: var(--deep-forest); --error: #F3AAA1;
+  --grid-green: var(--gold); --wash: #203F35; --figure: var(--surface);
+  --connector: #9EB7A8; --positive: #F3AAA1; --negative: #A3D8B7;
+  --status-good: #9FD2B3; --status-risk: #F3AAA1;
+}
+
+@media print {
+  :root, :root[data-theme=dark] {
+    color-scheme: light; --ink: #111; --muted: #333; --surface: #fff; --paper: #fff; --rule: #aaa;
+    --accent: #234c35; --figure: #fff; --wash: #f0f4f2; --connector: #777;
+  }
+}

@@ -1,5 +1,39 @@
 {
   "checked_at": "2026-12-24",
-  "openai": {"model": "gpt-6.1-terra", "input": 1.0, "cached": 0.05, "output": 5.0, "context": 1050000, "daily_review_usd": 0.05, "daily_chat_usd": 0.05, "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra"},
-  "deepseek": {"model": "deepseek-flash", "input": 0.3, "cached": 0.006, "output": 1.2, "daily_usd": 0.05, "source": "https://api-docs.deepseek.com/quick_start/pricing/"}
+  "openai": {
+    "model": "gpt-6.1-terra",
+    "input": 1.0,
+    "cached": 0.05,
+    "output": 5.0,
+    "context": 1050000,
+    "daily_total_usd": 0.05,
+    "daily_review_usd": 0.04,
+    "daily_chat_usd": 0.01,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+  },
+  "deepseek": {
+    "model": "deepseek-flash",
+    "input": 0.3,
+    "cached": 0.006,
+    "output": 1.2,
+    "daily_usd": 0.05,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/"
+  },
+  "gemini": {
+    "model": "gemini-3.8-flash",
+    "input": 0.75,
+    "cached": 0.075,
+    "output": 3.75,
+    "daily_usd": 0.1,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "pricing_note": "公开标准文本价格（无显式缓存存储）",
+    "effective_rates": [
+      {
+        "from": "2027-01-01",
+        "input": 1.5,
+        "cached": 0.15,
+        "output": 7.5
+      }
+    ]
+  }
 }

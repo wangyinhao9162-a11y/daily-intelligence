@@ -1,2 +1,13 @@
 __pycache__/
 *.pyc
+
+# Locally collected source bodies, never republished verbatim.
+.cache/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
