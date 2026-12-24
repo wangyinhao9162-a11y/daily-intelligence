@@ -249,6 +249,11 @@ input, select {
 .card p, .news-entry p { margin-top: .45rem; }
 .card .meta, .news-entry .meta { font-size: .8125rem; color: var(--muted); margin-bottom: .4rem; }
 .pill { color: var(--accent); font-weight: 700; }
+.signal-source {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .25rem .75rem; margin-top: .6rem; font-size: .875rem; color: var(--muted);
+}
+.signal-source a { display: inline-flex; align-items: center; min-height: 2rem; }
 .news-entry h3 { font: 700 1.21rem/1.45 var(--serif); }
 .news-entry p, .opps .card p { font-size: 1rem; }
 .news-entry strong { color: var(--accent); }
