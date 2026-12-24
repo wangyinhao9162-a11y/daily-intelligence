@@ -19,7 +19,7 @@ function retrieve(data, question) {
   const date = question.match(/\d{4}-\d{2}-\d{2}/)?.[0];
   const days = Number(question.match(/(7|30|90)天/)?.[1] || 7);
   const cutoff = new Date(data.editions[0].date + 'T00:00:00Z'); cutoff.setUTCDate(cutoff.getUTCDate() - days + 1);
-  return data.news.filter(r => (date ? r.date === date : r.date >= cutoff.toISOString().slice(0,10)) && (!terms.length || terms.some(t => (r.title+r.domain+r.summary).includes(t)))).slice(0,8);
+  return data.news.filter(r => (date ? r.date === date : r.date >= cutoff.toISOString().slice(0,10)) && (!terms.length || terms.some(t => (r.title+r.domain+r.summary).includes(t)))).sort((a,b)=>Number(b.review_status==='passed')-Number(a.review_status==='passed')).slice(0,8);
 }
 async function ask(question) {
   if (busy || !question.trim()) return;
@@ -28,10 +28,10 @@ async function ask(question) {
     const data = await fetch('reports/workbench.json').then(r => { if (!r.ok) throw Error('历史索引不可用'); return r.json(); });
     const rows = retrieve(data, question);
     const endpoint = $('endpoint').value.trim();
-    let answer = rows.length ? '历史资料检索结果，请结合原始信源核验。\n' + rows.map(r => r.date+' · '+r.title+'（信源 '+r.grade+'）').join('\n') : '暂无匹配历史资料。';
+    let answer = rows.length ? '历史资料检索结果，请结合原始信源核验。\n' + rows.map(r => r.date+' · '+r.title+'（信源 '+r.grade+' · '+(r.review_status==='passed'?'GPT 已审核':'待复核')+'）').join('\n') : '暂无匹配历史资料。';
     if (endpoint && $('token').value) {
       if (new URL(endpoint).protocol !== 'https:') throw Error('服务地址必须使用 HTTPS');
-      const response = await fetch(endpoint, {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+$('token').value},body:JSON.stringify({question,history:history.slice(-4),evidence:rows.map(r=>({title:r.title,url:r.url,date:r.date,grade:r.grade,summary:r.summary}))})});
+      const response = await fetch(endpoint, {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+$('token').value},body:JSON.stringify({question,history:history.slice(-4),evidence:rows.map(r=>({title:r.title,url:r.url,date:r.date,grade:r.grade,summary:r.summary,review_status:r.review_status,review_evidence:r.review_evidence,gpt_judgment:r.gpt_judgment}))})});
       const result = await response.json();
       if (!response.ok) throw Error(result.error || 'GPT 请求失败');
       answer = result.answer; $('usage').textContent = result.model+' · Token '+result.tokens+' · 费用 $'+result.cost.toFixed(6)+' · 今日剩余 $'+result.remaining.toFixed(6);

@@ -2,7 +2,7 @@
 import hashlib
 import json
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -82,8 +82,10 @@ def capture_article(row, config, cache_dir, opener=None):
     try:
         if path.is_file():
             saved = json.loads(path.read_text())
-            if saved.get('url') == url and saved.get('text'):
-                return saved
+            if saved.get('url') == url and saved.get('text') and saved.get('retrieved_at'):
+                age=datetime.now(timezone.utc)-datetime.fromisoformat(saved['retrieved_at'])
+                if age <= timedelta(hours=1):
+                    return saved
         opener = opener or build_opener(RestrictedRedirect())
         with opener.open(Request(url, headers={'User-Agent': 'DailyIntelligence/5.0'}), timeout=8) as response:
             if not allowed(response.geturl(), hosts):

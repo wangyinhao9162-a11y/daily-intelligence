@@ -1,4 +1,4 @@
-# 每日投资 · 科技 · 能源产业情报 V5.0
+# 每日投资 · 科技 · 能源产业情报 V5.1
 
 [打开简报](https://wangyinhao9162-a11y.github.io/daily-intelligence/) · [历史归档](https://wangyinhao9162-a11y.github.io/daily-intelligence/reports/) · [Actions 运行记录](https://github.com/wangyinhao9162-a11y/daily-intelligence/actions)
 
@@ -43,3 +43,7 @@ python -m http.server 8000
 - [智能助手](https://wangyinhao9162-a11y.github.io/daily-intelligence/assistant.html) 支持本地历史检索及授权 Worker 问答。
 - 可选 Secret `OPENAI_API_KEY` 用于 GPT 重点复核，缺少密钥时继续采集与生成。
 - [实施、测试与生产配置](V5-DELIVERY.md) 包含来源采集、安全、费用账本和 Worker 部署说明。
+
+## V5.1 自动审核
+
+自动重点审核与最终研判使用 OpenAI API，须配置仓库 Secret。未配置时保留初筛并标注待审核。辅助聊天维持独立 Worker 及 $0.05 每日额度。自动审核中心位于 `review.html`，完整开发验收见 [V5.1 交付报告](V5.1-DELIVERY.md)。

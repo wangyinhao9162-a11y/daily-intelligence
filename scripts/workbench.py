@@ -5,6 +5,9 @@ import sqlite3
 from evidence import source_grade
 from collect_news import safe_url
 from project_identity import identity, update_project
+from review_store import STATUS_LABELS
+from model_ledger import price_table
+import hashlib
 
 
 def build_index(base, entries):
@@ -13,14 +16,19 @@ def build_index(base, entries):
         return
     config = json.loads(config_path.read_text())
     watchlist = json.loads((base / 'config/watchlist.json').read_text())
-    news, projects, editions = [], {}, []
+    news, projects, editions, reviews = [], {}, [], []
     for day, report in reversed(entries):
         editions.append({'date': day, 'headline': report.get('headline', ''), 'summary': report.get('executive_summary', ''), 'url': f'reports/{day}/index.html'})
+        recorded = {r.get('news_id'):r for r in report.get('evidence_reviews', []) if r.get('status') in STATUS_LABELS}
         for row in report.get('news_items', []):
             url = safe_url(row.get('source_url', ''))
             if not url:
                 continue
-            news.append({'date': day, 'title': row.get('title', ''), 'domain': row.get('domain_id', row.get('domain', '')), 'source': row.get('source_name', ''), 'url': url, 'summary': row.get('summary', ''), 'analysis': row.get('analysis', ''), 'risk': row.get('risk', ''), 'next_step': row.get('next_step', ''), 'grade': source_grade(row, config)})
+            audit = recorded.get(row.get('id'), {})
+            news_id = row.get('id') or 'legacy-' + hashlib.sha256((day+url+row.get('title','')).encode()).hexdigest()[:16]
+            review_status = audit.get('status', 'pending')
+            reviews.append({'date':day,'news_id':news_id,'title':row.get('title',''),'url':url,'domain':row.get('domain_id',row.get('domain','')),'source_grade':source_grade(row,config),'status':review_status,**audit})
+            news.append({'review_status':review_status,'review_evidence':audit.get('quote',''),'gpt_judgment':audit.get('final_judgment','') if review_status=='passed' else '', 'date': day, 'title': row.get('title', ''), 'domain': row.get('domain_id', row.get('domain', '')), 'source': row.get('source_name', ''), 'url': url, 'summary': row.get('summary', ''), 'analysis': row.get('analysis', ''), 'risk': row.get('risk', ''), 'next_step': row.get('next_step', ''), 'grade': source_grade(row, config)})
         for row in report.get('opportunities', []):
             url = safe_url(row.get('source', ''))
             title = row.get('project', '')
@@ -29,12 +37,29 @@ def build_index(base, entries):
             key = identity(row)
             project = projects.setdefault(key, {'id': key, 'timeline': []})
             update_project(project, row, day, url, source_grade(row, config))
+            if project.get('url') == url:
+                project['verification'] = row.get('verification','pending')
     data = {'editions': editions[::-1], 'news': news[::-1], 'projects': list(projects.values()), 'companies': [name for key, names in watchlist.items() if key.endswith('_entities') for name in names]}
     db = base / 'data/intelligence.db'
     data['model_usage'] = []
+    data['reviews'] = reviews[::-1]
+    price=price_table()['openai']
+    data['review_budget'] = {'automatic':price['daily_review_usd'],'interaction':price['daily_chat_usd'],'total':price['daily_review_usd']+price['daily_chat_usd']}
     if db.is_file():
         with sqlite3.connect(f'file:{db}?mode=ro', uri=True) as conn:
             conn.row_factory = sqlite3.Row
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='review_records'").fetchone():
+                by_id = {(r['date'],r['news_id']):r for r in data['reviews']}
+                for entry in conn.execute('SELECT report_date,record_json FROM review_records'):
+                    record = json.loads(entry['record_json']); record['date']=entry['report_date']
+                    by_id[(record['date'],record['news_id'])]=record
+                data['reviews']=sorted(by_id.values(),key=lambda r:r['date'],reverse=True)
             if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='model_usage'").fetchone():
                 data['model_usage'] = [dict(row) for row in conn.execute("SELECT day, requested_at, provider, model, scenario, input_tokens, cached_tokens, output_tokens, price_json, reserved_usd, cost_usd, status FROM model_usage ORDER BY requested_at DESC LIMIT 200")]
+    by_url={(r['date'],r['url']):r for r in data['reviews']}
+    for row in data['news']:
+        audit=by_url.get((row['date'],row['url']),{})
+        row['review_status']=audit.get('status','pending')
+        row['review_evidence']=audit.get('quote','')
+        row['gpt_judgment']=audit.get('final_judgment','') if row['review_status']=='passed' else ''
     (base / 'reports/workbench.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')

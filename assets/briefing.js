@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const brand = document.querySelector('.masthead .brand');
   if (!nav || !brand) return;
   const root = new URL('.', brand.href);
-  for (const [path, label] of [['workbench.html', '情报工作台'], ['assistant.html', 'GPT 助手']]) {
+  for (const [path, label] of [['review.html', '自动审核'], ['workbench.html', '情报工作台'], ['assistant.html', 'GPT 助手']]) {
     const href = new URL(path, root).href;
     if ([...nav.querySelectorAll('a')].some(a => a.href === href)) continue;
     const link = document.createElement('a');

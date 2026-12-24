@@ -36,7 +36,7 @@ def update_project(project, row, date, url, grade):
     fields = {k: row.get(k, '待核验') for k in ('project','region','owner','stage','budget','fit','tier_code')}
     # A new unverified headline cannot replace a previously evidenced stage.
     project.setdefault('timeline', []).append({'date': date, 'stage': fields['stage'], 'url': url, 'grade': grade, 'title': fields['project']})
-    if not project.get('date') or fields['tier_code'] in ('A','B') or project.get('tier_code') not in ('A','B'):
+    if not project.get('date') or fields['tier_code'] in ('A','B','D') or project.get('tier_code') not in ('A','B','D'):
         for key, value in fields.items():
             if value not in UNKNOWN or key not in project:
                 project[key] = value

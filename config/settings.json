@@ -1,6 +1,6 @@
 {
   "system_name": "每日投资·科技·能源产业情报研究系统",
-  "version": "5.0",
+  "version": "5.1",
   "timezone": "Asia/Shanghai",
   "daily_schedule_time": "07:23",
   "target_news_count": 5,

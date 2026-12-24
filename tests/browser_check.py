@@ -1,5 +1,6 @@
 """Exercise the published design and calculators at desktop and phone widths."""
 from functools import partial
+import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
@@ -89,6 +90,31 @@ def main():
                     page.locator("[data-theme-toggle]").click()
                     assert page.locator("html").get_attribute("data-theme") in ("dark", "light")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.goto(f"{base}/review.html")
+                    expect(page.locator("#review-status")).to_contain_text("最新归档")
+                    expect(page.locator("#review-kpis article")).to_have_count(6)
+                    expect(page.locator("#review-budget")).to_contain_text("研判剩余")
+                    expect(page.locator("#review-list article")).not_to_have_count(0)
+                    page.locator("#review-filter").select_option("passed")
+                    expect(page.locator("#review-list")).to_contain_text("暂无符合条件")
+                    page.reload()
+                    expect(page.locator("#review-list article")).not_to_have_count(0)
+                    page.locator("[data-theme-toggle]").click()
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    # The paid engine is mocked; verify UI persistence with a stable audit snapshot.
+                    fixture = json.loads((ROOT / "reports/workbench.json").read_text())
+                    sample = fixture["reviews"][0]
+                    sample.update(status="passed", reviewed_at="2026-12-24T10:00:00+08:00",
+                                  model="gpt-6.1-terra", quote="Mock 原文证据", excerpt="Mock 原文证据",
+                                  final_judgment="Mock 已审核判断", input_tokens=200, output_tokens=100,
+                                  cost_usd=0.0007)
+                    page.route("**/reports/workbench.json", lambda route: route.fulfill(json=fixture))
+                    page.reload()
+                    page.locator("#review-filter").select_option("passed")
+                    expect(page.locator("#review-list")).to_contain_text("Mock 已审核判断")
+                    page.reload()
+                    expect(page.locator("#review-list")).to_contain_text("GPT 审核通过")
+                    page.unroute("**/reports/workbench.json")
                     page.goto(f"{base}/assistant.html")
                     page.locator("#question").fill("虚拟电厂")
                     page.locator("#submit").click()

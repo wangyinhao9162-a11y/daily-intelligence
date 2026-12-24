@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --check assets/briefing.js && node --check assets/workbench.js && node --check assets/assistant.js && node tests/simulator.test.js && node --test worker/test.js
+      - run: node --check assets/briefing.js && node --check assets/workbench.js && node --check assets/assistant.js && node --check assets/review.js && node tests/simulator.test.js && node --test worker/test.js
       - name: Validate checked-in site
         run: |
           python scripts/run_daily.py --rebuild-index

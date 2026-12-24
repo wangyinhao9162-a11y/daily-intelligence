@@ -19,12 +19,13 @@ from evidence import source_grade, validate_batch
 from openai_review import review
 from article_evidence import enrich_candidates
 from model_ledger import Ledger
+from review_store import archive_reviews, init_review_db
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "data" / "intelligence.db"
 TZ_SH = ZoneInfo("Asia/Shanghai")
 WEEKDAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
-TIERS = {"A": "A类 · 采购 / 中标", "B": "B类 · 建设 / 试点", "C": "C类 · 待跟踪线索"}
+TIERS = {"A": "A类 · 采购 / 中标", "B": "B类 · 建设 / 试点", "C": "C类 · 待跟踪线索", "D":"D类 · 已失效项目"}
 STAGES = {
     "公开招标": ("招标", "竞谈", "竞争性谈判"),
     "采购公告": ("采购公告", "询价", "征集"),
@@ -115,6 +116,8 @@ def archive_to_db(data: dict[str, Any]) -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DB_PATH) as conn:
         init_db(conn)
+        init_review_db(conn)
+        archive_reviews(conn, data)
         conn.execute(
             """
             INSERT OR REPLACE INTO reports_meta
@@ -257,6 +260,9 @@ def select_news(payload, candidates, settings, analyzed):
             "summary": row["excerpt"], "key_metrics": metrics,
             "article_status": row.get("article_status", "not_collected"),
             "analysis": clean(choice.get("analysis"), 280) if analyzed else "",
+            "entities": [v for v in strings(choice.get("entities"), 6, 80) if v in evidence],
+            "project_names": [v for v in strings(choice.get("project_names"), 4, 120) if v in evidence],
+            "tags": strings(choice.get("tags"), 8, 30),
             "risk": clean(choice.get("risk"), 180) if analyzed else "",
             "next_step": clean(choice.get("next_step"), 180) if analyzed else "",
         })
@@ -275,6 +281,7 @@ def supported_opportunities(payload, sources):
         tier = clean(row.get("tier"), 1)
         # Only an official article carrying the relevant stage can confirm A/B.
         permitted = ("公开招标", "采购公告", "中标公示") if tier == "A" else ("正式开工", "获批", "政策试点", "正式立项", "在建", "通过验收", "正式运营")
+        invalid = tier == "D" and source["source_kind"] == "官方直链" and any(word in evidence for word in ("终止采购","取消招标","项目终止","废标公告"))
         confirmed = (
             tier in {"A", "B"} and stage in permitted and source["source_kind"] == "官方直链"
             and any(word in evidence for word in STAGES[stage])
@@ -289,8 +296,9 @@ def supported_opportunities(payload, sources):
             "project": project if confirmed and project in evidence else source["title"],
             "region": region if region and region in evidence else "待核验",
             "owner": owner if owner and owner in evidence else "待核验",
-            "stage": stage if confirmed else "待原文核验", "budget": budget,
-            "tier_code": tier if confirmed else "C", "tier": TIERS[tier if confirmed else "C"],
+            "stage": "已失效" if invalid else stage if confirmed else "待原文核验", "budget": budget,
+            "tier_code": "D" if invalid else tier if confirmed else "C", "tier": TIERS["D" if invalid else tier if confirmed else "C"],
+            "verification": "invalid" if invalid else "pending",
             "fit": clean(row.get("fit"), 260), "source": source["url"], "source_id": source["id"],
             "source_kind": source["source_kind"],
         }
@@ -356,7 +364,7 @@ def build_prompt(candidates, settings, watchlist, now):
 选择最多 {settings['target_news_count']} 条，优先 24 小时，覆盖有候选的领域；第 5 条优先电网一张图或虚拟电厂。
 电网重点关心省侧一张图、气象、计算推演、配网台区、模型和调度数据；虚拟电厂重点观察规则、响应机制、交易和项目进度。
 headline 写当天主线，优先 18–30 个汉字，不加期数。executive_summary 用完整句，前两句共约 70–110 字，先写最关键的判断和待核验点，再补充必要的背景，总长不超过 400 字。聚合线索与已核验事实需明确区分。
-逐条提供业务影响、证据边界和可执行的下一核验动作。只有标题的聚合线索只能写条件式判断，不扩写标题未披露的事实。
+逐条提取原文事实、企业、项目、地区、行业标签和摘要，并提供业务影响、证据边界和可执行的下一核验动作。只有标题的聚合线索只能写条件式判断，不扩写标题未披露的事实。
 research 是针对当天主题的独立研究，以直链候选作依据。写清谁有购买或使用需求、省侧一张图与气象如何合并、计算推演如何单独验收、虚拟电厂需补什么环节、怎样做试点验证，以及证伪条件。没有信源就留空，由程序呈现已标注的常设研究。
 key_metrics 只允许逐字摘录信源标题/摘要里的指标片段。没有则留空。
 机会仅限电网与综合能源。A 限官方采购/中标，B 限官方已披露立项、建设、试点、验收、运营。阶段须选择公开招标、采购公告、中标公示、正式开工、获批、政策试点、正式立项、在建、通过验收、正式运营之一。聚合线索只给 C。
@@ -365,7 +373,7 @@ key_metrics 只允许逐字摘录信源标题/摘要里的指标片段。没有�
 返回 JSON 对象：
 {{
   "headline": "", "executive_summary": "", "keywords": [],
-  "news_items": [{{"source_id":"S01","analysis":"","risk":"","next_step":"","key_metrics":[]}}],
+  "news_items": [{{"source_id":"S01","analysis":"","risk":"","next_step":"","key_metrics":[],"entities":[],"project_names":[],"tags":[]}}],
   "research": {{"title":"","finding":"","buyer":"","reuse":"","gap":"","next_check":"","risk":"","source_ids":[]}},
   "opportunities": [{{"source_id":"S02","project":"","region":"","owner":"","stage":"","budget":"","tier":"C","fit":""}}],
   "follow_up_items": [{{"source_id":"S03","next_milestone":"","priority":"中"}}]
@@ -450,6 +458,17 @@ def main():
     previous_status = (previous or {}).get("generation", {}).get("status", "analyzed")
     previous_analyzed = previous and previous_status == "analyzed"
     if previous_analyzed and not args.refresh:
+        if previous.get("review_status") and not previous.get("gpt_final") and os.getenv("OPENAI_API_KEY") and previous.get("generation", {}).get("provider") == "deepseek":
+            updated = review(previous, read_json(BASE_DIR / "config/sources.json"), ledger=Ledger(DB_PATH, now))
+            if updated.get("gpt_final"):
+                publish(updated, report_dir, settings)
+            else:
+                # Save the audit trail without replacing the published report.
+                with sqlite3.connect(DB_PATH) as conn:
+                    init_review_db(conn)
+                    archive_reviews(conn, updated)
+                rebuild_indexes(BASE_DIR, settings)
+            return
         print(f"[{date}] 已有完整简报，第 {previous['report_number']} 期；跳过重复生成")
         return
     candidates, capture = collect(

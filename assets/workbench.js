@@ -68,7 +68,7 @@ async function init() {
     }
     if (!rows.length) el('trends').append(node('p','无匹配数据'));
     el('projects').replaceChildren(...projects.map(p => {
-      const box = card(p.project, [p.region + ' · ' + p.stage, '业主 ' + p.owner, '预算 ' + p.budget, '信源 ' + p.grade + ' · 机会 ' + p.tier_code, '更新 ' + p.date, p.fit]);
+      const box = card(p.project, [({verified:'已验证机会',invalid:'已失效项目'}[p.verification]||'待核验线索')+' · '+p.region + ' · ' + p.stage, '业主 ' + p.owner, '预算 ' + p.budget, '信源 ' + p.grade + ' · 机会 ' + p.tier_code, '更新 ' + p.date, p.fit]);
       box.append(link(p.url,'查看信源'));
       const timeline = node('details'); timeline.append(node('summary','项目时间线'));
       p.timeline.forEach(t => { const line = node('p', t.date + ' · ' + t.stage + ' '); line.append(link(t.url,'来源')); timeline.append(line); });

@@ -26,3 +26,10 @@
 .workspace .province-tile:not([data-count="0"]){background:var(--pine);color:var(--ivory)}
 .workspace .province-tile[aria-pressed="true"]{border:2px solid var(--gold);outline:2px solid var(--accent)}
 @media(max-width:480px){.province-map{gap:2px;padding:5px}.workspace .province-tile{font-size:9px;min-height:32px;padding:2px}}
+.review-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.review-summary span{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px;color:var(--muted)}
+.review-summary strong{display:block;font-family:var(--mono);font-size:1.25rem;color:var(--accent)}
+.review-badge[data-review-status="passed"]{border-color:var(--success);color:var(--success)}
+.review-badge[data-review-status="conflict"],.review-badge[data-review-status="failed"]{border-color:var(--danger);color:var(--danger)}
+@media(max-width:720px){.review-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){.cover{grid-template-areas:"lead" "actions" "judgment"}}
