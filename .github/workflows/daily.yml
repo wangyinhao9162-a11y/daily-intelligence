@@ -21,13 +21,14 @@ permissions:
 
 jobs:
   generate:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    environment: daily-models
+    environment: deepseek-production
     permissions:
       contents: read
     outputs:
+      eligible: ${{ steps.validate.outputs.eligible }}
       edition: ${{ steps.validate.outputs.edition }}
     env:
       TZ: Asia/Shanghai
@@ -42,11 +43,10 @@ jobs:
       - name: Generate or recover today's edition
         env:
           REPORT_PROVIDER: ${{ vars.REPORT_PROVIDER }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ vars.DAILY_SCREENING_ENABLED == 'true' && secrets.GEMINI_API_KEY || '' }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ vars.DAILY_SCREENING_ENABLED == 'true' && secrets.DEEPSEEK_API_KEY || '' }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           REFRESH: ${{ inputs.refresh || false }}
         run: |
           if [[ "$REFRESH" == "true" ]]; then
@@ -57,24 +57,104 @@ jobs:
       - name: Validate and scan before any artifact upload
         id: validate
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ vars.DAILY_SCREENING_ENABLED == 'true' && secrets.DEEPSEEK_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ vars.DAILY_SCREENING_ENABLED == 'true' && secrets.GEMINI_API_KEY || '' }}
         run: |
           edition=$(date +%F)
           python scripts/validate_report.py "$edition"
           python scripts/publication_gate.py stage "$edition" . "$RUNNER_TEMP/daily-publication"
           echo "edition=$edition" >> "$GITHUB_OUTPUT"
+          jq -r '"eligible=" + ((.generation.provider == "deepseek" and (.gpt_final == null)) | tostring)' "reports/$edition/report.json" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: daily-publication
+          name: daily-preliminary
           path: ${{ runner.temp }}/daily-publication/
           if-no-files-found: error
           retention-days: 1
 
-  publish:
+  review:
     needs: generate
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && vars.OPENAI_REVIEW_ENABLED == 'true' && needs.generate.outputs.eligible == 'true'
+    environment: openai-review-production
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      artifact: ${{ steps.ready.outputs.artifact }}
+    env:
+      TZ: Asia/Shanghai
+      EDITION: ${{ needs.generate.outputs.edition }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: daily-preliminary
+          path: ${{ runner.temp }}/preliminary
+      - name: Validate preliminary artifact
+        run: python scripts/publication_gate.py restore "$EDITION" "$RUNNER_TEMP/preliminary" .
+      - name: Check prior reservation before opening the paid window
+        id: claim
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$EDITION" != "$(date +%F)" ]] || ! count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f "name=openai-budget-$EDITION" --jq .total_count 2>/dev/null) || ! [[ "$count" =~ ^[0-9]+$ ]]; then
+            echo "::warning::无法核对审核预约，继续发布初筛版本"
+            exit 0
+          fi
+          if [[ "$count" == 0 ]]; then
+            printf '%s\n' "$EDITION" > "$RUNNER_TEMP/openai-reservation"
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Persist daily reservation before any paid request
+        id: reserve
+        continue-on-error: true
+        if: steps.claim.outputs.allowed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: openai-budget-${{ needs.generate.outputs.edition }}
+          path: ${{ runner.temp }}/openai-reservation
+          if-no-files-found: error
+          retention-days: 7
+      - name: Run evidence review and scan output
+        if: steps.reserve.outcome == 'success'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_REVIEW_ENABLED: ${{ vars.OPENAI_REVIEW_ENABLED }}
+          OPENAI_REVIEW_MODEL: ${{ vars.OPENAI_REVIEW_MODEL }}
+          OPENAI_DAILY_BUDGET_USD: ${{ vars.OPENAI_DAILY_BUDGET_USD }}
+          OPENAI_MAX_DAILY_ARTICLES: ${{ vars.OPENAI_MAX_DAILY_ARTICLES }}
+          OPENAI_MAX_INPUT_TOKENS: ${{ vars.OPENAI_MAX_INPUT_TOKENS }}
+          OPENAI_MAX_OUTPUT_TOKENS: ${{ vars.OPENAI_MAX_OUTPUT_TOKENS }}
+          OPENAI_MAX_DAILY_CALLS: ${{ vars.OPENAI_MAX_DAILY_CALLS }}
+        run: |
+          python scripts/run_daily.py --review-edition "$EDITION"
+          python scripts/validate_report.py "$EDITION"
+          python scripts/publication_gate.py stage "$EDITION" . "$RUNNER_TEMP/reviewed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.reserve.outcome == 'success'
+        with:
+          name: daily-reviewed
+          path: ${{ runner.temp }}/reviewed
+          if-no-files-found: error
+          retention-days: 1
+      - id: ready
+        if: steps.reserve.outcome == 'success'
+        run: echo "artifact=daily-reviewed" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: [generate, review]
+    if: >-
+      ${{ !cancelled() && needs.generate.result == 'success' &&
+          (needs.review.result == 'success' || needs.review.result == 'skipped') &&
+          github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -93,7 +173,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: daily-publication
+          name: ${{ needs.review.outputs.artifact || 'daily-preliminary' }}
           path: ${{ runner.temp }}/daily-publication
       - name: Verify allowlist, rescan and commit publication
         run: |

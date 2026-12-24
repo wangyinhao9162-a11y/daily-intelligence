@@ -56,7 +56,7 @@ class V51ReviewTests(unittest.TestCase):
         return [mock_response({'reviews':[verdict(self.news_id)]}),mock_response({'headline':'GPT 采购研判','summary':'关注原文支持的虚拟电厂采购机会，商业价值待评估。','source_fingerprints':[fingerprint(SOURCE)]})]
 
     def test_deepseek_to_gpt_to_final_report_and_cache(self):
-        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture','DEEPSEEK_API_KEY':'fixture','REPORT_PROVIDER':'deepseek'},clear=True),patch.object(run_daily,'DB_PATH',self.db),patch.object(run_daily,'generate',return_value=json.dumps(INITIAL)),patch('openai_review.urlopen',side_effect=self.pass_returns()) as gpt:
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture','OPENAI_REVIEW_ENABLED':'true','DEEPSEEK_API_KEY':'fixture','REPORT_PROVIDER':'deepseek'},clear=True),patch.object(run_daily,'DB_PATH',self.db),patch.object(run_daily,'generate',return_value=json.dumps(INITIAL)),patch('openai_review.urlopen',side_effect=self.pass_returns()) as gpt:
             result=run_daily.get_report([SOURCE],SETTINGS,{'feeds_total':1,'feeds_ok':1},{},NOW,1)
         self.assertEqual(gpt.call_count,2)
         self.assertIn(QUOTE,json.loads(gpt.call_args_list[0].args[0].data.decode())['messages'][0]['content'])
@@ -65,7 +65,7 @@ class V51ReviewTests(unittest.TestCase):
         self.assertEqual(result['headline'],'GPT 采购研判')
         self.assertIn('gpt_final',result)
         self.assertEqual(len(self.ledger.rows()),2)
-        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture'}),patch('openai_review.urlopen') as gpt:
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture','OPENAI_REVIEW_ENABLED':'true'}),patch('openai_review.urlopen') as gpt:
             again=review(copy.deepcopy(self.data),CONFIG,[SOURCE],self.ledger)
         gpt.assert_not_called()
         self.assertTrue(again['evidence_reviews'][0]['reused'])
@@ -83,7 +83,7 @@ class V51ReviewTests(unittest.TestCase):
 
     def test_gpt_error_and_unsupported_amount_saves_conflict(self):
         bad=verdict(self.news_id,grade='D',conflicts=['金额无依据'],checks={**CHECKS,'amount':'unsupported'},facts=[{'claim':'预算999万','quote':'999万'}])
-        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture'}),patch('openai_review.urlopen',return_value=mock_response({'reviews':[bad]})) as gpt:
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture','OPENAI_REVIEW_ENABLED':'true'}),patch('openai_review.urlopen',return_value=mock_response({'reviews':[bad]})) as gpt:
             result=review(copy.deepcopy(self.data),CONFIG,[SOURCE],self.ledger)
         self.assertEqual(gpt.call_count,1)
         self.assertEqual(result['evidence_reviews'][0]['status'],'conflict')
@@ -94,14 +94,14 @@ class V51ReviewTests(unittest.TestCase):
     def test_missing_evidence_does_not_call_gpt(self):
         data=copy.deepcopy(self.data);source=data['sources'][0]
         source.update(article_excerpt='',excerpt='',article_status='body_unavailable')
-        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture'}),patch('openai_review.urlopen') as gpt:
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture','OPENAI_REVIEW_ENABLED':'true'}),patch('openai_review.urlopen') as gpt:
             result=review(data,CONFIG,[source],self.ledger)
         gpt.assert_not_called()
         self.assertEqual(result['evidence_reviews'][0]['status'],'manual_review')
         self.assertNotIn('gpt_final',result)
 
     def test_failed_api_preserves_initial_and_blocks_same_day_retry(self):
-        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture'}),patch('openai_review.urlopen',side_effect=OSError('timeout')) as gpt:
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture','OPENAI_REVIEW_ENABLED':'true'}),patch('openai_review.urlopen',side_effect=OSError('timeout')) as gpt:
             result=review(copy.deepcopy(self.data),CONFIG,[SOURCE],self.ledger)
             another=review(copy.deepcopy(self.data),CONFIG,[SOURCE],self.ledger)
         self.assertEqual(gpt.call_count,1)
@@ -112,19 +112,21 @@ class V51ReviewTests(unittest.TestCase):
         self.assertEqual(self.ledger.rows()[0]['status'],'failed_or_unknown')
 
     def test_budget_stops_calls(self):
-        self.ledger.reserve('openai','gpt-6.1-terra','review','x'*39000,1800)
-        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture'}),patch('openai_review.urlopen') as gpt:
+        with patch.dict(os.environ,{'OPENAI_MAX_INPUT_TOKENS':'50000'}):
+            request = self.ledger.reserve('openai','gpt-6.1-terra','review','x'*39000,1800)
+            self.ledger.finish(request,'success',(39000,0,1800))
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture','OPENAI_REVIEW_ENABLED':'true'}),patch('openai_review.urlopen') as gpt:
             result=review(copy.deepcopy(self.data),CONFIG,[SOURCE],self.ledger)
         gpt.assert_not_called()
         self.assertEqual(result['evidence_reviews'][0]['status'],'pending')
         self.assertNotIn('gpt_final',result)
 
     def test_current_changed_analysis_not_silently_reused(self):
-        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture'}),patch('openai_review.urlopen',side_effect=self.pass_returns()):
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture','OPENAI_REVIEW_ENABLED':'true'}),patch('openai_review.urlopen',side_effect=self.pass_returns()):
             review(copy.deepcopy(self.data),CONFIG,[SOURCE],self.ledger)
         adjusted=copy.deepcopy(self.data)
         adjusted['news_items'][0]['analysis']='新判断'
-        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture'}),patch('openai_review.urlopen') as gpt:
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture','OPENAI_REVIEW_ENABLED':'true'}),patch('openai_review.urlopen') as gpt:
             result=review(adjusted,CONFIG,[SOURCE],self.ledger)
         gpt.assert_not_called()
         self.assertEqual(result['evidence_reviews'][0]['status'],'manual_review')

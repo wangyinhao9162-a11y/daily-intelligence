@@ -120,6 +120,13 @@ def news_card(item):
     action = f'<p><strong>跟进</strong> {e(item["next_step"])}</p>' if item.get("next_step") else ""
     audit = STATUS_LABELS.get(item.get("review_status"), "待审核")
     judgment = f'<p><strong>GPT 审核判断</strong> {e(item["gpt_final_judgment"])}</p>' if item.get("review_status") == "passed" and item.get("gpt_final_judgment") else ""
+    details = item.get("audit_details") or {}
+    audit_meta = " · ".join(e(details[k]) for k in ("review_grade", "relevance", "reviewed_at") if details.get(k))
+    audit_body = "".join(f"<p><strong>{label}</strong> {e(details[key])}</p>" for key,label in (
+        ("summary","复核摘要"),("business_value","商业价值"),("project_lead","项目线索"),("next_steps","后续跟踪")
+    ) if details.get(key))
+    facts = "".join(f"<p><strong>核心事实</strong> {e(fact.get('claim',''))} · {e(fact.get('quote',''))}</p>" for fact in (details.get("facts") or []))
+    audit_detail = f'<p class="muted">{audit_meta}</p>{audit_body}{facts}' if audit_meta else ""
     window = f"<span>{e(item['window'])}</span>" if item["window"] else ""
     return f"""
 <article class="news-entry" id="{e(item['id'])}">
@@ -128,7 +135,7 @@ def news_card(item):
   <h3 tabindex="-1">{e(item['title'])}</h3>
   {excerpt}
   {f'<ul class="metrics">{metrics}</ul>' if metrics else ''}
-  {analysis}{judgment}{risk}{action}
+  {analysis}{judgment}{audit_detail}{risk}{action}
   <div class="evidence">{e(item['source_name'])} · 信源 {e(item.get("source_grade", "待分级"))} · {e(item['source_kind'])} · {source_link(item['source_url'], item['source_kind'], item['title'])}</div>
 </article>
 """

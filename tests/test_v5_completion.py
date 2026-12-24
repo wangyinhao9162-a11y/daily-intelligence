@@ -110,11 +110,11 @@ class OpenAIReviewTests(unittest.TestCase):
         quote = '某市虚拟电厂项目采购公告已经正式发布'
         source = {'id':'S01','url':'https://news.example.org/1','title':'某市虚拟电厂项目采购公告','excerpt':quote,'article_excerpt':quote,'article_status':'captured','source_name':'媒体甲'}
         other = {**source,'id':'S02','url':'https://industry.example.org/1','source_name':'媒体乙'}
-        item = {'id':'N1','source_id':'S01','title':source['title'],'source_url':source['url'],'analysis':'关注采购','source_name':'媒体甲'}
+        item = {'id':'N1','source_id':'S01','domain_id':'vpp_energy','title':source['title'],'source_url':source['url'],'analysis':'关注采购','source_name':'媒体甲'}
         result = {'choices':[{'message':{'content':json.dumps({'reviews':[{'id':'N1','grade':'B','quote':quote,'review':'有证据','conflicts':[]}]})}}], 'usage':{'prompt_tokens':100,'completion_tokens':30,'prompt_tokens_details':{'cached_tokens':10}}}
         with tempfile.TemporaryDirectory() as temp:
             ledger=Ledger(Path(temp)/'ledger.db',NOW)
-            with patch.dict('os.environ',{'OPENAI_API_KEY':'mock'}), patch('openai_review.urlopen',return_value=io.BytesIO(json.dumps(result).encode())):
+            with patch.dict('os.environ',{'OPENAI_API_KEY':'mock','OPENAI_REVIEW_ENABLED':'true'}), patch('openai_review.urlopen',return_value=io.BytesIO(json.dumps(result).encode())):
                 data=review({'sources':[source],'news_items':[item],'generation':{'provider':'deepseek'}},CONFIG,[source,other],ledger)
             self.assertEqual(data['evidence_reviews'][0]['review_grade'],'B')
             self.assertEqual(data['evidence_reviews'][0]['independent_sources'][0]['url'],other['url'])

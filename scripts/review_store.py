@@ -52,11 +52,14 @@ class ReviewStore:
             return record
         return None
 
-    def claim(self, key, day, record):
+    def claim(self, key, day, record, limit=8):
         with self.connect() as conn:
             conn.execute('BEGIN IMMEDIATE')
             row = conn.execute('SELECT day,status FROM review_cache WHERE fingerprint=?', (key,)).fetchone()
             if row and (row[1] in ('passed','warning','conflict','manual_review') or row[0] == day):
+                return False
+            count = conn.execute('SELECT COUNT(*) FROM review_cache WHERE day=?',(day,)).fetchone()[0]
+            if count >= limit:
                 return False
             serialized=json.dumps(record,ensure_ascii=False)
             conn.execute('INSERT OR REPLACE INTO review_cache VALUES (?,?,?,?)', (key,day,'processing',serialized))

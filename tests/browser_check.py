@@ -108,10 +108,19 @@ def main():
                                   model="gpt-6.1-terra", quote="Mock 原文证据", excerpt="Mock 原文证据",
                                   final_judgment="Mock 已审核判断", input_tokens=200, output_tokens=100,
                                   cost_usd=0.0007)
+                    day = fixture["editions"][0]["date"]
+                    fixture["model_usage"] = [
+                        {"day":day,"provider":"openai","cost_usd":0.001,"reserved_usd":0.01,"input_tokens":200,"output_tokens":100},
+                        {"day":day,"provider":"deepseek","cost_usd":0.002}
+                    ]
+                    fixture["openai_cumulative_cost_usd"] = 0.009
                     page.route("**/reports/workbench.json", lambda route: route.fulfill(json=fixture))
                     page.reload()
                     page.locator("#review-filter").select_option("passed")
                     expect(page.locator("#review-list")).to_contain_text("Mock 已审核判断")
+                    expect(page.locator("#model-stats")).to_contain_text("DeepSeek 调用 1 次")
+                    expect(page.locator("#model-stats")).to_contain_text("GPT 输入 200 Token · GPT 输出 100 Token")
+                    expect(page.locator("#model-stats")).to_contain_text("累计费用 $0.009000 · 预算使用 2.0%")
                     page.reload()
                     expect(page.locator("#review-list")).to_contain_text("GPT 审核通过")
                     page.unroute("**/reports/workbench.json")

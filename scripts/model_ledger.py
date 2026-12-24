@@ -1,10 +1,13 @@
 """Persistent paid-request ledger. Reserve conservatively; settle provider-reported usage."""
 import json
+import math
+from decimal import Decimal
 import sqlite3
 import uuid
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from review_limits import review_limits, CONFIG_ERRORS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,12 +23,15 @@ def price_table():
 def cost_usd(price, input_tokens, cached_tokens, output_tokens):
     if not all(isinstance(x, int) and x >= 0 for x in (input_tokens, cached_tokens, output_tokens)) or cached_tokens > input_tokens:
         raise ValueError('invalid token usage')
+    if any(type(price[k]) not in (int, float) or not math.isfinite(price[k]) or price[k] < 0 for k in ("input", "cached", "output")):
+        raise ValueError("invalid model pricing")
     return ((input_tokens - cached_tokens) * price['input'] + cached_tokens * price['cached'] + output_tokens * price['output']) / 1_000_000
 
 
 class Ledger:
-    def __init__(self, path, now=None):
+    def __init__(self, path, now=None, *, enforce_clock=False):
         self.path = Path(path)
+        self.enforce_clock = enforce_clock
         self.now = now or datetime.now(ZoneInfo('Asia/Shanghai'))
 
     def connect(self):
@@ -47,14 +53,32 @@ class Ledger:
                 price.update({key: change[key] for key in ('input', 'cached', 'output')})
         if price['model'] != model:
             raise BudgetExceeded('模型无已核对价格，暂停付费调用')
-        limit = price['daily_review_usd'] if provider == 'openai' else price['daily_usd']
-        reserve = cost_usd(price, len(prompt.encode('utf-8')) + 512, 0, max_output)
+        input_bound = len(prompt.encode('utf-8')) + 512
+        calls_limit = 20
+        limit = Decimal(str(price.get('daily_usd', '0')))
+        if provider == 'openai':
+            if self.enforce_clock:
+                wall = datetime.now(ZoneInfo('Asia/Shanghai'))
+                if wall.date() != self.now.date() or (wall.hour == 23 and wall.minute >= 58):
+                    raise BudgetExceeded('临近预算日切换，暂停付费调用')
+            try:
+                limits = review_limits(price)
+            except CONFIG_ERRORS:
+                raise BudgetExceeded('审核价格或限制无效') from None
+            if input_bound > limits.input_tokens or max_output > limits.output_tokens:
+                raise BudgetExceeded('超过单次 Token 限额')
+            limit, calls_limit = limits.budget, limits.calls
+        reserve = cost_usd(price, input_bound, 0, max_output)
+        price.update(input_bound=input_bound, output_bound=max_output)
         day = self.now.date().isoformat()
         request_id = uuid.uuid4().hex
         with self.connect() as conn:
             conn.execute('BEGIN IMMEDIATE')
-            spent, calls = conn.execute('SELECT COALESCE(SUM(COALESCE(cost_usd,reserved_usd)),0), COUNT(*) FROM model_usage WHERE day=? AND provider=? AND scenario=?', (day, provider, scenario)).fetchone()
-            if spent + reserve > limit or calls >= 20:
+            rows = conn.execute('SELECT reserved_usd,cost_usd,status FROM model_usage WHERE day=? AND provider=? AND scenario=?', (day, provider, scenario)).fetchall()
+            if provider == 'openai' and any(status != 'success' or cost is None or not math.isfinite(cost) or cost < 0 or cost > held for held, cost, status in rows):
+                raise BudgetExceeded('存在未结算或异常请求')
+            spent = sum(Decimal(str(held if cost is None else cost)) for held, cost, _ in rows)
+            if spent + Decimal(str(reserve)) > limit or len(rows) >= calls_limit:
                 raise BudgetExceeded('每日模型额度不足')
             conn.execute('INSERT INTO model_usage VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, NULL, ?, ?, NULL, ?)', (request_id, day, self.now.isoformat(), provider, model, scenario, json.dumps(price), reserve, 'reserved'))
         return request_id
@@ -64,10 +88,15 @@ class Ledger:
             if usage is None:
                 conn.execute('UPDATE model_usage SET status=? WHERE id=? AND status=?', (status, request_id, 'reserved'))
                 return
-            price_json, = conn.execute('SELECT price_json FROM model_usage WHERE id=?', (request_id,)).fetchone()
-            cost = cost_usd(json.loads(price_json), *usage)
+            provider, price_json = conn.execute('SELECT provider,price_json FROM model_usage WHERE id=?', (request_id,)).fetchone()
+            price = json.loads(price_json)
+            cost = cost_usd(price, *usage)
+            if provider == 'openai' and (usage[0] > price['input_bound'] or usage[2] > price['output_bound']):
+                status = 'usage_outside_bounds'
             conn.execute('UPDATE model_usage SET input_tokens=?, cached_tokens=?, output_tokens=?, cost_usd=?, status=? WHERE id=? AND status=?', (*usage, cost, status, request_id, 'reserved'))
-            return cost
+            if status != "usage_outside_bounds":
+                return cost
+        raise BudgetExceeded("供应商用量超出请求边界")
 
     def rows(self):
         if not self.path.exists():

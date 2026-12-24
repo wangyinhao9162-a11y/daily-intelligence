@@ -35,7 +35,7 @@ def credentials():
 
 def safe_file(root, relative):
     path = root / relative
-    if any(p.is_symlink() for p in (path, *path.parents) if p != root.parent) or not path.is_file():
+    if any(p.is_symlink() for p in (path, *path.parents) if p == root or root in p.parents) or not path.is_file():
         raise ValueError('Missing, non-regular, or symlinked publication file: ' + relative)
     return path
 
@@ -57,7 +57,7 @@ def transfer(source, destination, edition, *, exact=False):
     validate(source, edition, exact=exact)
     for relative in paths(edition):
         target = destination / relative
-        if any(p.is_symlink() for p in (target, *target.parents) if p != destination.parent):
+        if any(p.is_symlink() for p in (target, *target.parents) if p == destination or destination in p.parents):
             raise ValueError('Symlinked destination')
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / relative, target)

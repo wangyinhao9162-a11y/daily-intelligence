@@ -7,6 +7,7 @@ from collect_news import safe_url
 from project_identity import identity, update_project
 from review_store import STATUS_LABELS
 from model_ledger import price_table
+from review_limits import review_limits, CONFIG_ERRORS
 import hashlib
 
 
@@ -44,7 +45,12 @@ def build_index(base, entries):
     data['model_usage'] = []
     data['reviews'] = reviews[::-1]
     price=price_table()['openai']
-    data['review_budget'] = {'automatic':price['daily_review_usd'],'interaction':price['daily_chat_usd'],'total':price['daily_review_usd']+price['daily_chat_usd']}
+    try:
+        budget = float(review_limits(price).budget)
+    except CONFIG_ERRORS:
+        budget = None
+    data['review_budget'] = {'automatic':budget, 'interaction':price['daily_chat_usd']}
+    data['openai_cumulative_cost_usd'] = 0
     if db.is_file():
         with sqlite3.connect(f'file:{db}?mode=ro', uri=True) as conn:
             conn.row_factory = sqlite3.Row
@@ -55,6 +61,7 @@ def build_index(base, entries):
                     by_id[(record['date'],record['news_id'])]=record
                 data['reviews']=sorted(by_id.values(),key=lambda r:r['date'],reverse=True)
             if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='model_usage'").fetchone():
+                data["openai_cumulative_cost_usd"] = conn.execute("SELECT COALESCE(SUM(cost_usd),0) FROM model_usage WHERE provider='openai'").fetchone()[0]
                 data['model_usage'] = [dict(row) for row in conn.execute("SELECT day, requested_at, provider, model, scenario, input_tokens, cached_tokens, output_tokens, price_json, reserved_usd, cost_usd, status FROM model_usage ORDER BY requested_at DESC LIMIT 200")]
     by_url={(r['date'],r['url']):r for r in data['reviews']}
     for row in data['news']:
