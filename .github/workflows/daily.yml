@@ -104,15 +104,7 @@ jobs:
         id: claim
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if [[ "$EDITION" != "$(date +%F)" ]] || ! count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f "name=openai-budget-$EDITION" --jq .total_count 2>/dev/null) || ! [[ "$count" =~ ^[0-9]+$ ]]; then
-            echo "::warning::无法核对审核预约，继续发布初筛版本"
-            exit 0
-          fi
-          if [[ "$count" == 0 ]]; then
-            printf '%s\n' "$EDITION" > "$RUNNER_TEMP/openai-reservation"
-            echo "allowed=true" >> "$GITHUB_OUTPUT"
-          fi
+        run: bash scripts/claim_review_budget.sh "$EDITION" "openai-budget-$EDITION" "$RUNNER_TEMP/openai-reservation"
       - name: Persist daily reservation before any paid request
         id: reserve
         continue-on-error: true
