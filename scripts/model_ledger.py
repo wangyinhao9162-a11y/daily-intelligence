@@ -29,6 +29,15 @@ def cost_usd(price, input_tokens, cached_tokens, output_tokens):
     return ((input_tokens - cached_tokens) * price['input'] + cached_tokens * price['cached'] + output_tokens * price['output']) / 1_000_000
 
 
+def record_review_completion(conn, day, complete):
+    """Record the final-review checkpoint in the same transaction as the edition."""
+    conn.execute("CREATE TABLE IF NOT EXISTS completed_reviews (day TEXT PRIMARY KEY)")
+    if complete:
+        conn.execute("INSERT OR IGNORE INTO completed_reviews(day) VALUES (?)", (day,))
+    else:
+        conn.execute("DELETE FROM completed_reviews WHERE day=?", (day,))
+
+
 class Ledger:
     def __init__(self, path, now=None, *, enforce_clock=False):
         self.path = Path(path)
@@ -45,6 +54,7 @@ class Ledger:
             price_json TEXT NOT NULL, reserved_usd REAL NOT NULL, cost_usd REAL,
             status TEXT NOT NULL)''')
         conn.execute('CREATE INDEX IF NOT EXISTS model_usage_day ON model_usage(day, provider, scenario)')
+        conn.execute('CREATE TABLE IF NOT EXISTS completed_reviews (day TEXT PRIMARY KEY)')
         return conn
 
     def reserve(self, provider, model, scenario, prompt, max_output):
@@ -89,8 +99,10 @@ class Ledger:
             if provider == 'openai':
                 if any(status != 'success' or cost is None or not math.isfinite(cost) or cost < 0 or cost > held for held, cost, status, _ in all_rows):
                     raise BudgetExceeded('存在未结算或异常请求')
-                if scenario == "consultation" and not any(row[3] == "review" for row in all_rows):
-                    raise BudgetExceeded("自动审核优先，咨询暂停")
+                if scenario == "consultation":
+                    complete = conn.execute("SELECT 1 FROM completed_reviews WHERE day=?", (day,)).fetchone()
+                    if not complete or not any(row[3] == "review" for row in all_rows):
+                        raise BudgetExceeded("自动审核及最终研判完成前，咨询暂停")
                 total_spent = sum(Decimal(str(row[1])) for row in all_rows)
                 if total_spent + Decimal(str(reserve)) > total_limit:
                     raise BudgetExceeded("OpenAI 每日总额度不足")

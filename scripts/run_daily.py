@@ -18,7 +18,7 @@ from research_sections import BASE_RESEARCH
 from evidence import source_grade, validate_batch
 from openai_review import review, check_model_access
 from article_evidence import enrich_candidates
-from model_ledger import Ledger, price_table
+from model_ledger import Ledger, price_table, record_review_completion
 from review_limits import review_limits, CONFIG_ERRORS
 from review_store import archive_reviews, init_review_db
 
@@ -119,6 +119,7 @@ def archive_to_db(data: dict[str, Any]) -> None:
         init_db(conn)
         init_review_db(conn)
         archive_reviews(conn, data)
+        record_review_completion(conn, data["report_date"], bool(data.get("gpt_final")))
         conn.execute(
             """
             INSERT OR REPLACE INTO reports_meta

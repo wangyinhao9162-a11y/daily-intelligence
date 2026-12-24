@@ -140,6 +140,21 @@ def main():
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     assert not errors, errors
                     page.close()
+                for mode in ("light", "dark"):
+                    phone = browser.new_page(viewport={"width": 390, "height": 844}, color_scheme=mode)
+                    expected = "rgb(16, 39, 32)" if mode == "dark" else "rgb(243, 240, 231)"
+                    for path in ("index.html", "review.html", "workbench.html", "assistant.html", "costs.html",
+                                 "reports/index.html", "reports/2026-12-24/index.html"):
+                        response = phone.goto(f"{base}/{path}")
+                        assert response.ok, path
+                        expect(phone.locator(".masthead nav a")).to_have_count(5)
+                        expect(phone.locator("html")).to_have_attribute("data-theme", mode)
+                        assert phone.evaluate("getComputedStyle(document.body).backgroundColor") == expected, path
+                        assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
+                    response = phone.goto(f"{base}/reports/2026-12-01/index.html")
+                    assert response.ok
+                    expect(phone.get_by_role("heading", name="每日投资·科技·能源简报", exact=True)).to_be_visible()
+                    phone.close()
                 browser.close()
         finally:
             server.shutdown()
