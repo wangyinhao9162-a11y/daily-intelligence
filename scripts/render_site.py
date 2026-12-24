@@ -52,9 +52,11 @@ def report_summary(data):
 def page(title, prefix, main, footer="", current="", issue=False):
     tools = f'<script defer src="{prefix}assets/simulator.js?v=5"></script>' if issue else ""
     nav = []
-    for key, path, label in (("home", "index.html", "每日情报"), ("review", "review.html", "AI 自动审核"), ("workbench", "workbench.html", "产业情报工作台"), ("assistant", "assistant.html", "AI 研究助手"), ("costs", "costs.html", "系统与成本中心")):
+    for key, path, label in (("home", "index.html", "每日情报"), ("workbench", "workbench.html", "产业情报工作台"), ("archive", "reports/index.html", "历史归档")):
         active = ' aria-current="page"' if key == current else ""
         nav.append(f'<a href="{prefix}{path}"{active}>{label}</a>')
+    costs = f'<a href="{prefix}costs.html">系统与成本中心</a>'
+    footer = f"{footer} · {costs}" if footer else costs
     markup = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
