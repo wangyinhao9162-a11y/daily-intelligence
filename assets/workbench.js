@@ -50,9 +50,15 @@ async function init() {
   }
   function render() {
     const cutoff = new Date(last + 'T00:00:00Z');
-    cutoff.setUTCDate(cutoff.getUTCDate() - Number(el('range').value) + 1);
+    const range = el('range').value;
+    const allHistory = range === 'all';
+    if (!allHistory) cutoff.setUTCDate(cutoff.getUTCDate() - Number(range) + 1);
     const query = (el('query').value + ' ' + el('company').value).trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const matches = row => row.date >= cutoff.toISOString().slice(0, 10) && query.every(q => Object.values(row).join(' ').toLowerCase().includes(q));
+    const includesTerms = row => {
+      const text = Object.values(row).join(' ').toLowerCase();
+      return query.every(term => text.includes(term));
+    };
+    const matches = row => (allHistory || row.date >= cutoff.toISOString().slice(0, 10)) && includesTerms(row);
     const rows = data.news.filter(matches);
     const eligible = data.projects.filter(p => matches({...p,date:p.last_seen || p.date}) && (!el('industry').value || p.industry === el('industry').value) && (!el('stage').value || p.stage === el('stage').value));
     const projects = eligible.filter(p => !el('province').value || (p.province || p.region) === el('province').value);
@@ -61,16 +67,18 @@ async function init() {
     el('kpis').replaceChildren(...[['新闻', rows.length], ['官方信源 S/A', rows.filter(r => ['S','A'].includes(r.grade)).length], ['项目线索', projects.length]].map(([label,count]) => { const box = card(label, []); box.append(node('div', String(count), 'wb-kpi')); return box; }));
     const counts = {};
     rows.forEach(r => counts[r.domain || '其他'] = (counts[r.domain || '其他'] || 0) + 1);
-    el('trends').replaceChildren(node('p', '归档新闻数量（条） · 来源：历史日报 · ' + el('range').value + ' 天'));
+    el('trends').replaceChildren(node('p', '归档新闻数量（条） · 来源：历史日报 · ' + (allHistory ? '全部历史' : range + ' 天')));
     for (const [domain, count] of Object.entries(counts)) {
       const bar = node('div', undefined, 'wb-bar'); bar.style.width = (100 * count / rows.length) + '%';
       el('trends').append(node('p', domain + ' · ' + count), bar);
     }
-    const start = cutoff.toISOString().slice(0,10);
-    const prior = new Date(cutoff);
-    prior.setUTCDate(prior.getUTCDate()-Number(el('range').value));
-    const previousCount = data.news.filter(r=>r.date>=prior.toISOString().slice(0,10)&&r.date<start&&query.every(q=>Object.values(r).join(' ').toLowerCase().includes(q))).length;
-    el('trends').append(node('p','前一等长窗口 '+previousCount+' 条 · 本窗口 '+rows.length+' 条','wb-muted'));
+    if (!allHistory) {
+      const start = cutoff.toISOString().slice(0, 10);
+      const prior = new Date(cutoff);
+      prior.setUTCDate(prior.getUTCDate() - Number(range));
+      const previousCount = data.news.filter(r => r.date >= prior.toISOString().slice(0,10) && r.date < start && includesTerms(r)).length;
+      el('trends').append(node('p', '前一等长窗口 '+previousCount+' 条 · 本窗口 '+rows.length+' 条', 'wb-muted'));
+    }
     if (!rows.length) el('trends').append(node('p','无匹配数据'));
     el('projects').replaceChildren(...projects.map(p => {
       const box = card(p.project, [({verified:'已验证机会',invalid:'已失效项目'}[p.verification]||'待核验线索')+' · '+p.region + ' · ' + p.stage, '业主 ' + p.owner, '预算 ' + p.budget, '信源 ' + p.grade + ' · 机会 ' + p.tier_code, '更新 ' + p.date, p.fit]);

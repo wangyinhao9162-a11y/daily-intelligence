@@ -296,9 +296,13 @@ window.VizLib = (function () {
         <button class="mode-btn" id="mode-3m" onclick="setReadMode('mode-3m', this)">3分钟精华</button>
         <button class="mode-btn active" id="mode-15m" onclick="setReadMode('mode-15m', this)">15分钟深度</button>
       </div>
-      <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
       <button class="btn" onclick="window.print()">🖨️ PDF</button>
-      <a class="btn" href="../index.html">📚 历史归档</a>
+      <nav class="topbar-actions" aria-label="站点导航">
+        <a class="btn" href="../../index.html">每日情报</a>
+        <a class="btn" href="../../workbench.html">产业情报工作台</a>
+        <a class="btn" href="../index.html">历史归档</a>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
+      </nav>
     </div>
   </header>
 
@@ -1027,5 +1031,6 @@ window.VizLib = (function () {
     renderCtrlGroup('calc-controls-arb', arbSchema);
     initAllCharts();
   </script>
+  <footer class="topbar-actions" style="padding: 1rem"><a class="btn" href="../../costs.html">系统与成本中心</a></footer>
 </body>
 </html>

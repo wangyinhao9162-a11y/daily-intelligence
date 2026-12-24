@@ -86,6 +86,9 @@ def main():
 
                     page.locator("#query").fill("没有匹配的测试词")
                     expect(page.locator("#news")).to_contain_text("暂无匹配")
+                    page.locator("#range").select_option("all")
+                    page.locator("#query").fill("2026-12-03")
+                    expect(page.locator("#news article").first).to_contain_text("2026-12-03")
                     page.locator("#query").fill("")
                     page.locator("[data-theme-toggle]").click()
                     assert page.locator("html").get_attribute("data-theme") in ("dark", "light")
@@ -147,13 +150,16 @@ def main():
                                  "reports/index.html", "reports/2026-12-24/index.html"):
                         response = phone.goto(f"{base}/{path}")
                         assert response.ok, path
-                        expect(phone.locator(".masthead nav a")).to_have_count(5)
+                        expect(phone.locator(".masthead nav a")).to_have_text(["每日情报", "产业情报工作台", "历史归档"])
+                        expect(phone.locator("footer").get_by_role("link", name="系统与成本中心")).to_be_visible()
                         expect(phone.locator("html")).to_have_attribute("data-theme", mode)
                         assert phone.evaluate("getComputedStyle(document.body).backgroundColor") == expected, path
                         assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
                     response = phone.goto(f"{base}/reports/2026-12-01/index.html")
                     assert response.ok
                     expect(phone.get_by_role("heading", name="每日投资·科技·能源简报", exact=True)).to_be_visible()
+                    expect(phone.get_by_role("navigation", name="站点导航").get_by_role("link")).to_have_text(["每日情报", "产业情报工作台", "历史归档"])
+                    expect(phone.locator("footer").get_by_role("link", name="系统与成本中心")).to_be_visible()
                     phone.close()
                 browser.close()
         finally:
