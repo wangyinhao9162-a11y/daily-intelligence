@@ -66,6 +66,11 @@ async function init() {
       const bar = node('div', undefined, 'wb-bar'); bar.style.width = (100 * count / rows.length) + '%';
       el('trends').append(node('p', domain + ' · ' + count), bar);
     }
+    const start = cutoff.toISOString().slice(0,10);
+    const prior = new Date(cutoff);
+    prior.setUTCDate(prior.getUTCDate()-Number(el('range').value));
+    const previousCount = data.news.filter(r=>r.date>=prior.toISOString().slice(0,10)&&r.date<start&&query.every(q=>Object.values(r).join(' ').toLowerCase().includes(q))).length;
+    el('trends').append(node('p','前一等长窗口 '+previousCount+' 条 · 本窗口 '+rows.length+' 条','wb-muted'));
     if (!rows.length) el('trends').append(node('p','无匹配数据'));
     el('projects').replaceChildren(...projects.map(p => {
       const box = card(p.project, [({verified:'已验证机会',invalid:'已失效项目'}[p.verification]||'待核验线索')+' · '+p.region + ' · ' + p.stage, '业主 ' + p.owner, '预算 ' + p.budget, '信源 ' + p.grade + ' · 机会 ' + p.tier_code, '更新 ' + p.date, p.fit]);
@@ -79,12 +84,6 @@ async function init() {
       const box = node('article'); box.append(node('h3',r.title),node('p',r.date+' · '+r.source+' · 信源 '+r.grade,'wb-muted'),node('p',r.summary || r.analysis || '待原文核验'),link(r.url,'原始信源')); return box;
     }));
     if (!rows.length) el('news').append(node('p','暂无匹配历史新闻'));
-  }
-  const costs=el('costs');
-  const entries=data.model_usage || [];
-  if (!entries.length) costs.append(node('p','暂无已记录模型调用。'));
-  else for (const entry of entries) {
-    costs.append(node('p',entry.requested_at+' · '+entry.model+' · '+entry.scenario+' · '+entry.status+' · 输入 '+(entry.input_tokens ?? '未知')+' · 缓存 '+(entry.cached_tokens ?? '未知')+' · 输出 '+(entry.output_tokens ?? '未知')+' · '+(entry.cost_usd===null?'预留 $'+entry.reserved_usd.toFixed(6):'估算 $'+entry.cost_usd.toFixed(6))));
   }
   ['range','query','company','province','industry','stage'].forEach(id => el(id).addEventListener('input', render)); render();
 }

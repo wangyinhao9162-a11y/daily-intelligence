@@ -7,7 +7,7 @@ from collect_news import safe_url
 from project_identity import identity, update_project
 from review_store import STATUS_LABELS
 from model_ledger import price_table
-from review_limits import review_limits, CONFIG_ERRORS
+from review_limits import review_limits, openai_partitions, CONFIG_ERRORS
 import hashlib
 
 
@@ -19,7 +19,7 @@ def build_index(base, entries):
     watchlist = json.loads((base / 'config/watchlist.json').read_text())
     news, projects, editions, reviews = [], {}, [], []
     for day, report in reversed(entries):
-        editions.append({'date': day, 'headline': report.get('headline', ''), 'summary': report.get('executive_summary', ''), 'url': f'reports/{day}/index.html'})
+        editions.append({'date': day, 'screened': len(report.get('news_items', [])) if (report.get('generation') or {}).get('provider') == 'deepseek' else None, 'headline': report.get('headline', ''), 'summary': report.get('executive_summary', ''), 'url': f'reports/{day}/index.html'})
         recorded = {r.get('news_id'):r for r in report.get('evidence_reviews', []) if r.get('status') in STATUS_LABELS}
         for row in report.get('news_items', []):
             url = safe_url(row.get('source_url', ''))
@@ -47,10 +47,12 @@ def build_index(base, entries):
     price=price_table()['openai']
     try:
         budget = float(review_limits(price).budget)
+        total, _, consultation = map(float, openai_partitions(price))
     except CONFIG_ERRORS:
-        budget = None
-    data['review_budget'] = {'automatic':budget, 'interaction':price['daily_chat_usd']}
+        budget = total = consultation = None
+    data['review_budget'] = {'total':total,'automatic':budget,'interaction':consultation}
     data['openai_cumulative_cost_usd'] = 0
+    data['daily_model_totals'] = []
     if db.is_file():
         with sqlite3.connect(f'file:{db}?mode=ro', uri=True) as conn:
             conn.row_factory = sqlite3.Row
@@ -62,6 +64,14 @@ def build_index(base, entries):
                 data['reviews']=sorted(by_id.values(),key=lambda r:r['date'],reverse=True)
             if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='model_usage'").fetchone():
                 data["openai_cumulative_cost_usd"] = conn.execute("SELECT COALESCE(SUM(cost_usd),0) FROM model_usage WHERE provider='openai'").fetchone()[0]
+                data['daily_model_totals'] = [dict(row) for row in conn.execute("""
+                    SELECT day, provider, scenario, COUNT(*) AS calls,
+                           SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens,
+                           SUM(CASE WHEN status='success' THEN 0 ELSE MAX(reserved_usd-COALESCE(cost_usd,0),0) END) AS unresolved_usd,
+                           SUM(cost_usd) AS cost_usd, COUNT(cost_usd) AS settled,
+                           SUM(CASE WHEN status='success' AND cost_usd BETWEEN 0 AND reserved_usd THEN 0 ELSE 1 END) AS abnormal
+                    FROM model_usage GROUP BY day, provider, scenario ORDER BY day DESC
+                """)]
                 data['model_usage'] = [dict(row) for row in conn.execute("SELECT day, requested_at, provider, model, scenario, input_tokens, cached_tokens, output_tokens, price_json, reserved_usd, cost_usd, status FROM model_usage ORDER BY requested_at DESC LIMIT 200")]
     by_url={(r['date'],r['url']):r for r in data['reviews']}
     for row in data['news']:

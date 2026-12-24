@@ -49,7 +49,7 @@ def report_summary(data):
 def page(title, prefix, main, footer="", current="", issue=False):
     tools = f'<script defer src="{prefix}assets/simulator.js?v=5"></script>' if issue else ""
     nav = []
-    for key, path, label in (("home", "index.html", "每日情报"), ("review", "review.html", "自动审核"), ("workbench", "workbench.html", "情报工作台"), ("archive", "reports/index.html", "历史归档"), ("assistant", "assistant.html", "GPT 助手")):
+    for key, path, label in (("home", "index.html", "每日情报"), ("review", "review.html", "AI 自动审核"), ("workbench", "workbench.html", "产业情报工作台"), ("assistant", "assistant.html", "AI 研究助手"), ("costs", "costs.html", "系统与成本中心")):
         active = ' aria-current="page"' if key == current else ""
         nav.append(f'<a href="{prefix}{path}"{active}>{label}</a>')
     markup = f"""<!doctype html>
@@ -58,16 +58,16 @@ def page(title, prefix, main, footer="", current="", issue=False):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}｜每日产业情报</title>
-  <link rel="stylesheet" href="{prefix}assets/briefing.css?v=5">
-  <link rel="stylesheet" href="{prefix}assets/workbench.css?v=5">
-  <script defer src="{prefix}assets/briefing.js?v=5"></script>
+  <link rel="stylesheet" href="{prefix}assets/briefing.css?v=52">
+  <link rel="stylesheet" href="{prefix}assets/workbench.css?v=52">
+  <script defer src="{prefix}assets/briefing.js?v=52"></script>
   {tools}
 </head>
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="masthead">
   <div class="shell topline">
-    <a class="brand" href="{prefix}index.html">每日产业情报</a>
+    <a class="brand" href="{prefix}index.html">Daily Intelligence</a>
     <nav aria-label="站点导航">
       {"".join(nav)}
       <button type="button" class="button" data-theme-toggle aria-pressed="false">深色模式</button>
@@ -346,8 +346,6 @@ def rebuild_indexes(base, settings):
     audit_by_url = {r.get("url"): r for r in audit_index.get("reviews", []) if r.get("date") == day}
     audit_rows = list(audit_by_url.values())
     audit_counts = Counter(r.get("status", "pending") for r in audit_rows)
-    paid = [row for row in audit_index.get("model_usage", []) if row["provider"] == "openai" and row["day"] == day]
-    audit_spent = sum(row.get("cost_usd") or 0 for row in paid)
     signals = []
     for key, label in DOMAIN_LABELS.items():
         item = next((row for row in news if domain_of(row) == key), None)
@@ -392,14 +390,19 @@ def rebuild_indexes(base, settings):
         f'<section><div class="section-head"><h2>今日 GPT 自动审核</h2><a href="review.html">查看审核中心 →</a></div>'
         f'<div class="review-summary"><span>已审核 <strong>{sum(1 for r in audit_rows if r.get("reviewed_at") and r.get("status") in ("passed","warning","conflict"))}</strong></span>'
         f'<span>通过 <strong>{audit_counts["passed"]}</strong></span><span>待核验 <strong>{sum(audit_counts[k] for k in ("pending","warning","manual_review","processing","failed"))}</strong></span>'
-        f'<span>模型分歧 <strong>{audit_counts["conflict"]}</strong></span><span>GPT 费用 <strong>${audit_spent:.6f}</strong></span></div></section>'
+        f'<span>模型分歧 <strong>{audit_counts["conflict"]}</strong></span></div></section>'
     )
+    opportunities = latest.get("opportunities") or []
+    policy = [row for row in news if any(word in row["title"] for word in ("政策","办法","通知","规定","意见","规则"))]
+    policy_items = "".join(f'<li><a href="{href}#{e(row.get("id",""))}">{e(row["title"])}</a></li>' for row in policy[:4])
+    opportunity_items = "".join(f'<li>{e(row.get("project",""))} · {e(row.get("tier","待核验"))}</li>' for row in opportunities[:4])
+    policy_section = f'<section><div class="section-head"><h2>重要政策</h2></div>{f"<ul>{policy_items}</ul>" if policy_items else "<p>本期暂无收录的政策动态。</p>"}</section>'
     body = (
         f'{cover}<div class="status"><strong>简报生成</strong> {e(published)} 北京时间{kind}'
         f'<p data-edition="{day}" data-generated-at="{e(generation_time)}" data-schedule="{e(schedule)}" '
         f'data-recovery="{e(recovery)}" role="status">每日 {e(schedule)} 计划触发，{e(recovery)} 补跑。</p></div>'
-        f'{audit_section}{signals_section}<section><div class="section-head"><h2>商业机会与企业追踪</h2><a href="workbench.html">查看历史项目与产业趋势 →</a></div>'
-        f'<p>本期项目线索 {len(latest.get("opportunities", []))} 条 · 新闻 {len(news)} 条</p></section><section class="research-preview"><div class="section-head"><h2>专题图解</h2>'
+        f'{policy_section}{signals_section}{audit_section}<section><div class="section-head"><h2>商业机会与企业追踪</h2><a href="workbench.html">查看历史项目与产业趋势 →</a></div>'
+        f'{f"<ul>{opportunity_items}</ul>" if opportunity_items else "<p>本期暂无项目线索。</p>"}</section><section class="research-preview"><div class="section-head"><h2>专题图解</h2>'
         f'<a href="{href}{"#research" if latest.get("headline") else ""}">阅读全文中的专题</a></div>'
         f'{cover_figure()}</section>'
         f'<section><div class="section-head"><h2>近期简报</h2><a href="reports/index.html">全部 {len(entries)} 期 →</a></div>'

@@ -20,17 +20,8 @@ export default {
     if(request.method==="OPTIONS") return new Response(null,{status:204,headers:cors});
     if(request.method!=="POST") return json({error:"Method denied"},405,cors);
     if(!authorized(request.headers.get("Authorization"),env.ACCESS_TOKEN)) return json({error:"需要有效授权"},401,cors);
-    if(!env.OPENAI_API_KEY) return json({error:"服务尚未配置"},503,cors);
-    const size=Number(request.headers.get("Content-Length")||0);
-    if(size>MAX_BYTES) return json({error:"请求过大"},413,cors);
-    const reader=request.body?.getReader(); if(!reader) return json({error:"缺少请求"},400,cors);
-    let total=0;const chunks=[];
-    while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>MAX_BYTES){await reader.cancel();return json({error:"请求过大"},413,cors);}chunks.push(value);}
-    const bytes=new Uint8Array(total);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
-    const payload=new TextDecoder().decode(bytes);
-    const target=env.BUDGET.get(env.BUDGET.idFromName("personal"));
-    const result=await target.fetch("https://internal/chat",{method:"POST",body:payload});
-    return new Response(result.body,{status:result.status,headers:{...cors,"Content-Type":"application/json"}});
+    // The legacy Worker does not own the shared SQLite budget.
+    return json({error:"付费咨询尚未接入共享账本"},503,cors);
   }
 };
 export class Budget {

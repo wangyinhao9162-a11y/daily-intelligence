@@ -113,8 +113,8 @@ class V51ReviewTests(unittest.TestCase):
 
     def test_budget_stops_calls(self):
         with patch.dict(os.environ,{'OPENAI_MAX_INPUT_TOKENS':'50000'}):
-            request = self.ledger.reserve('openai','gpt-6.1-terra','review','x'*39000,1800)
-            self.ledger.finish(request,'success',(39000,0,1800))
+            request = self.ledger.reserve('openai','gpt-6.1-terra','review','x'*29000,1800)
+            self.ledger.finish(request,'success',(29000,0,1800))
         with patch.dict(os.environ,{'OPENAI_API_KEY':'fixture','OPENAI_REVIEW_ENABLED':'true'}),patch('openai_review.urlopen') as gpt:
             result=review(copy.deepcopy(self.data),CONFIG,[SOURCE],self.ledger)
         gpt.assert_not_called()

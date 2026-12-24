@@ -55,3 +55,10 @@ test('OpenAI request uses redirect error and does not follow a redirect',async()
  globalThis.fetch=async(url,options)=>{calls++;assert.equal(url,'https://api.openai.com/v1/chat/completions');assert.equal(options.redirect,'error');throw new TypeError('redirect blocked');};
  try{const response=await budget.fetch(new Request('https://internal/chat',{method:'POST',body:JSON.stringify({question:'test',evidence:[]})}));assert.equal(response.status,502);assert.equal(calls,1);}finally{globalThis.fetch=previous;}
 });
+
+test('legacy public Worker cannot bypass shared budget with a valid token',async()=>{
+ const response=await worker.fetch(new Request('https://worker.example/chat',{
+  method:'POST', headers:{Origin:'https://site.example',Authorization:'Bearer fixture'}
+ }),{ALLOWED_ORIGIN:'https://site.example',ACCESS_TOKEN:'fixture',OPENAI_API_KEY:'mock'});
+ assert.equal(response.status,503);
+});

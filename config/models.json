@@ -6,8 +6,9 @@
     "cached": 0.05,
     "output": 5.0,
     "context": 1050000,
-    "daily_review_usd": 0.05,
-    "daily_chat_usd": 0.05,
+    "daily_total_usd": 0.05,
+    "daily_review_usd": 0.04,
+    "daily_chat_usd": 0.01,
     "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
   },
   "deepseek": {

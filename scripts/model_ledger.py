@@ -1,13 +1,14 @@
 """Persistent paid-request ledger. Reserve conservatively; settle provider-reported usage."""
 import json
 import math
+import os
 from decimal import Decimal
 import sqlite3
 import uuid
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from review_limits import review_limits, CONFIG_ERRORS
+from review_limits import review_limits, openai_partitions, CONFIG_ERRORS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,21 +64,37 @@ class Ledger:
                     raise BudgetExceeded('临近预算日切换，暂停付费调用')
             try:
                 limits = review_limits(price)
+                total_limit, _, consultation_limit = openai_partitions(price)
             except CONFIG_ERRORS:
                 raise BudgetExceeded('审核价格或限制无效') from None
             if input_bound > limits.input_tokens or max_output > limits.output_tokens:
                 raise BudgetExceeded('超过单次 Token 限额')
-            limit, calls_limit = limits.budget, limits.calls
+            if scenario not in ("review", "consultation"):
+                raise BudgetExceeded("未知 OpenAI 预算场景")
+            if scenario == "consultation" and os.getenv("OPENAI_CONSULTATION_ENABLED") != "true":
+                raise BudgetExceeded("付费咨询未启用")
+            limit = limits.budget if scenario == "review" else consultation_limit
+            calls_limit = limits.calls
         reserve = cost_usd(price, input_bound, 0, max_output)
         price.update(input_bound=input_bound, output_bound=max_output)
         day = self.now.date().isoformat()
         request_id = uuid.uuid4().hex
         with self.connect() as conn:
             conn.execute('BEGIN IMMEDIATE')
-            rows = conn.execute('SELECT reserved_usd,cost_usd,status FROM model_usage WHERE day=? AND provider=? AND scenario=?', (day, provider, scenario)).fetchall()
-            if provider == 'openai' and any(status != 'success' or cost is None or not math.isfinite(cost) or cost < 0 or cost > held for held, cost, status in rows):
-                raise BudgetExceeded('存在未结算或异常请求')
-            spent = sum(Decimal(str(held if cost is None else cost)) for held, cost, _ in rows)
+            all_rows = conn.execute(
+                'SELECT reserved_usd,cost_usd,status,scenario FROM model_usage WHERE day=? AND provider=?',
+                (day, provider),
+            ).fetchall()
+            rows = [row for row in all_rows if row[3] == scenario]
+            if provider == 'openai':
+                if any(status != 'success' or cost is None or not math.isfinite(cost) or cost < 0 or cost > held for held, cost, status, _ in all_rows):
+                    raise BudgetExceeded('存在未结算或异常请求')
+                if scenario == "consultation" and not any(row[3] == "review" for row in all_rows):
+                    raise BudgetExceeded("自动审核优先，咨询暂停")
+                total_spent = sum(Decimal(str(row[1])) for row in all_rows)
+                if total_spent + Decimal(str(reserve)) > total_limit:
+                    raise BudgetExceeded("OpenAI 每日总额度不足")
+            spent = sum(Decimal(str(held if cost is None else cost)) for held, cost, _, _ in rows)
             if spent + Decimal(str(reserve)) > limit or len(rows) >= calls_limit:
                 raise BudgetExceeded('每日模型额度不足')
             conn.execute('INSERT INTO model_usage VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, NULL, ?, ?, NULL, ?)', (request_id, day, self.now.isoformat(), provider, model, scenario, json.dumps(price), reserve, 'reserved'))

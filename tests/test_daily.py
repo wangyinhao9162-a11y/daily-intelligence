@@ -64,7 +64,7 @@ class DailyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             (base / "assets").symlink_to(ROOT / "assets", target_is_directory=True)
-            for page in ("workbench.html", "assistant.html", "review.html"):
+            for page in ("workbench.html", "assistant.html", "review.html", "costs.html"):
                 (base / page).symlink_to(ROOT / page)
             folder = base / "reports/2026-12-03"
             with patch.object(run_daily, "BASE_DIR", base), patch.object(run_daily, "DB_PATH", base / "data/test.db"), \
@@ -122,7 +122,7 @@ class DailyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             (base / "assets").symlink_to(ROOT / "assets", target_is_directory=True)
-            for page in ("workbench.html", "assistant.html", "review.html"):
+            for page in ("workbench.html", "assistant.html", "review.html", "costs.html"):
                 (base / page).symlink_to(ROOT / page)
             folder = base / "reports/2026-12-03"
             db = base / "data/intelligence.db"
