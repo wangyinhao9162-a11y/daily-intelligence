@@ -68,3 +68,13 @@ class V52BudgetTests(unittest.TestCase):
         self.assertLess(review_job.index("name: openai-budget-"),review_job.index("secrets.OPENAI_API_KEY"))
         self.assertIn("if: steps.reserve.outcome == 'success'",review_job)
         self.assertIn("needs.review.result == 'success' || needs.review.result == 'skipped'",publish)
+
+
+    def test_pages_release_cannot_inject_model_credentials_or_schedule_review(self):
+        yaml = (Path(__file__).resolve().parents[1] / ".github/workflows/daily.yml").read_text()
+        generate, rest = yaml.split("\n  review:\n", 1)
+        self.assertIn('PAID_RELEASE_ENABLED: "false"', generate)
+        for line in generate.splitlines():
+            if "secrets." in line:
+                self.assertIn("env.PAID_RELEASE_ENABLED == 'true' &&", line)
+        self.assertIn("if: false && github.ref", rest.split("\n  publish:\n", 1)[0])
