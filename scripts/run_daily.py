@@ -15,6 +15,8 @@ from zoneinfo import ZoneInfo
 from collect_news import DEFAULT_MODELS, clean, collect, generate, model_payload, title_key
 from render_site import bounded_summary, render_markdown, render_report, rebuild_indexes
 from research_sections import BASE_RESEARCH
+from evidence import source_grade, validate_batch
+from openai_review import review
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "data" / "intelligence.db"
@@ -79,6 +81,9 @@ def init_db(conn: sqlite3.Connection) -> None:
             next_milestone TEXT NOT NULL,
             priority TEXT NOT NULL
         );
+        CREATE INDEX IF NOT EXISTS news_report_date ON news_items(report_date);
+        CREATE INDEX IF NOT EXISTS news_fingerprint ON news_items(fingerprint);
+        CREATE INDEX IF NOT EXISTS opportunity_report_date ON opportunities(report_date);
         """
     )
 
@@ -240,6 +245,7 @@ def select_news(payload, candidates, settings, analyzed):
             "title": row["title"], "published_at": row["published_at"], "published_date": row["published_at"][:10],
             "event_date": "", "source_id": row["id"], "source_name": row["source_name"],
             "source_url": row["url"], "source_kind": row["source_kind"],
+            "source_grade": source_grade(row, read_json(BASE_DIR / "config/sources.json")),
             "info_tag": row["source_kind"],
             "window": "24小时内" if row["age_hours"] <= settings["lookback_hours_primary"] else "72小时补充",
             "summary": row["excerpt"], "key_metrics": metrics,
@@ -363,7 +369,7 @@ key_metrics 只允许逐字摘录信源标题/摘要里的指标片段。没有�
 
 
 def get_report(candidates, settings, capture, watchlist, now, number):
-    preferred = os.getenv("REPORT_PROVIDER", "").strip().lower() or "gemini"
+    preferred = os.getenv("REPORT_PROVIDER", "").strip().lower() or "deepseek"
     if preferred not in DEFAULT_MODELS:
         raise ValueError("REPORT_PROVIDER 只能为 gemini 或 deepseek")
     prompt = build_prompt(candidates, settings, watchlist, now)
@@ -378,6 +384,7 @@ def get_report(candidates, settings, capture, watchlist, now, number):
             payload = model_payload(generate(provider, model, key, prompt))
             if not clean(payload.get("headline")) or not clean(payload.get("executive_summary")):
                 raise ValueError("缺少标题或摘要")
+            validate_batch(payload, candidates)
             data = prepare_report(payload, candidates, settings, capture, now, number, provider, model)
         except RuntimeError as exc:
             print(f"[生成] {provider} 不可用（{exc}）")
@@ -385,7 +392,7 @@ def get_report(candidates, settings, capture, watchlist, now, number):
             print(f"[生成] {provider} 响应为空或未通过格式与信源校验")
         else:
             print(f"[生成] {provider} / {model} · {len(data['news_items'])} 条")
-            return data
+            return review(data, read_json(BASE_DIR / "config/sources.json"))
     print("::warning::模型不可用，本期按公开 RSS 发布信源速览；后续运行可补分析")
     payload = {"news_items": [{"source_id": c["id"]} for c in candidates]}
     return prepare_report(payload, candidates, settings, capture, now, number, "rss", "")

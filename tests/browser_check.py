@@ -17,7 +17,7 @@ def main():
         issue = "reports/2026-12-02/index.html"
         try:
             with sync_playwright() as browser_api:
-                browser = browser_api.chromium.launch()
+                browser = browser_api.chromium.launch(channel="chromium")
                 for width in (1440, 390, 320):
                     page = browser.new_page(viewport={"width": width, "height": 844})
                     errors = []
@@ -72,6 +72,23 @@ def main():
                     expect(search).to_be_focused()
                     expect(search).to_have_value("")
                     assert "?q=" not in page.url
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.goto(f"{base}/workbench.html")
+                    expect(page.locator("#status")).to_contain_text("归档实际记录")
+                    expect(page.locator("#kpis .wb-kpi")).to_have_count(3)
+                    page.locator("#query").fill("没有匹配的测试词")
+                    expect(page.locator("#news")).to_contain_text("暂无匹配")
+                    page.locator("#query").fill("")
+                    page.locator("[data-theme-toggle]").click()
+                    assert page.locator("html").get_attribute("data-theme") in ("dark", "light")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.goto(f"{base}/assistant.html")
+                    page.locator("#question").fill("虚拟电厂")
+                    page.locator("#submit").click()
+                    expect(page.locator("#messages")).to_contain_text("产业情报助手")
+                    expect(page.locator("#messages")).to_contain_text("历史资料")
+                    page.locator("#clear").click()
+                    expect(page.locator("#messages")).to_be_empty()
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     assert not errors, errors
                     page.close()

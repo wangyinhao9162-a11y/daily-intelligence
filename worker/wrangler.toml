@@ -1,0 +1,11 @@
+name = "daily-intelligence-assistant"
+main = "index.js"
+compatibility_date = "2026-12-24"
+[vars]
+ALLOWED_ORIGIN = "https://wangyinhao9162-a11y.github.io"
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "Budget"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Budget"]

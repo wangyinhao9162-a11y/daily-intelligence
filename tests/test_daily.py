@@ -64,6 +64,8 @@ class DailyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             (base / "assets").symlink_to(ROOT / "assets", target_is_directory=True)
+            for page in ("workbench.html", "assistant.html"):
+                (base / page).symlink_to(ROOT / page)
             folder = base / "reports/2026-12-03"
             with patch.object(run_daily, "BASE_DIR", base), patch.object(run_daily, "DB_PATH", base / "data/test.db"), \
                     patch.object(validate_report, "BASE", base):
@@ -102,7 +104,7 @@ class DailyTests(unittest.TestCase):
 
     def test_gemini_quota_falls_back_to_deepseek(self):
         answer = {"headline": "配网采购动态", "executive_summary": "公开标题提供采购线索", "news_items": [choice()]}
-        with patch.dict(os.environ, {"GEMINI_API_KEY": "fixture", "DEEPSEEK_API_KEY": "fixture"}, clear=True), \
+        with patch.dict(os.environ, {"REPORT_PROVIDER": "gemini", "GEMINI_API_KEY": "fixture", "DEEPSEEK_API_KEY": "fixture"}, clear=True), \
                 patch.object(run_daily, "generate", side_effect=[RuntimeError("HTTP 429"), json.dumps(answer)]) as generate:
             data = run_daily.get_report([candidate()], SETTINGS, CAPTURE, {}, NOW, 3)
         self.assertEqual([call.args[0] for call in generate.call_args_list], ["gemini", "deepseek"])
@@ -120,6 +122,8 @@ class DailyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             (base / "assets").symlink_to(ROOT / "assets", target_is_directory=True)
+            for page in ("workbench.html", "assistant.html"):
+                (base / page).symlink_to(ROOT / page)
             folder = base / "reports/2026-12-03"
             db = base / "data/intelligence.db"
             candidates = [candidate(), candidate(2)]

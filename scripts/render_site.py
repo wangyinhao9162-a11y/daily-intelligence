@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import date
 from html import escape
 
+from workbench import build_index
 from research_sections import BASE_RESEARCH, compact_thesis, cover_figure, market_panel, research_panel, simulator
 
 DOMAIN_LABELS = {
@@ -47,7 +48,7 @@ def report_summary(data):
 def page(title, prefix, main, footer="", current="", issue=False):
     tools = f'<script defer src="{prefix}assets/simulator.js?v=5"></script>' if issue else ""
     nav = []
-    for key, path, label in (("home", "index.html", "首页"), ("archive", "reports/index.html", "历史归档")):
+    for key, path, label in (("home", "index.html", "首页"), ("archive", "reports/index.html", "历史归档"), ("workbench", "workbench.html", "情报工作台"), ("assistant", "assistant.html", "GPT 助手")):
         active = ' aria-current="page"' if key == current else ""
         nav.append(f'<a href="{prefix}{path}"{active}>{label}</a>')
     markup = f"""<!doctype html>
@@ -57,6 +58,7 @@ def page(title, prefix, main, footer="", current="", issue=False):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}｜每日产业情报</title>
   <link rel="stylesheet" href="{prefix}assets/briefing.css?v=5">
+  <link rel="stylesheet" href="{prefix}assets/workbench.css?v=5">
   <script defer src="{prefix}assets/briefing.js?v=5"></script>
   {tools}
 </head>
@@ -124,7 +126,7 @@ def news_card(item):
   {excerpt}
   {f'<ul class="metrics">{metrics}</ul>' if metrics else ''}
   {analysis}{risk}{action}
-  <div class="evidence">{e(item['source_name'])} · {e(item['source_kind'])} · {source_link(item['source_url'], item['source_kind'], item['title'])}</div>
+  <div class="evidence">{e(item['source_name'])} · 信源 {e(item.get("source_grade", "待分级"))} · {e(item['source_kind'])} · {source_link(item['source_url'], item['source_kind'], item['title'])}</div>
 </article>
 """
 
@@ -171,6 +173,18 @@ def render_report(data, settings):
         ("news", "情报与证据", 2, news_content),
         ("opportunities", "商业机会", 2, opportunity_panel(data["opportunities"])),
     ]
+    reviews = data.get("evidence_reviews", [])
+    if reviews:
+        review_cards = "".join(
+            f'<article class="card"><h3>{e(row["title"])}</h3>'
+            f'<p>信源 {e(row["source_grade"])} · 审核 {e(row["review_grade"])}</p>'
+            f'<p>DeepSeek：{e(row["deepseek_conclusion"])}</p>'
+            f'<p>GPT：{e(row["gpt_review"] or "尚未复核")}</p>'
+            f'<p>原文摘录：{e(row["quote"] or row["excerpt"] or "缺少正文")}</p>'
+            f'<p>冲突：{e(row["conflicts"])}</p><p>{e(row["final_conclusion"])}</p>'
+            f'<p>待办：{e(row["pending"])}</p></article>' for row in reviews
+        )
+        sections.append(("evidence-review", "双模型证据审核", 2, review_cards))
     followups = "".join(
         f'<article class="card"><div class="meta">优先级 {e(row["priority"])}</div><h3>{e(row["target"])}</h3>'
         f'<p>{e(row["next_milestone"])}</p>{source_link(row["source_url"], "信源直链", row["target"]) if row.get("source_url") else ""}</article>' for row in data["follow_up_items"]
@@ -299,6 +313,7 @@ def rebuild_indexes(base, settings):
     if not entries:
         raise ValueError("没有可供归档的简报")
 
+    build_index(base, entries)
     day, latest = entries[0]
     href = f"reports/{day}/index.html"
     schedule, recovery = settings["daily_schedule_time"], settings["daily_recovery_time"]
@@ -334,11 +349,12 @@ def rebuild_indexes(base, settings):
       <aside class="cover-judgment" aria-labelledby="cover-judgment-title">
         <h2 id="cover-judgment-title">本期判断</h2>
         <p>{e(finding)}</p>
+        <p><a href="assistant.html">进入 GPT 智能助手 →</a></p>
         <p class="cover-next"><strong>下一步核验</strong> {e(next_check)}</p>
       </aside>
       <div class="cover-actions">
         <a class="primary" href="{href}">阅读完整简报</a>
-        <a class="secondary-action" href="reports/index.html">检索历史</a>
+        <a class="secondary-action" href="workbench.html">情报工作台</a>
       </div>
     </section>
     """
@@ -351,7 +367,8 @@ def rebuild_indexes(base, settings):
         f'{cover}<div class="status"><strong>简报生成</strong> {e(published)} 北京时间{kind}'
         f'<p data-edition="{day}" data-generated-at="{e(generation_time)}" data-schedule="{e(schedule)}" '
         f'data-recovery="{e(recovery)}" role="status">每日 {e(schedule)} 计划触发，{e(recovery)} 补跑。</p></div>'
-        f'{signals_section}<section class="research-preview"><div class="section-head"><h2>专题图解</h2>'
+        f'{signals_section}<section><div class="section-head"><h2>商业机会与企业追踪</h2><a href="workbench.html">查看历史项目与产业趋势 →</a></div>'
+        f'<p>本期项目线索 {len(latest.get("opportunities", []))} 条 · 新闻 {len(news)} 条</p></section><section class="research-preview"><div class="section-head"><h2>专题图解</h2>'
         f'<a href="{href}{"#research" if latest.get("headline") else ""}">阅读全文中的专题</a></div>'
         f'{cover_figure()}</section>'
         f'<section><div class="section-head"><h2>近期简报</h2><a href="reports/index.html">全部 {len(entries)} 期 →</a></div>'

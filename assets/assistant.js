@@ -1,0 +1,46 @@
+'use strict';
+const $ = id => document.getElementById(id);
+let history = [], last = '', busy = false;
+function message(role, text, sources = []) {
+  const box = document.createElement('article'); box.className = 'wb-message wb-panel';
+  const title = document.createElement('h3'); title.textContent = role;
+  const content = document.createElement('p'); content.textContent = text;
+  box.append(title, content);
+  sources.forEach(source => {
+    if (!/^https?:\/\//i.test(source.url)) return;
+    const p = document.createElement('p'), a = document.createElement('a');
+    a.href = source.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = source.title; p.append(a); box.append(p);
+  });
+  const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'secondary'; copy.textContent = '复制'; copy.onclick = () => navigator.clipboard.writeText(text); box.append(copy);
+  $('messages').append(box);
+}
+function retrieve(data, question) {
+  const terms = ['虚拟电厂','电网','储能','采购','招标','算电','AI','能源', ...data.companies].filter(t => question.toLowerCase().includes(t.toLowerCase()));
+  const date = question.match(/\d{4}-\d{2}-\d{2}/)?.[0];
+  const days = Number(question.match(/(7|30|90)天/)?.[1] || 7);
+  const cutoff = new Date(data.editions[0].date + 'T00:00:00Z'); cutoff.setUTCDate(cutoff.getUTCDate() - days + 1);
+  return data.news.filter(r => (date ? r.date === date : r.date >= cutoff.toISOString().slice(0,10)) && (!terms.length || terms.some(t => (r.title+r.domain+r.summary).includes(t)))).slice(0,8);
+}
+async function ask(question) {
+  if (busy || !question.trim()) return;
+  busy = true; $('submit').disabled = true; last = question; message('你',question);
+  try {
+    const data = await fetch('reports/workbench.json').then(r => { if (!r.ok) throw Error('历史索引不可用'); return r.json(); });
+    const rows = retrieve(data, question);
+    const endpoint = $('endpoint').value.trim();
+    let answer = rows.length ? '历史资料检索结果，请结合原始信源核验。\n' + rows.map(r => r.date+' · '+r.title+'（信源 '+r.grade+'）').join('\n') : '暂无匹配历史资料。';
+    if (endpoint && $('token').value) {
+      if (new URL(endpoint).protocol !== 'https:') throw Error('服务地址必须使用 HTTPS');
+      const response = await fetch(endpoint, {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+$('token').value},body:JSON.stringify({question,history:history.slice(-4),evidence:rows.map(r=>({title:r.title,url:r.url,date:r.date,grade:r.grade,summary:r.summary}))})});
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error || 'GPT 请求失败');
+      answer = result.answer; $('usage').textContent = result.model+' · Token '+result.tokens+' · 费用 $'+result.cost.toFixed(6)+' · 今日剩余 $'+result.remaining.toFixed(6);
+    }
+    message('产业情报助手',answer,rows); history.push({question,answer:answer.slice(0,1000)});
+  } catch (error) { message('服务提示',error.message); }
+  finally { busy = false; $('submit').disabled = false; }
+}
+$('chat').addEventListener('submit',event=>{event.preventDefault();const value=$('question').value;$('question').value='';ask(value);});
+$('suggestions').addEventListener('click',event=>{if(event.target.tagName==='BUTTON') ask(event.target.textContent);});
+$('retry').onclick=()=>ask(last);
+$('clear').onclick=()=>{if(!busy){history=[];last='';$('messages').replaceChildren();}};

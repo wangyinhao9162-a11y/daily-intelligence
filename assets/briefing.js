@@ -169,3 +169,18 @@ if (publication) {
   }
 }
 document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
+
+// Keep immutable historical editions navigable from the V5 workbench.
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('.masthead nav');
+  const brand = document.querySelector('.masthead .brand');
+  if (!nav || !brand) return;
+  const root = new URL('.', brand.href);
+  for (const [path, label] of [['workbench.html', '情报工作台'], ['assistant.html', 'GPT 助手']]) {
+    const href = new URL(path, root).href;
+    if ([...nav.querySelectorAll('a')].some(a => a.href === href)) continue;
+    const link = document.createElement('a');
+    link.href = href; link.textContent = label;
+    nav.insertBefore(link, nav.querySelector('button'));
+  }
+});
