@@ -2,10 +2,17 @@ name: Validate changes
 
 on:
   pull_request:
+  push:
+    branches: [codex/v52-release-integration]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+env:
+  OPENAI_REVIEW_ENABLED: "false"
+  OPENAI_CONSULTATION_ENABLED: "false"
+  DAILY_SCREENING_ENABLED: "false"
 
 jobs:
   checks:
@@ -20,11 +27,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
-      - run: node --check assets/briefing.js && node --check assets/workbench.js && node --check assets/assistant.js && node --check assets/review.js && node tests/simulator.test.js && node --test worker/test.js tests/assistant_security.test.js
+      - run: node --check assets/briefing.js && node --check assets/workbench.js && node --check assets/assistant.js && node --check assets/review.js && node --check assets/costs.js && node tests/simulator.test.js && node --test worker/test.js tests/assistant_security.test.js
       - name: Validate checked-in site
         run: |
           python scripts/run_daily.py --rebuild-index
           python scripts/validate_report.py
+          python scripts/publication_gate.py scan "$(git ls-files 'reports/????-??-??/report.json' | tail -n 1 | cut -d/ -f2)" .
           git diff --exit-code -- index.html reports/index.html reports/workbench.json
       - name: Validate desktop and phone interactions
         run: |
