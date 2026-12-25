@@ -1,0 +1,114 @@
+{
+  "report_date": "2026-12-26",
+  "generated_at": "2026-12-26T07:24:10+08:00",
+  "generation": {
+    "provider": "rss",
+    "model": "",
+    "status": "rss_only"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 8,
+    "fresh": 8
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "【财闻联播】韩SK掌门人，终审被判向前妻支付47亿元！丰原药业，被证监会立案-证券之星",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE05MVVJb0hENC1HdVJ2Unpjc0FRSUdleXZHZ2l0WXYxYV85ODNOWXZSX0ZVckZiVUpMV0U0Q2pSQm1RN1VwOHVJdUlMZ29PVnRwUWRCMjhLMlpjR3RxZ3c?oc=5",
+      "source_name": "证券之星",
+      "published_at": "2026-12-25T19:16:44+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.12,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "AI应用月报｜通用AI加速“智能体化”，大厂集体打出“多模型聚合”牌",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5hX0c0YzBGc0U1ZVVRb0U5VVpBQjJzTkExNHlrQ2hHWnpEZ2lkSm1LYk5QRzJSSk1CTGc0eWlJQzNFcXMwZFUyeDN1QXJfV3dWaW9kUEI1Q2tLeFpBTVFZOEw5NHo?oc=5",
+      "source_name": "新京报",
+      "published_at": "2026-12-25T22:04:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.34,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "广州市工业和信息化局关于2025—2026年度虚拟电厂响应补贴资金项目安排计划的公示",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBjbWpuRGJvOThXTFZLTy1OLS11TTNGTDBqRTRjNUhncW1fVnlUci1hdHBCTE9FLTNEVlJoN2xqUWZ0aEstT0FPRWdlSkZCRndsbTVLeG8yR3lDYjhvMXNQN1l6dmFSLVk?oc=5",
+      "source_name": "广州市工业和信息化局",
+      "published_at": "2026-12-25T19:30:18+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.9,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "掌御隆尧县100MW/400MWh新型储能项目转用土地预公告",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9GNzJIczFGY1N2ZWVReC1WRjc1aHhRZlU3ZjlIVWIzanh0b2tMWU9tSVBnX3VJQXRJUG82VWxzdEk2WjN3dFpqWm41VzFvTkVwSE5PQ0lQdFNuaEk?oc=5",
+      "source_name": "隆尧县",
+      "published_at": "2026-12-25T19:17:11+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.12,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "国家电网公司制定22项举措更好服务算电协同发展",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQUNHdFZZc1VwNE1UajJZd1VOc2JJVFFFT1R2VnZTUVA5cUhvQ19LSjQwT2FFdWNjM2IxNWhxd0JqLXJOUmtNTzRQdHlPeWNuY1lIYXVBTG9JNktvOGU5VDVJM2lzb3k5cktoTWdMOHFjamxsX1JnNUtGZjBmQW0tUA?oc=5",
+      "source_name": "新华网",
+      "published_at": "2026-12-25T17:37:28+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.78,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "奋发进取真抓实干高质量做好粮食和物资储备工作以实际行动迎接党的二十一大胜利召开",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBuNDlmZDgtcVAzMGlHSmVQaWQxUmdoN3FUUlpja0VzS1pTSTN2UEQ1M3djTTFkNHdwelBJRjZGQlZEUWRLZ0pUYlVpN0xJc2g1N1lXaTA2TVdNT1NSRTY0dlJrS3prRGNwWlQtbGJaV09ReHRMUU90bjhNbTM?oc=5",
+      "source_name": "中华人民共和国国家发展和改革委员会",
+      "published_at": "2026-12-25T17:25:49+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 13.97,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "良乡大学城携手北工大 以产教融合打造新能源创新策源地",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE00VXU2enZMYjRQVW8wV3NFSUtDNUZ1Vk4zSmh6N05oMlBMRDhOY3l0VHVpcEdnRy1rRkVOQ3NGTDZGTEpqLUhaZzVHMDNTV1JyOTd1V1ZKdngzdjFnWk1zTTZMR2I2VzVwbWVvYjNJbDRfd0hTTVZ5cEFfWQ?oc=5",
+      "source_name": "北京市投资促进服务中心",
+      "published_at": "2026-12-25T16:29:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.92,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "江苏电力现货市场转入正式运行",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5XOEtSZWMzRVIwZTlsclJabmpxYUR4RFZ0c3JIVUNXVWQxY29aOHNZMG5KRHVBVW5yVWIzbEg3c1BGUkRWMDEzUFBHMnE5OGZCb1ZJ?oc=5",
+      "source_name": "大河财立方",
+      "published_at": "2026-12-25T15:55:19+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.48,
+      "article_status": "unresolved_aggregate"
+    }
+  ]
+}
