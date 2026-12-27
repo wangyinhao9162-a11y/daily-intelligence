@@ -1,0 +1,114 @@
+{
+  "report_date": "2026-12-28",
+  "generated_at": "2026-12-28T07:23:52+08:00",
+  "generation": {
+    "provider": "rss",
+    "model": "",
+    "status": "rss_only"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 8,
+    "fresh": 8
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "A股成交额创新低，地量之后是地价吗？卖方：阶段性底部或已不远",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPY1h0MThNRHBSQ2VBUHJpNm5ZT1FrV1pId1Zjdm5JbXJMVm9NXzh2T0V2bzViMVFtSngtOFNkMFdib3p0d1pXTXh1RzFUVUt6eUs0N3NwSDNHU2tObXN6c2twR2llUFVZY1RQcDhSRzRWd3BpQWZqVV9tb2ZOdENZa0l1OS1pMXB3M0R5dA?oc=5",
+      "source_name": "搜狐网",
+      "published_at": "2026-12-27T21:43:08+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.68,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "国信证券:《互联网行业大模型月月谈（1）：新模型一线验证，企业验证深水区，Agent Scaling进阶》",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9vU19hdGc1bUpXM2JWZFI1ZjVNSHc3djF2bmtiMEVXZHFYVDAxeWkzNXp6SmpsWlF2SDF2U244Z3ZzQVdNcTNZUG5ObGRLejNK?oc=5",
+      "source_name": "发现报告",
+      "published_at": "2026-12-27T15:27:40+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.94,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "算电协同起势，冬日暖事盈城丨这里是雅安·一周报㊿",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBhQ3pCU2g2TVVSbWpNaVd4M29rNnkzb2dJVzEtMjBuZWpPVDZXMXluMDVNQXpRZWtHSlp6ZTFDZTB2WFV3blZGcTRWNUZ3SExTa1ZZT0RneEVtT0N3TE5Z?oc=5",
+      "source_name": "四川在线",
+      "published_at": "2026-12-27T22:12:38+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.19,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "深圳市财政专项资金统一管理平台",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZ01KQ2VyNVQwTi1Gbld3aS0zVExqZ3NCSXZJOWY4Ri1aaUQ3X1hVbUpyeFZUa2FyUlVsRnliZnkyRHZxajN6dHNUVkxYbU5feGZza192V0tybnRTenJKYUpsRGFaRUhWUXV6S01CNDFseVVCMEFQYXZlV00xa01PTi1ieGxUajdCTWln?oc=5",
+      "source_name": "深圳市财政专项资金统一管理平台",
+      "published_at": "2026-12-27T20:54:59+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 10.48,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "湖南省常德市消防救援支队关于语音自主网基站等配套设备采购项目",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0yOU8xTGN5SDJhbmZHaW9VYUVDamdrNVNQUG9ld3lxQVg5bi1xOTJ0SlpSTzFDV0tvaWhXc2U0dXpHMDgyT2hWWnFjUWVBUXBOSTB0S0FjeVhiVXZRVER1VTRPTWhnZktUTVVVMmUxMUJ6RzBacG0zSXpEVGdWMzQ?oc=5",
+      "source_name": "湖南省政府采购网",
+      "published_at": "2026-12-27T13:08:22+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 18.26,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "江西电力现货市场12月26日转入正式运行_中国节能产业网",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5aY2pIRzJ0czVaVEFEM2xjTnlxRnlONE1HSUNtaG9WY2RjbFVzdWRhRS1CWGRGNmgwdDhKQVBsVWZLQzgtMDNpSXFKcnQwTWQzcTlySEFIbw?oc=5",
+      "source_name": "中国节能产业网",
+      "published_at": "2026-12-27T09:07:43+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 22.27,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "完整电力市场体系基本建成 江西电力现货市场正式运行",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5WX2JXbmNPd2RYODYyeFdKQVU2d0lka3EzWTZtSVVpTG5FZFhjLU1EMjUtTFo4c24zcmpqbG5ncDFwLXk2XzF6VXB3?oc=5",
+      "source_name": "凤凰网江西",
+      "published_at": "2026-12-27T08:09:56+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 23.23,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "需求响应交通能否促进可达性公平？——考虑行程时间不确定性的数据驱动多地区评估",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE52aTJJZnBqbGdtOXUwSXo1ZVB4cWM2V08yeVo0TlM4Z01BTWxCNHhqQ1BreUZhaW0tVkhZNk04ZG1BZFRoMXRrckZNQXAzU3JTY01JQVFScU1BS0IyWGdhT0llci1rQ3dudmxYd25R?oc=5",
+      "source_name": "生物通",
+      "published_at": "2026-12-27T07:55:40+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 23.47,
+      "article_status": "unresolved_aggregate"
+    }
+  ]
+}
