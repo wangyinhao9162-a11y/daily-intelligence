@@ -1,0 +1,114 @@
+{
+  "report_date": "2026-12-30",
+  "generated_at": "2026-12-30T07:23:46+08:00",
+  "generation": {
+    "provider": "rss",
+    "model": "",
+    "status": "rss_only"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 8,
+    "fresh": 8
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "【财闻联播】永信至诚：董事长被监察机关留置！ST人福：申请撤销其他风险警示-证券之星",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5vSFhnSVNxS0pyMk9VbXJYTFpxOVp1RGVhcUcyMnViNmYtOWk2NG5udGVqWGNmclFZcXJpQTVyZlh3XzgzeUNqUUJ6Rl9jX05lbEtYcHVQSG1ueEtvOWc?oc=5",
+      "source_name": "证券之星",
+      "published_at": "2026-12-29T22:17:34+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.1,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "source_name": "GitHub Blog",
+      "published_at": "2026-12-30T00:00:00+08:00",
+      "excerpt": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. The post Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong appeared first on The GitHub Blog .",
+      "source_kind": "信源直链",
+      "age_hours": 7.4,
+      "article_status": "unapproved_host"
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "完善新兴产业场景安全验证",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQTXgxRHY0Z1d4ZkRyanBSRlJxbG0yMlg2bUFnTWtBQnZEbEVtQURjdmY1bUl0dXdjREkwQTh6WEp5VVJ2dlZCR3FnZ1lXNWNKbERVY1dJYmFYRjEtNTloX1VMdldieU9kUzVTM0tjRG5sQ0l5YWNUOGlJOGpNeVJtRWhB?oc=5",
+      "source_name": "湖南省人民政府",
+      "published_at": "2026-12-30T01:30:04+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 5.9,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "一图读懂 | 2027年“两新”政策",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9rSV8tU3Y4Zk5TdUVmYjJFNzRaa0pxZjNla0ZpbFVHamF6cy16cjBuVXVqdXU5cUxrQnRMU3l3X01UTk5EekhlcU1uTTEzdTVScVg1anV1SUR2Y3JrbWotZlh2SENVVjNHbDUxZmcwN2lqUXpM?oc=5",
+      "source_name": "中华人民共和国国家发展和改革委员会",
+      "published_at": "2026-12-30T01:03:01+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 6.35,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "吉林公示：313家经营主体自动注销",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1mdk5zOHdFZXNidXRqOXc0LU5tYjV5UEhXeHVQZDdDZkRSdjFER1RjbkhQbzdyV3lHdWJTY3RpT1hFdDB0QVREVlFKd29DYldfOUliNQ?oc=5",
+      "source_name": "世纪新能源网",
+      "published_at": "2026-12-29T23:00:56+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 8.38,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "川藏“算电”协同 四川雅安要建“词元数港”｜城市经济学",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZ1BpeW9UT3VBTUVfdDI2QWJBSlh3dkVMM3p6RTAybi1KRFNFU1dQTThoWXliMmUzYkx5Wnc4SHJmZ2lMZEw4MjlIeC1ROGRmQmNFdlVOR2xXZ1BYa3BsVk1Pb282aG5zZXFTLTJwdFktVEhvM2YxelpVM0FNUHJjYmxHb1E3dU1Tci1GMg?oc=5",
+      "source_name": "搜狐网",
+      "published_at": "2026-12-29T20:37:10+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 10.78,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "关于2027年实施大规模设备更新和消费品以旧换新政策的通知",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0wWnBuMGdsV2Vod29SS0RiUk1FTlBSbHprTU1xQktCNjdUNVNJS29UcjlHeXRCcTdjN0RBODJ4UGdVcG1WVEV4aHBTY2RhaF9mQnhpaXVEcW9xc0FxT1ZaNDc4dWdwRjJYaWR0U25BRmQ?oc=5",
+      "source_name": "中华人民共和国国家发展和改革委员会",
+      "published_at": "2026-12-29T20:31:55+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 10.86,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "国家发展改革委有关负责同志就《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》答记者问",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE0tN3VPVmNQdDFWcFRJb0xDY2xnWjRheVRnTG1IU3JvS240V19LQUxSTURpQXk5Ny1SOUhHS0Q1M0ZDRkdVM3BEaHc2UGhIMjRCRFFHdHFqQy1HeklsWFc3TUJ3cG1NSWJIUlNLQ2lTQ1RmZw?oc=5",
+      "source_name": "中华人民共和国国家发展和改革委员会",
+      "published_at": "2026-12-29T19:43:30+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.67,
+      "article_status": "unresolved_aggregate"
+    }
+  ]
+}
