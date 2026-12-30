@@ -1,0 +1,114 @@
+{
+  "report_date": "2026-12-31",
+  "generated_at": "2026-12-31T07:23:47+08:00",
+  "generation": {
+    "provider": "rss",
+    "model": "",
+    "status": "rss_only"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 8,
+    "fresh": 8
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "A股两大巨头，突发大涨！_热门点击_热点报道",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5Ubmt1Z2J5d19ObGs4a3hZYVVfUnFWUTVBX3VybmNaaGtnQjZRZW5STXNNQzVnajYwWGc1RWpqcnhVM0tFSzR5aEVDVGloa3ZENzdKNTdTc3dTWWhGaS1PQXNn?oc=5",
+      "source_name": "证券之星",
+      "published_at": "2026-12-30T16:15:16+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 15.14,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "新一代AI Agent模型：技术突破、应用场景与能力边界",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ZMWVqa1FNTjlfd3BuYzh4NXNiUWJ5cjZfNXRabWNxYll1emJ1TnFZT1RrNWlGNDZJdHhyOU5fYWJqSzZOTXJWc0IwZS12dDFKMEpYSS1LeUtLdU0?oc=5",
+      "source_name": "Baidu AI Cloud",
+      "published_at": "2026-12-31T02:07:43+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 5.27,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "从“风光”到“词元”，酒泉有了算电协同样本",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOSEFOdXJZc0VVSXh6ZEVPSDdWb05KSW5NUWJPaVpPSjVGMlcwQXBYUmpCOFFBaFc3Q05lSzV5eEdaRHl4RXA4VzZJUDRBZTBPM3Q1UUlYUEIwR1g5YllvaXh4aFE5ZFo2Vk5JeFFGQXBqUU9fZGlNVGgxUm1YNG00Z2dFdXZpbllDNm15WEdvRmlzdw?oc=5",
+      "source_name": "新浪网",
+      "published_at": "2026-12-31T05:04:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 2.33,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "2023年度福田区宣传文化体育事业发展专项资金",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPQnN3dlk3ZUgtdXRUOXJleEpkMXhWUHBFU3N1YU1JcGM5cnpfVlpjTzhsWDNOQmJRb1FyTWVyMUxPclM1N0tlYnp0dGIycFJYUHd2VTRxSmQ4YUppSTJDdkdPb1VIZWh4MkkxUVFhczZtZmFWOVI1bnZ0dnpKU0dxSEswNnNsNTR6NmtFbFFjcw?oc=5",
+      "source_name": "深圳市财政专项资金统一管理平台",
+      "published_at": "2026-12-31T03:09:22+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 4.24,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "中环智算董事长余竹云出席2026先进制造业投资大会",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRk9KaDBFWFowelZIeW53djQxMHBjMkNSYUFZLW1TUWFIWjVKa3FuVTNrQkVDZUh3V0dpV0pNRkc4YTFFeVItaEluRlFIRmNBUHFCWmhqcDM4S3F3ZmhYRnpSdnlhazhTd2VMTlhiTkd5UXpLM2c2VHVDbC1fQUlvT3RDRQ?oc=5",
+      "source_name": "新浪网",
+      "published_at": "2026-12-31T01:20:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 6.06,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "中环智算余竹云：以算电协同开拓新增长曲线",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE52YWFrc1pnLUIyZXR2cXJWM3E4QmVDVEhNY3BpVU80T2tSR2l6ZDVrdjJQX3ZJanRwVDllYWowRGVXU3JnNTFLcmlneFR0TEV2QjM0anp3UG8xZmRiWnp0ZEUzSzMwdw?oc=5",
+      "source_name": "东方财富",
+      "published_at": "2026-12-31T00:58:23+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 6.42,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "安徽\"六张网\"方案，释放算电协同新信号",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBqWWVuYmxFTVh3SFlQQUNoUTctMkVWRnQ2eWtlMnFMaVg4Y2dmR3pPR0JmY01NRC1BNDlVMmhJc25tU2FuVE8yU0hvQ0x5YzFTZU00?oc=5",
+      "source_name": "CPEM全国电力设备管理网",
+      "published_at": "2026-12-30T18:50:09+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.56,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "山东公示：12家虚拟电厂注册入市",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE42TVA2ZEFmeDQ3amZCeFN3UUNqcTRKalNEYWI4MTNYdnc5bXdmNDhkaGotZVY1bTE2aUxHMjh1STRidUVEdHlQU2Q5NXRlRHZ1WFBIcQ?oc=5",
+      "source_name": "世纪新能源网",
+      "published_at": "2026-12-30T17:19:52+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.07,
+      "article_status": "unresolved_aggregate"
+    }
+  ]
+}
