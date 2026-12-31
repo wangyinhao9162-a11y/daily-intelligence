@@ -1,0 +1,114 @@
+{
+  "report_date": "2027-01-01",
+  "generated_at": "2027-01-01T07:23:44+08:00",
+  "generation": {
+    "provider": "rss",
+    "model": "",
+    "status": "rss_only"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 21,
+    "target": 8,
+    "fresh": 8
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "机构认为资金逢低布局迹象明显，创业板ETF天弘（159977）标的指数昨日收盘跌0.19%，连续13日资金净流入超10亿元",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBPeENZVEZfaGl5YXl0OW9zR2JZN21kaXlHVGdaUm9URHZ1RHZRSlVMVW10ZTZFWVRsb2t5SmROY1QtUGRXdkp6SU9MSS13Qk1JWWVIVHhQQklmUlhYaHdxVEJ3?oc=5",
+      "source_name": "手机网易网",
+      "published_at": "2026-12-31T09:27:06+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 21.94,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S08",
+      "domain_id": "ai_tech",
+      "title": "开源AI项目趋势观察：从GitHub Trending看Agent、微调与视频生成",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8yb0xlUDRnNDVRamk4dXB2TURDcm1ZSUROOF93SGM4ODd1VndnaXB4SHN1ak9LSXVPU2xsMGExZ2JRV09VTGRpdXhUTlotRU1sbm95ckM0WkVKTHl2VVlF?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2027-01-01T05:57:06+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 1.44,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "- 广州市工业和信息化局",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMGhkU2JEUlotcEYtaExtZXNKZ0huaXpDN2tBZEY3X3NTNHpRZEtpNHRfUlFTNmpLcWVHLUhFWWZZMDBNUmNhelNiY0RDMTRWMWdvWDdVUG0yVXFDYXBWci1aSklPR0JTQl9UU0cybWJVdE1mMmZJSlRTX1E0OXFUM2l5SlMwUkNPb04zU1AyeUc?oc=5",
+      "source_name": "广州市工业和信息化局",
+      "published_at": "2027-01-01T06:11:57+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 1.2,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "基于加权中点量子行为粒子群优化（WM-QPSO）的并网工业综合能源系统集成需求响应调度方法",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1nalktN1M1WG92TERkR3NQNjRWVjdqYkEyV3R5S1RkbHBLbDQ2ZzBjU1VReWhjeDloRnlBUHBoNlpZSjlkTDgxWE8xS2s2MnVHTjQ4OWhncjJUT3p1cnBnSlBYMFV6N3ZZYlV1WkFR?oc=5",
+      "source_name": "生物通",
+      "published_at": "2027-01-01T01:51:26+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 5.54,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "晋城市人民政府关于印发晋城市“十五五”综合能源发展规划的通知",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAtTkIyMmNpNUtGSDcxdE9lbkpwam1oTV80ODBmZWJlbmtsckw2cmRzZDAxa05TN2lzZEMyUVhpUkFwY2NtMWQ5aXYwUGpJV0ZFZzZjUXlQMV9Ibks0MnNaUmlIOXhxNlktVXFrbWpKMVl1dnYzTklQWHBHVUc?oc=5",
+      "source_name": "晋城市人民政府",
+      "published_at": "2026-12-31T22:06:30+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.29,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S18",
+      "domain_id": "vpp_energy",
+      "title": "基于AC Newton–Raphson潮流隐式微分的可微电力流层验证IoT负荷预测以支持电网可行需求响应",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBQNFd2enl6Z25QdVZFVXpzQnFndkdkRmVHa0tFd0ZCOEdWdGRqMjhlRGNmaUptTFpKSi1yN3ZzbHZxTGhiY001UHZtUVdMVGtYN2J0VTlYMENZZUpZc0VvRkNKeXhIN1VUR19TWlZn?oc=5",
+      "source_name": "生物通",
+      "published_at": "2026-12-31T20:05:35+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.3,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S19",
+      "domain_id": "vpp_energy",
+      "title": "内蒙古把优势“算”出来 | 一度绿电的价值跃升",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9zN3lSSUYtUzd3RGRSZV9iYVk4clpkOHZRM1NPdU5sR3l1czZRQlk3azY5cm1lOXNneVFEZ1ZwRTNOczZhZG1Gd0NlZlhqTFV6bmpPaXF6MTFBWjgwUVd0Vk9aUHNsbk1QVHpwQnJMWGI3dw?oc=5",
+      "source_name": "新浪网",
+      "published_at": "2026-12-31T19:41:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 11.71,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S20",
+      "domain_id": "vpp_energy",
+      "title": "算电协同 零碳产线 碳信用赋能 这场大会解锁广东低碳新实践",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPRHlxc0JLeEYwcFI0UDJjeGpweXhUYmw5LVNWRTJxNTBQNE8yOW9LTGFaOEo5LUVDaDZETmZoeTRNSXJaLUVwRC1Xa0tKRzZ6VXNndXBMRF9WWnFLdW1mMDlManhvXzltRWd3NDVFZlhMdFJURmZUNmt5bDNmUlprLU5VNFJGRzlNN2VFag?oc=5",
+      "source_name": "21财经",
+      "published_at": "2026-12-31T19:18:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 12.1,
+      "article_status": "unresolved_aggregate"
+    }
+  ]
+}
