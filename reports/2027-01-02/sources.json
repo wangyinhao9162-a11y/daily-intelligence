@@ -1,0 +1,114 @@
+{
+  "report_date": "2027-01-02",
+  "generated_at": "2027-01-02T07:23:46+08:00",
+  "generation": {
+    "provider": "rss",
+    "model": "",
+    "status": "rss_only"
+  },
+  "coverage": {
+    "feeds_total": 9,
+    "feeds_ok": 8,
+    "candidates": 18,
+    "target": 8,
+    "fresh": 7
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "domain_id": "market",
+      "title": "中国船舶今日收盘上涨3.86% 报38.25元",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1rZ3cwQ3lSUFU2ZXJhTXVYZEI2UTY3OVZPVmFNLTlpNVlNMzBWa2dIdUFWdmFEcFJzQVJJbnk5RmtMSDZacTk2OXJIcmFNRFZTaFo2bHY1aS16X21BSWpPWS13?oc=5",
+      "source_name": "재경일보",
+      "published_at": "2026-12-30T19:32:07+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 59.86,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S05",
+      "domain_id": "ai_tech",
+      "title": "AI Agent 长期记忆实战：情景、语义与程序性记忆的落地方案",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBEMTlHU3NkNWVqZjRRdzB1Wm1EaWRuVGZ2VVNmQ01QMTZodFVQQWVDalJkeGxadDFRaUxqdHVEQlBZdHBiM1N4V20tbW15ZXNoT3I1NHBrcHBJZXdERXJV?oc=5",
+      "source_name": "CSDN",
+      "published_at": "2027-01-02T01:26:23+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 5.96,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S12",
+      "domain_id": "vpp_energy",
+      "title": "重要新闻_正镶白旗人民政府",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNWjVfMkstVGV5Y1pySDlmeTE1cU9sUUxuQzdmN0U4ZGRhMWJON2ZSMWRSdV9oSjdBQWZ5aUlZT2ZBb3JaMUhHVzZJakNxQnlLX3dpeHh5S0ZFUnlwaTBsTjRrYkdUT0VESjg1Z3BmaFFVcUxaSHV6RTBwcnNiTmpoU3dWN2thOUt2eUluYVpKQXFkZmdMeE9hVEE0VENOc0xRMTdYeU9kRHFYaGpCU2Z2R05INGRYTjNLemE0RXRXc3FYaUJxbmd2T2NVYWsyTnBPZzhXRmZHa0VJRjJ0X2RMZWNCQkg?oc=5",
+      "source_name": "锡林郭勒盟行政公署",
+      "published_at": "2027-01-02T01:56:14+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 5.46,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S13",
+      "domain_id": "vpp_energy",
+      "title": "内蒙古电力集团正式发布《算电协同发展白皮书》",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQLWdUcjlIZ09vUFZCWm9ValE1a1FZenRaOWVvT2REN2gtNW5hQkpQQnpwcFZXZVhHUVNwU2RIcVhFa0NOT3dvMmlseGNLenA0dVF5djU1TFJxM0lPQlhteXA5eTZJRlVtWElCaUE1REluYmJUWW9saW5CWVJEb0RZT1hUUQ?oc=5",
+      "source_name": "新华网",
+      "published_at": "2027-01-01T22:21:55+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 9.03,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S14",
+      "domain_id": "vpp_energy",
+      "title": "常德科技职业技术学院无人机应用技术专业虚拟仿真实训室建设项目",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8taDFSOFhJNFNqQjZpbkdROEVTRHEyazB1TG9yYzJVY3pHbEhaTXZCRFFCNkVNUTV2WW5meHp6aE02MEY2YW9UNktpRHBSejMyQUJyaVJwd19Gdm1jSkFCaHFzVGJvelk4bS1SVFkxSlloTGN2bC04OTNwUmlZeXc?oc=5",
+      "source_name": "湖南省政府采购网",
+      "published_at": "2027-01-01T16:51:39+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 14.54,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S15",
+      "domain_id": "vpp_energy",
+      "title": "新年贺词单独点名，为什么是乌兰察布？",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9rSEw5cjlIMEU2RW9GbS00MHIzbjcxS3ZIaUpFby1nWWhaa2x5SWFwdWtpNEVWMkVyUldiMThvbWVJdXA0cmdzNXJrdm1xc2haV0Qzbm9n?oc=5",
+      "source_name": "QQ News",
+      "published_at": "2027-01-01T12:56:33+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 18.45,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S16",
+      "domain_id": "vpp_energy",
+      "title": "全国首份“电价天气预报”在山东发布",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBudWtTdnByU3RBb1dyN0FUeURPMVp6TzhzQ2RoXzZ1eUFmV3d5aHY5al9WbVRSNlhJT25YU3U5ZlJDZnpfMUZMTTRyNmFZVVNycUFfRUlOYnBVU201cG50eHU4UjJOOWpNQlJlQno5MTM?oc=5",
+      "source_name": "山东宣传网",
+      "published_at": "2027-01-01T10:19:00+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 21.08,
+      "article_status": "unresolved_aggregate"
+    },
+    {
+      "id": "S17",
+      "domain_id": "vpp_energy",
+      "title": "上海发改委印发新型电力系统“十五五” 规划：2030年新型储能超300万千瓦，电网侧独立储能力争新增200万千瓦",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1vbGFCQmJfS1d5cjd0WDEySHg2VS1LS3BoV0pmelZxMW9XTjlpU0xRX18wNm8xNmpqQzRqQk5iQ21FWEp2VU5QVW4tc3NubDJ2cmJiT2JmdTBOc3h0UUhz?oc=5",
+      "source_name": "碳索储能网",
+      "published_at": "2027-01-01T08:00:24+08:00",
+      "excerpt": "",
+      "source_kind": "聚合线索",
+      "age_hours": 23.39,
+      "article_status": "unresolved_aggregate"
+    }
+  ]
+}
